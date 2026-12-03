@@ -416,6 +416,11 @@
     var code = (LOCALES[lang] || 'en-IN').slice(0, 2);
     var voice = voices.find(function (v) { return v.lang === LOCALES[lang]; }) ||
       voices.find(function (v) { return v.lang && v.lang.indexOf(code) === 0; });
+    if (!voice && code !== 'en') {
+      if (token === speakSeq) setSpeakingUI(null);
+      toast(t('toastNoVoice'));
+      return;
+    }
     if (voice) utter.voice = voice;
     utter.onend = function () { if (token === speakSeq) setSpeakingUI(null); };
     utter.onerror = function () { if (token === speakSeq) setSpeakingUI(null); };
@@ -426,10 +431,6 @@
   function speak(text, lang, btn) {
     stopSpeaking();
     var token = ++speakSeq;
-    if (!state.backendOnline) {
-      speakBrowserFallback(text, lang, btn, token);
-      return;
-    }
 
     setSpeakingUI(btn || null);
     fetch('/api/tts', {
