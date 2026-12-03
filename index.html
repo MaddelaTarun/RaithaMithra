@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ec">
+  <meta name="description" content="RaithaMithra — a voice-first farming assistant for weather, government schemes and mandi prices in Kannada, Hindi, Tamil and English.">
+  <title>RaithaMithra — Voice assistant for farmers</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d31c2a'/%3E%3Cpath d='M32 48V29M32 34c0-9 6-14 16-14 0 9-6 14-16 14M32 41c0-7-5.5-11-13.5-11 0 7 5.5 11 13.5 11' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('rm-theme');
+        var theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#composer-input">Skip to ask a question</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/>
+      </symbol>
+      <symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21v-8M12 15c0-4.5 3-7 8-7 0 4.5-3 7-8 7ZM12 18c0-3.5-2.5-5.5-7-5.5 0 3.5 2.5 5.5 7 5.5Z"/>
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/>
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 5.6 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.6-4-9s1.5-6.5 4-9Z"/>
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 10c0 6-8 11.5-8 11.5S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+      </symbol>
+      <symbol id="i-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6.5 8.5H3v7h3.5L11 19V5Z"/><path d="M15 8.5a5 5 0 0 1 0 7M17.8 5.8a9 9 0 0 1 0 12.4"/>
+      </symbol>
+      <symbol id="i-speaker-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6.5 8.5H3v7h3.5L11 19V5Z"/><path d="m16 9 5 5M21 9l-5 5"/>
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-8-8-4L21 3Z"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 5 5.8v5.4c0 4.5 2.9 8 7 9.8 4.1-1.8 7-5.3 7-9.8V5.8L12 3Z"/><path d="m9 12 2 2 4-4"/>
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21.5 16.9v2.6a2 2 0 0 1-2.2 2 19.5 19.5 0 0 1-8.5-3 19.2 19.2 0 0 1-5.9-5.9 19.5 19.5 0 0 1-3-8.6A2 2 0 0 1 3.9 2h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.6 9.7a15.9 15.9 0 0 0 6.7 6.7l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.2 1.4Z"/>
+      </symbol>
+      <symbol id="i-cloud-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v1.5M5.6 5.6 6.7 6.7M3 12h1.5M19.5 12H21M18.4 5.6l-1.1 1.1M8.6 7.2A4.2 4.2 0 1 1 15 10.4"/><path d="M8.5 20h8a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 7.2 14a3 3 0 0 0 1.3 6Z"/>
+      </symbol>
+      <symbol id="i-cloud-rain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 15.5h8a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 6.7 9.5a3 3 0 0 0 1.3 6Z"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/>
+      </symbol>
+      <symbol id="i-rupee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 3h12M6 8h12M6 3h3.5a5 5 0 0 1 0 10H6l8 8"/>
+      </symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-9"/><path d="M15 6h6v6"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.7 8.3 18.5 10l-4.8 1.7L12 16.5l-1.7-4.8L5.5 10l4.8-1.7L12 3.5ZM19 15.5v3M17.5 17h3"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon"><use href="#i-sprout"/></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">RaithaMithra</span>
+          <span class="brand-sub" data-i18n="brandTag">Farmer's voice friend</span>
+        </span>
+      </div>
+
+      <button class="new-chat" id="newChat" type="button">
+        <svg class="icon"><use href="#i-plus"/></svg>
+        <span data-i18n="newChat">New conversation</span>
+      </button>
+
+      <div class="side-section">
+        <p class="side-label" data-i18n="demoQuestions">Demo questions</p>
+        <div class="demo-list" id="demoList"></div>
+      </div>
+
+      <div class="side-foot">
+        <a class="side-help" href="tel:18001801551">
+          <span class="side-help-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+          <span>
+            <span class="side-help-label" data-i18n="helplineShort">Kisan Call Centre</span>
+            <span class="side-help-number">1800-180-1551</span>
+          </span>
+        </a>
+        <p class="side-note" data-i18n="prototypeNote">UI prototype · responses are mocked</p>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="brand-mark"><svg class="icon"><use href="#i-sprout"/></svg></span>
+          <span class="mobile-brand-name">RaithaMithra</span>
+          <span class="mobile-demo" data-i18n="demoBadge">Demo</span>
+        </div>
+
+        <div class="page-head">
+          <p class="eyebrow"><span class="status-dot"></span><span data-i18n="online">Online</span><span class="eyebrow-sep">·</span><span data-i18n="demoMode">Demo mode</span></p>
+          <h1 class="page-title" data-i18n="greeting">Namaskara, farmer friend</h1>
+        </div>
+
+        <div class="top-actions">
+          <span class="location-chip">
+            <svg class="icon"><use href="#i-pin"/></svg>
+            <span>Kolar, Karnataka</span>
+          </span>
+          <button class="icon-btn mobile-new" id="newChatMobile" type="button" aria-label="New conversation">
+            <svg class="icon"><use href="#i-plus"/></svg>
+          </button>
+          <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Turn spoken answers off">
+            <svg class="icon icon-sound-on"><use href="#i-speaker"/></svg>
+            <svg class="icon icon-sound-off"><use href="#i-speaker-off"/></svg>
+          </button>
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode">
+            <svg class="icon icon-theme-light"><use href="#i-moon"/></svg>
+            <svg class="icon icon-theme-dark"><use href="#i-sun"/></svg>
+          </button>
+          <label class="lang-select">
+            <svg class="icon lang-globe"><use href="#i-globe"/></svg>
+            <select id="langSelect" aria-label="Language">
+              <option value="en">English</option>
+              <option value="kn">ಕನ್ನಡ</option>
+              <option value="hi">हिन्दी</option>
+              <option value="ta">தமிழ்</option>
+            </select>
+            <svg class="icon lang-chevron"><use href="#i-chevron-down"/></svg>
+          </label>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="stage" id="stage" aria-label="Conversation">
+          <div class="hero" id="hero">
+            <div class="hero-inner">
+              <p class="hero-eyebrow">
+                <svg class="icon"><use href="#i-sparkle"/></svg>
+                <span data-i18n="heroEyebrow">Voice-first farming assistant</span>
+                <span class="hero-lang" id="heroLang">English</span>
+              </p>
+              <h2 class="hero-title" data-i18n="heroTitle">Ask your farm questions. Out loud.</h2>
+              <p class="hero-sub" data-i18n="heroSub">Weather, government schemes and mandi prices — short, sourced answers in your language.</p>
+
+              <div class="mic-stage">
+                <span class="mic-ring" aria-hidden="true"></span>
+                <span class="mic-ring mic-ring-2" aria-hidden="true"></span>
+                <button class="big-mic" id="bigMic" type="button" aria-label="Speak your question" aria-pressed="false">
+                  <svg class="icon mic-icon-idle"><use href="#i-mic"/></svg>
+                  <svg class="icon mic-icon-live"><use href="#i-stop"/></svg>
+                </button>
+              </div>
+
+              <div class="mic-status" id="micStatusWrap">
+                <span class="status-dot"></span>
+                <span id="micStatus" data-i18n="tapSpeak">Tap to speak</span>
+                <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="mic-timer" id="micTimer" hidden>0:00</span>
+              </div>
+              <p class="mic-hint" data-i18n="micHint">Kannada · Hindi · Tamil · English</p>
+
+              <div class="hero-chips">
+                <button class="chip" type="button" data-ask="weather">
+                  <svg class="icon"><use href="#i-cloud-sun"/></svg>
+                  <span data-i18n="chipWeather">Weather &amp; spraying</span>
+                  <svg class="icon chip-arrow"><use href="#i-arrow-up-right"/></svg>
+                </button>
+                <button class="chip" type="button" data-ask="scheme">
+                  <svg class="icon"><use href="#i-rupee"/></svg>
+                  <span data-i18n="chipScheme">Scheme amounts</span>
+                  <svg class="icon chip-arrow"><use href="#i-arrow-up-right"/></svg>
+                </button>
+                <button class="chip" type="button" data-ask="price">
+                  <svg class="icon"><use href="#i-trend"/></svg>
+                  <span data-i18n="chipPrice">Mandi prices</span>
+                  <svg class="icon chip-arrow"><use href="#i-arrow-up-right"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="thread" id="thread" aria-live="polite"></div>
+
+          <div class="composer-wrap">
+            <form class="composer" id="composer">
+              <button class="composer-mic" id="composerMic" type="button" aria-label="Speak your question" aria-pressed="false">
+                <svg class="icon"><use href="#i-mic"/></svg>
+              </button>
+              <input id="composer-input" type="text" autocomplete="off" placeholder="Or type your question…" data-i18n-placeholder="placeholder" aria-label="Your question">
+              <button class="send-btn" type="submit" aria-label="Send question">
+                <svg class="icon"><use href="#i-send"/></svg>
+              </button>
+            </form>
+            <p class="composer-note">
+              <svg class="icon"><use href="#i-shield"/></svg>
+              <span data-i18n="disclaimer">General guidance only — no pesticide dosage advice. Helpline: Kisan Call Centre 1800-180-1551.</span>
+            </p>
+          </div>
+        </section>
+
+        <aside class="rail" aria-label="Today's briefing">
+          <article class="card weather-card">
+            <div class="card-head">
+              <div>
+                <p class="card-kicker" data-i18n="weatherCard">Weather</p>
+                <h3>Kolar</h3>
+              </div>
+              <span class="badge badge-live" data-i18n="demoBadge">Demo</span>
+            </div>
+            <div class="weather-now">
+              <span class="weather-icon"><svg class="icon"><use href="#i-cloud-sun"/></svg></span>
+              <span class="weather-temp">29<span>°C</span></span>
+              <span class="weather-cond"><span data-i18n="partlyCloudy">Partly cloudy</span><span data-i18n="feelsLike">Feels like 31°</span></span>
+            </div>
+            <div class="forecast">
+              <div class="forecast-row">
+                <span class="fc-day" data-day-offset="0">Thu</span>
+                <svg class="icon fc-icon"><use href="#i-cloud-rain"/></svg>
+                <span class="fc-rain">8 mm</span>
+              </div>
+              <div class="forecast-row">
+                <span class="fc-day" data-day-offset="1">Fri</span>
+                <svg class="icon fc-icon"><use href="#i-cloud-rain"/></svg>
+                <span class="fc-rain">7 mm</span>
+              </div>
+              <div class="forecast-row">
+                <span class="fc-day" data-day-offset="2">Sat</span>
+                <svg class="icon fc-icon"><use href="#i-cloud-sun"/></svg>
+                <span class="fc-rain">1 mm</span>
+              </div>
+            </div>
+            <div class="advice">
+              <svg class="icon"><use href="#i-info"/></svg>
+              <p data-i18n="sprayingAdvice">Delay spraying. Rain likely Thu–Fri — best window Saturday morning.</p>
+            </div>
+            <div class="card-foot">
+              <span>Open-Meteo</span>
+              <button type="button" class="link-btn" data-ask="weather"><span data-i18n="askAbout">Ask about this</span><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+            </div>
+          </article>
+
+          <article class="card mandi-card">
+            <div class="card-head">
+              <div>
+                <p class="card-kicker" data-i18n="mandiCard">Mandi prices</p>
+                <h3>Kolar APMC</h3>
+              </div>
+              <span class="badge" data-i18n="sample">Sample</span>
+            </div>
+            <ul class="price-list">
+              <li>
+                <span class="price-name" data-i18n="commodityTomato">Tomato</span>
+                <svg class="spark" viewBox="0 0 52 20" aria-hidden="true"><path d="M1 15 9 12 17 14 25 9 33 11 41 5 51 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span class="price-val">₹1,780</span>
+                <span class="price-change">▲ 2.3%</span>
+              </li>
+              <li>
+                <span class="price-name" data-i18n="commodityRagi">Ragi</span>
+                <svg class="spark" viewBox="0 0 52 20" aria-hidden="true"><path d="M1 12 9 13 17 9 25 11 33 7 41 9 51 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span class="price-val">₹3,150</span>
+                <span class="price-change">▲ 0.8%</span>
+              </li>
+              <li>
+                <span class="price-name" data-i18n="commodityOnion">Onion</span>
+                <svg class="spark" viewBox="0 0 52 20" aria-hidden="true"><path d="M1 5 9 7 17 6 25 11 33 10 41 14 51 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span class="price-val">₹2,100</span>
+                <span class="price-change">▼ 1.1%</span>
+              </li>
+            </ul>
+            <div class="card-foot">
+              <span><span data-i18n="perQuintal">Per quintal</span> · <span data-i18n="today">Today</span></span>
+              <button type="button" class="link-btn" data-ask="price"><span data-i18n="askAbout">Ask about this</span><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+            </div>
+          </article>
+
+          <article class="card scheme-card">
+            <div class="card-head">
+              <div>
+                <p class="card-kicker" data-i18n="schemeCard">Scheme spotlight</p>
+                <h3>PM-KISAN</h3>
+              </div>
+              <span class="badge badge-red" data-i18n="centralScheme">Central scheme</span>
+            </div>
+            <p class="scheme-amount">₹6,000<span data-i18n="perYear"> / year</span></p>
+            <p class="scheme-desc" data-i18n="schemeDesc">Three installments of ₹2,000 straight to your bank account.</p>
+            <ul class="check-list">
+              <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="eligible">Small &amp; marginal farmers</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="aadhaar">Aadhaar-linked bank account</span></li>
+            </ul>
+            <div class="card-foot">
+              <a class="link-btn" href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer"><span data-i18n="officialPortal">Official portal</span><svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+              <button type="button" class="link-btn" data-ask="scheme"><span data-i18n="askAbout">Ask about this</span><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+            </div>
+          </article>
+
+          <article class="help-card">
+            <span class="help-mark"><svg class="icon"><use href="#i-phone"/></svg></span>
+            <div class="help-body">
+              <p class="card-kicker" data-i18n="helpCard">Need a human?</p>
+              <h3 data-i18n="helpTitle">Kisan Call Centre</h3>
+              <a href="tel:18001801551">1800-180-1551</a>
+              <p class="help-note" data-i18n="helpNote">Free call · 6 AM – 10 PM · 22 languages</p>
+            </div>
+          </article>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
