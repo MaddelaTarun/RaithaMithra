@@ -59,6 +59,12 @@
     getCycle: function (cycleId, farmerId, lang) {
       return req('/cycles/' + cycleId + '?farmer_id=' + farmerId + '&lang=' + encodeURIComponent(lang || 'en'));
     },
+    getAdvice: function (cycleId, farmerId, lang) {
+      return req('/cycles/' + cycleId + '/advice?farmer_id=' + farmerId + '&lang=' + encodeURIComponent(lang || 'en'));
+    },
+    searchLocations: function (q) {
+      return req('/locations/search?q=' + encodeURIComponent(q));
+    },
     createCycle: function (data) { return req('/cycles', jsonOpts('POST', data)); },
     updateCycle: function (cycleId, farmerId, data) {
       return req('/cycles/' + cycleId + '?farmer_id=' + farmerId, jsonOpts('PATCH', data));

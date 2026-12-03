@@ -288,9 +288,8 @@ input, select { font: inherit; color: inherit; }
 .workspace {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  min-height: 100vh;
   min-width: 0;
-  overflow: hidden;
 }
 
 .topbar {
@@ -1930,4 +1929,66 @@ input, select { font: inherit; color: inherit; }
   .farm-stats { grid-template-columns: 1fr 1fr; }
   .detail-grid { grid-template-columns: 1fr; }
   .farm-form-row { grid-template-columns: 1fr; }
+}
+
+/* Simplified 2x2 responsive My Farm grid */
+.farm-simple-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.farm-section-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.crop-simple-select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.advice-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 12px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.advice-card p { margin: 0; font-size: 13px; line-height: 1.45; }
+
+.loc-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.loc-result-btn {
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.loc-result-btn:hover { border-color: var(--red); }
+
+@media (max-width: 960px) {
+  .farm-simple-grid { grid-template-columns: 1fr; }
 }

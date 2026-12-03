@@ -388,3 +388,83 @@ def observation_recommendation(cycle: dict[str, Any], kind: str, note: str | Non
         "The observation has been saved for the farm record.",
         0.7, False, [crop_source], weather, 7,
     )
+
+
+LANG_NAMES = {"en": "English", "hi": "Hindi", "kn": "Kannada", "ta": "Tamil"}
+
+
+async def generate_ai_advice(service: FarmService, cycle_id: int, lang: str = "en") -> dict[str, Any] | None:
+    """Generate real AI crop advice using Gemini + RAG + weather + soil + observations.
+
+    Never presents fallback advisories as live AI analysis.
+    """
+    cycle = service.get_cycle(cycle_id)
+    if not cycle:
+        return None
+    fields = service.list_fields(cycle["farmer_id"])
+    field = next((f for f in fields if f["id"] == cycle["field_id"]), None) or {
+        "id": cycle["field_id"], "farm_id": cycle["farm_id"], "name": cycle["field_name"],
+        "soil_type": cycle.get("soil_type"),
+    }
+    weather = await field_weather(service, field)
+    soil_records = service.list_soil_records(cycle["field_id"])
+    observations = _observations_for(service, cycle_id)
+    days = days_after_sowing(cycle)
+    rag_hits = _rag.search(f"{cycle['crop_name']} {cycle.get('stage')} care irrigation pest", top_k=2) if _rag else []
+    fallback_recs = recommendations_for_cycle(cycle, None if weather.get("error") else weather, soil_records)[:3]
+
+    from backend.config import get_settings
+    settings = get_settings()
+    if not settings.gemini_api_key:
+        return {
+            "mode": "fallback_advisory",
+            "ai_error": "GEMINI_API_KEY is not configured.",
+            "advice": fallback_recs,
+        }
+
+    context_payload = {
+        "crop": cycle["crop_name"],
+        "variety": cycle.get("variety"),
+        "sowing_date": cycle["sowing_date"],
+        "days_after_sowing": days,
+        "farmer_confirmed_stage": cycle.get("stage"),
+        "location": cycle.get("farm_location"),
+        "weather": weather if not weather.get("error") else {"error": weather.get("error")},
+        "soil_records": soil_records[:2],
+        "recent_observations": [{"kind": o["kind"], "note": o.get("note")} for o in observations[:3]],
+        "trusted_sources": [{"title": h.get("title"), "url": h.get("url"), "snippet": (h.get("text") or "")[:300]} for h in rag_hits],
+    }
+    target_language = LANG_NAMES.get(lang, "English")
+    prompt = (
+        f"You are an agricultural advisor for Indian farmers. Respond in {target_language}.\n"
+        "Give 2 to 3 short, practical actions based ONLY on the JSON context below.\n"
+        "Rules: Never invent weather, soil values, pesticide names, or fertilizer doses. "
+        "If pest/disease is reported, advise inspection and contacting KVK (1800-180-1551) before spraying.\n"
+        "Return JSON: {\"advice\": [{\"title\": str, \"action\": str, \"reason\": str, \"source_urls\": [str]}]}.\n"
+        f"Context:\n{json.dumps(context_payload, ensure_ascii=False)}"
+    )
+    try:
+        from google import genai
+        from google.genai import types
+
+        client = genai.Client(api_key=settings.gemini_api_key)
+        resp = await client.aio.models.generate_content(
+            model=settings.gemini_model,
+            contents=prompt,
+            config=types.GenerateContentConfig(response_mime_type="application/json"),
+        )
+        parsed = json.loads(resp.text or "{}")
+        items = parsed.get("advice") or []
+        if not isinstance(items, list) or not items:
+            raise ValueError("Empty AI advice response.")
+        return {
+            "mode": "live_ai",
+            "model": settings.gemini_model,
+            "advice": items[:3],
+        }
+    except Exception as exc:
+        return {
+            "mode": "fallback_advisory",
+            "ai_error": f"AI service unavailable: {exc}",
+            "advice": fallback_recs,
+        }

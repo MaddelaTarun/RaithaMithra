@@ -219,6 +219,10 @@ def _area(text: str) -> tuple[float | None, str | None]:
 
 
 def _days_ago(text: str) -> int | None:
+    if any(w in text for w in ("yesterday", "कल", "ನಿನ್ನೆ", "நேற்று")):
+        return 1
+    if any(w in text for w in ("today", "आज", "ಇಂದು", "இன்று")):
+        return 0
     match = re.search(r"(\d+(?:\.\d+)?)\s*(?:days?|din|दिन|ದಿನ|நாட்)", text)
     if match:
         return int(float(match.group(1)))
@@ -253,11 +257,13 @@ def _observation_kind(text: str) -> str | None:
 
 def _extract_location(text: str) -> str | None:
     match = re.search(
-        r"(?:farm (?:is )?(?:in|at)|i am in|we are in|(?:acres?|hectares?|guntas?)\s+(?:in|at))\s+([A-Za-z][A-Za-z '-]{1,40}?)(?=[.,!?]|$)",
+        r"(?:farm (?:is )?(?:in|at)|i am in|we are in|\bin|\bat)\s+([A-Za-z][A-Za-z '-]{1,40}?)(?=\s+(?:yesterday|today|last|for|with|and|on)\b|[.,!?]|$)",
         text, re.I,
     )
     if match:
-        return match.group(1).strip(" .")
+        cand = match.group(1).strip(" .")
+        if cand.lower() not in {"the", "my", "this", "a", "an", "field", "farm", "days", "weeks"}:
+            return cand
     words = text.split()
     for index, word in enumerate(words):
         # shortcut: Indian-script place names are recovered by suffix stripping, upgrade to NER if place accuracy matters

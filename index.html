@@ -339,18 +339,14 @@
       <section class="my-farm" id="myFarm" aria-label="My Farm">
         <div class="farm-header">
           <div>
-            <p class="eyebrow"><span class="status-dot"></span><span data-farm-i18n="kicker">My Farm · AI Crop Monitoring</span></p>
-            <h2 class="farm-title" data-farm-i18n="title">My Farm &amp; Crop Advisory</h2>
-            <p class="farm-sub" id="farmFarmerLabel" data-farm-i18n="subtitle">Track your fields, growth stages, weather, soil health, and smart alerts.</p>
+            <p class="eyebrow"><span class="status-dot"></span><span data-farm-i18n="kicker">My Farm · ನನ್ನ ಹೊಲ</span></p>
+            <h2 class="farm-title" data-farm-i18n="title">My Farm</h2>
+            <p class="farm-sub" data-farm-i18n="subtitle">Simple crop tracking, live weather, AI advice, and voice alerts.</p>
           </div>
           <div class="farm-header-actions">
-            <button class="btn-secondary" id="farmManageFieldsBtn" type="button">
-              <svg class="icon"><use href="#i-pin"/></svg>
-              <span data-farm-i18n="manageFields">Farms &amp; Fields</span>
-            </button>
             <button class="btn-secondary" id="farmVoiceAddBtn" type="button">
               <svg class="icon"><use href="#i-mic"/></svg>
-              <span data-farm-i18n="voiceRegister">Voice Register</span>
+              <span data-farm-i18n="voiceRegister">Voice Add Crop</span>
             </button>
             <button class="btn-primary" id="farmAddCropBtn" type="button">
               <svg class="icon"><use href="#i-plus"/></svg>
@@ -359,76 +355,68 @@
           </div>
         </div>
 
-        <div class="farm-stats" id="farmStats">
-          <div class="stat-card">
-            <span class="stat-label" data-farm-i18n="totalArea">Total Cultivated Area</span>
-            <strong class="stat-val" id="statTotalArea">0 acres</strong>
-            <span class="stat-meta" id="statFieldCount">0 fields</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label" data-farm-i18n="activeCrops">Active Crops</span>
-            <strong class="stat-val" id="statActiveCrops">0</strong>
-            <span class="stat-meta" id="statFarmCount">0 farms</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label" data-farm-i18n="upcomingTasks">Upcoming Activities</span>
-            <strong class="stat-val" id="statRecsCount">0</strong>
-            <span class="stat-meta" data-farm-i18n="groundedRules">Weather &amp; stage grounded</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label" data-farm-i18n="activeAlerts">Smart Alerts</span>
-            <strong class="stat-val" id="statAlertCount">0</strong>
-            <span class="stat-meta" id="statNextAlert" data-farm-i18n="allCaughtUp">All caught up</span>
-          </div>
-        </div>
-
-        <div class="farm-grid">
-          <div class="farm-main-col">
-            <div class="farm-section-head">
-              <h3 data-farm-i18n="cropsHeading">Registered Crops</h3>
-              <label class="farm-toggle">
-                <input type="checkbox" id="farmShowArchived">
-                <span data-farm-i18n="showArchived">Show archived</span>
-              </label>
+        <div class="farm-simple-grid">
+          <!-- 1. My Crops -->
+          <article class="card farm-section-card">
+            <div class="card-head">
+              <div>
+                <p class="card-kicker" data-farm-i18n="cropsKicker">Step 1</p>
+                <h3 data-farm-i18n="cropsHeading">My Crops</h3>
+              </div>
+              <span class="badge" id="farmCropCountBadge">0</span>
             </div>
             <div class="crop-cards" id="farmCropCards"></div>
+          </article>
 
-            <div class="crop-detail card" id="farmCropDetail" hidden></div>
-          </div>
-
-          <aside class="farm-side-col">
-            <article class="card farm-notif-card">
-              <div class="card-head">
-                <div>
-                  <p class="card-kicker" data-farm-i18n="notifKicker">Notification Center</p>
-                  <h3 data-farm-i18n="notifTitle">Smart Farm Alerts</h3>
-                </div>
-                <div class="notif-head-actions">
-                  <button class="ghost-icon" id="farmRefreshAlertsBtn" type="button" title="Generate &amp; refresh alerts" aria-label="Refresh alerts">
-                    <svg class="icon"><use href="#i-refresh"/></svg>
-                  </button>
-                  <button class="ghost-icon" id="farmNotifPrefsBtn" type="button" title="Notification preferences" aria-label="Notification preferences">
-                    <svg class="icon"><use href="#i-bell"/></svg>
-                  </button>
-                </div>
+          <!-- 2. Weather -->
+          <article class="card farm-section-card">
+            <div class="card-head">
+              <div>
+                <p class="card-kicker" data-farm-i18n="weatherKicker">Open-Meteo</p>
+                <h3 data-farm-i18n="weatherHeading">Weather</h3>
               </div>
-              <div class="notif-list" id="farmNotifList"></div>
-              <details class="notif-history-wrap" id="farmNotifHistoryWrap">
-                <summary data-farm-i18n="notifHistory">Notification history</summary>
-                <div class="notif-history-list" id="farmNotifHistory"></div>
-              </details>
-            </article>
-
-            <article class="card farm-activity-card">
-              <div class="card-head">
-                <div>
-                  <p class="card-kicker" data-farm-i18n="advisoryKicker">Farm Intelligence</p>
-                  <h3 data-farm-i18n="upcomingActivities">Upcoming Activities</h3>
-                </div>
+              <div class="notif-head-actions">
+                <button class="btn-secondary btn-sm" id="farmChangeLocBtn" type="button" data-farm-i18n="changeLocation">Location</button>
+                <button class="ghost-icon" id="farmRefreshWeatherBtn" type="button" aria-label="Refresh weather">
+                  <svg class="icon"><use href="#i-refresh"/></svg>
+                </button>
               </div>
-              <div class="activity-list" id="farmActivityList"></div>
-            </article>
-          </aside>
+            </div>
+            <div id="farmWeatherBox"></div>
+          </article>
+
+          <!-- 3. AI Advice -->
+          <article class="card farm-section-card">
+            <div class="card-head">
+              <div>
+                <p class="card-kicker" id="farmAiModeBadge" data-farm-i18n="aiKicker">AI Advice</p>
+                <h3 data-farm-i18n="aiHeading">Crop Advice</h3>
+              </div>
+              <button class="btn-secondary btn-sm" id="farmRefreshAdviceBtn" type="button">
+                <svg class="icon"><use href="#i-sparkle"/></svg>
+                <span data-farm-i18n="getAdvice">Refresh Advice</span>
+              </button>
+            </div>
+            <div id="farmAdviceBox"></div>
+          </article>
+
+          <!-- 4. Voice Alerts -->
+          <article class="card farm-section-card">
+            <div class="card-head">
+              <div>
+                <p class="card-kicker" data-farm-i18n="notifKicker">Voice Alerts</p>
+                <h3 data-farm-i18n="notifTitle">Important Alerts</h3>
+              </div>
+              <button class="ghost-icon" id="farmRefreshAlertsBtn" type="button" aria-label="Check alerts">
+                <svg class="icon"><use href="#i-refresh"/></svg>
+              </button>
+            </div>
+            <div class="notif-list" id="farmNotifList"></div>
+            <details class="notif-history-wrap" id="farmNotifHistoryWrap">
+              <summary data-farm-i18n="notifHistory">Alert history</summary>
+              <div class="notif-history-list" id="farmNotifHistory"></div>
+            </details>
+          </article>
         </div>
       </section>
     </div>

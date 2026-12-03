@@ -19,6 +19,7 @@ from backend.config import ROOT_DIR
 from backend.farm import catalog, chat, db, intelligence, notifications
 from backend.farm.service import FarmService, get_service
 from backend.services.stt import transcribe_audio
+from backend.tools.weather import search_locations
 
 router = APIRouter(prefix="/api/farm", tags=["farm"])
 
@@ -284,6 +285,16 @@ async def get_cycle(cycle_id: int, farmer_id: int | None = None, lang: str = "en
     return detail
 
 
+@router.get("/cycles/{cycle_id}/advice")
+async def cycle_advice(cycle_id: int, farmer_id: int | None = None, lang: str = "en") -> dict[str, Any]:
+    service = get_service()
+    _cycle(service, cycle_id, farmer_id)
+    result = await intelligence.generate_ai_advice(service, cycle_id, _lang(lang))
+    if not result:
+        raise HTTPException(status_code=404, detail="Crop not found.")
+    return result
+
+
 @router.patch("/cycles/{cycle_id}")
 def update_cycle(cycle_id: int, payload: CyclePatch, farmer_id: int | None = None) -> dict[str, Any]:
     service = get_service()
@@ -441,6 +452,26 @@ def observation_image(observation_id: int, farmer_id: int = Query(...)) -> FileR
 
 
 # ---------------- weather / intelligence / dashboard ----------------
+
+@router.get("/locations/search")
+async def locations_search(q: str = Query(..., min_length=2, max_length=80)) -> dict[str, Any]:
+    try:
+        items = await search_locations(q, count=5)
+        return {
+            "locations": [
+                {
+                    "name": r.get("name"),
+                    "admin1": r.get("admin1"),
+                    "latitude": r.get("latitude"),
+                    "longitude": r.get("longitude"),
+                    "label": ", ".join(p for p in (r.get("name"), r.get("admin1")) if p),
+                }
+                for r in items
+            ]
+        }
+    except Exception as exc:
+        return {"locations": [], "error": f"Location search unavailable: {exc}"}
+
 
 @router.get("/weather")
 async def field_weather(field_id: int = Query(...), farmer_id: int | None = None,

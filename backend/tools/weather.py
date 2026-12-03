@@ -124,6 +124,36 @@ async def get_weather_at(latitude: float, longitude: float, label: str = "Farm")
         return {"error": f"Weather lookup failed: {exc}"}
 
 
+async def search_locations(query: str, count: int = 5) -> list[dict[str, Any]]:
+    """Search Open-Meteo geocoding API with smart fallback for 'City State' strings."""
+    raw = (query or "").strip()
+    if not raw:
+        return []
+    candidates = [raw]
+    if "," in raw:
+        candidates.append(raw.split(",", 1)[0].strip())
+    parts = raw.split()
+    if len(parts) > 1:
+        candidates.append(parts[0].strip(","))
+    seen: set[str] = set()
+    async with httpx.AsyncClient(timeout=8.0) as client:
+        for cand in candidates:
+            key = cand.lower()
+            if not cand or key in seen:
+                continue
+            seen.add(key)
+            resp = await client.get(
+                GEOCODE_URL,
+                params={"name": cand, "count": count, "language": "en", "format": "json"},
+            )
+            resp.raise_for_status()
+            results = resp.json().get("results") or []
+            if results:
+                in_results = [r for r in results if r.get("country_code") == "IN"]
+                return in_results or results
+    return []
+
+
 async def get_weather_forecast(location: str = "Kolar") -> dict[str, Any]:
     """Fetch 3-day weather forecast and spraying advisory for an Indian location.
 
@@ -131,22 +161,21 @@ async def get_weather_forecast(location: str = "Kolar") -> dict[str, Any]:
     """
     loc_query = (location or "Kolar").strip()
     try:
+        results = await search_locations(loc_query, count=5)
+        if not results:
+            return {"error": f"Could not find location '{loc_query}'."}
+
+        # Prefer India match, and match state/admin1 if mentioned in the query.
+        lower_q = loc_query.lower()
+        chosen = next(
+            (r for r in results if r.get("admin1") and r["admin1"].lower() in lower_q),
+            next((r for r in results if r.get("country_code") == "IN"), results[0]),
+        )
+        display_name = chosen.get("name", loc_query)
+        admin1 = chosen.get("admin1", "")
+        full_location = f"{display_name}, {admin1}".strip(", ")
+
         async with httpx.AsyncClient(timeout=8.0) as client:
-            geo_resp = await client.get(
-                GEOCODE_URL,
-                params={"name": loc_query, "count": 5, "language": "en", "format": "json"},
-            )
-            geo_resp.raise_for_status()
-            results = geo_resp.json().get("results") or []
-            if not results:
-                return {"error": f"Could not find location '{loc_query}'."}
-
-            # Prefer India match when multiple countries share a city name.
-            chosen = next((r for r in results if r.get("country_code") == "IN"), results[0])
-            display_name = chosen.get("name", loc_query)
-            admin1 = chosen.get("admin1", "")
-            full_location = f"{display_name}, {admin1}".strip(", ")
-
             fc_resp = await client.get(
                 FORECAST_URL,
                 params={

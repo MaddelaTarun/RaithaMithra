@@ -169,3 +169,27 @@ def test_catalog_and_original_ui_endpoints(farm_client):
     assert "myFarm" in index.text
     assert "RaithaMithra" in index.text
     assert client.get("/api/health").status_code == 200
+
+
+def test_yesterday_voice_registration_and_ai_advice_fallback(farm_client, monkeypatch):
+    client, _ = farm_client
+    farmer = client.post("/api/farm/farmers", json={"name": "Lakshmi", "language": "en"}).json()
+
+    r1 = client.post("/api/farm/chat", json={
+        "farmer_id": farmer["id"], "lang": "en",
+        "text": "I planted one acre of tomato in Mysore yesterday.",
+    }).json()
+    assert "confirm" in r1["text"].lower()
+    r2 = client.post("/api/farm/chat", json={"farmer_id": farmer["id"], "lang": "en", "text": "yes"}).json()
+    assert r2.get("data", {}).get("saved") is True
+
+    cycles = client.get(f"/api/farm/cycles?farmer_id={farmer['id']}").json()["crops"]
+    assert cycles[0]["days_after_sowing"] == 1
+    assert "mysore" in (cycles[0]["crop"].get("farm_location") or "").lower()
+
+    # AI advice endpoint clearly marks fallback when GEMINI_API_KEY is unset
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    with patch("backend.farm.intelligence.get_weather_forecast", new=AsyncMock(return_value=_sample_weather("Mysore"))):
+        adv = client.get(f"/api/farm/cycles/{cycles[0]['crop']['id']}/advice?farmer_id={farmer['id']}&lang=en").json()
+        assert adv["mode"] == "fallback_advisory"
+        assert len(adv["advice"]) >= 1
