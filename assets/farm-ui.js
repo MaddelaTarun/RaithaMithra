@@ -272,7 +272,13 @@
     document.addEventListener('rm:langchange', function (e) {
       ctx.lang = (e.detail && e.detail.lang) || 'en';
       applyFarmI18n();
-      reloadAll();
+      if (ctx.farmer) {
+        Api.generateNotifications(ctx.farmer.id, ctx.lang).catch(function () {}).finally(function () {
+          reloadAll();
+        });
+      } else {
+        reloadAll();
+      }
     });
     document.addEventListener('rm:chatfarmupdate', function () { reloadAll(); });
   }

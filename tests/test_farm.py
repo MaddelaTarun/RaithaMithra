@@ -141,12 +141,19 @@ def test_weather_soil_recommendations_and_multilingual_notifications(farm_client
         categories = {r["category"] for r in detail["recommendations"]}
         assert "rain_precaution" in categories
 
-        # H & I. Generate localized notifications & verify deduplication
+        # H & I. Generate localized notifications, verify deduplication & language switch
         gen1 = client.post(f"/api/farm/notifications/generate?farmer_id={farmer['id']}").json()
         assert len(gen1["created"]) >= 1
         notifs = client.get(f"/api/farm/notifications?farmer_id={farmer['id']}").json()["notifications"]
         assert len(notifs) >= 1
         assert notifs[0]["language"] == "ta"
+
+        # Switching language to Kannada updates existing notifications to Kannada without duplicating
+        count_before = len(notifs)
+        client.post(f"/api/farm/notifications/generate?farmer_id={farmer['id']}&lang=kn")
+        notifs_kn = client.get(f"/api/farm/notifications?farmer_id={farmer['id']}").json()["notifications"]
+        assert len(notifs_kn) == count_before
+        assert all(n["language"] == "kn" for n in notifs_kn)
 
         # K. Mark notification completed and verify history
         nid = notifs[0]["notification_id"]

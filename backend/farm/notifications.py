@@ -235,13 +235,21 @@ def create_notification(service: FarmService, farmer_id: int, field_id: int | No
     prefs = get_prefs(service, farmer_id)
     if prefs["enabled_categories"] and category not in prefs["enabled_categories"]:
         return None
+    lang = language if language in {"en", "hi", "kn", "ta"} else "en"
+    localized = _text(category, lang, values)
+    action_text = localized["action"] if category in TEMPLATES and category != "advisory" else (recommended_action or localized["action"])
     if dedupe_key:
         with service._conn() as conn:
             existing = db.one(conn, "SELECT * FROM notifications WHERE dedupe_key = ?", (dedupe_key,))
-        if existing:
-            existing["source_urls"] = json.loads(existing["source_urls"] or "[]")
-            return existing
-    localized = _text(category, language, values)
+            if existing:
+                if existing.get("language") != lang:
+                    conn.execute(
+                        "UPDATE notifications SET title = ?, message = ?, recommended_action = ?, language = ? WHERE id = ?",
+                        (localized["title"], localized["message"], action_text, lang, existing["id"]),
+                    )
+                    existing = db.one(conn, "SELECT * FROM notifications WHERE id = ?", (existing["id"],)) or existing
+                existing["source_urls"] = json.loads(existing["source_urls"] or "[]")
+                return existing
     scheduled_at, status = _delivery_time(prefs)
     notification_id = new_notification_id()
     with service._conn() as conn:
@@ -251,8 +259,8 @@ def create_notification(service: FarmService, farmer_id: int, field_id: int | No
             " scheduled_at, status, dedupe_key)"
             " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (notification_id, farmer_id, field_id, crop_id, localized["title"], localized["message"],
-             language if language in {"en", "hi", "kn", "ta"} else "en", category, priority,
-             recommended_action or localized["action"], json.dumps(source_urls or []), confidence,
+             lang, category, priority,
+             action_text, json.dumps(source_urls or []), confidence,
              now_iso(), scheduled_at, status, dedupe_key),
         )
         row = db.one(conn, "SELECT * FROM notifications WHERE dedupe_key = ? OR notification_id = ?",
@@ -278,8 +286,12 @@ async def ensure_for_cycle(service: FarmService, cycle: dict[str, Any]) -> list[
         "stage": catalog.stage_label(cycle.get("stage"), cycle.get("crop_key")),
         "days": intelligence.days_after_sowing(cycle),
     }
+    if lang != "en":
+        existing_lang = lang
+    else:
+        existing_lang = lang
     stage_note = create_notification(
-        service, cycle["farmer_id"], cycle["field_id"], cycle["id"], lang, "stage_reminder", "normal",
+        service, cycle["farmer_id"], cycle["field_id"], cycle["id"], existing_lang, "stage_reminder", "normal",
         stage_values, source_urls=["https://www.icar.org.in/"], confidence=0.9,
         dedupe_key=f"stage:{cycle['id']}:{cycle.get('stage')}",
     )

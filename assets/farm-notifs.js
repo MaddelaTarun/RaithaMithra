@@ -3,7 +3,12 @@
   'use strict';
 
   var Api = window.RMFarmApi;
+  var I18n = window.RMFarmI18n;
   var popupShownForSession = false;
+
+  function t(lang, key) {
+    return I18n ? I18n.t(lang, key) : key;
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -44,7 +49,7 @@
     badge.hidden = unread.length === 0;
 
     if (!ctx.notifications.length) {
-      listEl.innerHTML = '<div class="farm-empty">No notifications yet.</div>';
+      listEl.innerHTML = '<div class="farm-empty">' + esc(t(ctx.lang, 'noNotifs')) + '</div>';
       return;
     }
 
@@ -57,8 +62,8 @@
         '</div>' +
         '<p class="notif-dd-msg">' + esc(n.message) + '</p>' +
         '<div class="notif-actions">' +
-          '<button type="button" data-dd-act="play" aria-label="Listen">🔊 Listen</button>' +
-          (isUnread(n) ? '<button type="button" data-dd-act="read">Mark read</button>' : '') +
+          '<button type="button" data-dd-act="play" aria-label="Listen">🔊 ' + esc(t(ctx.lang, 'playAlert')) + '</button>' +
+          (isUnread(n) ? '<button type="button" data-dd-act="read">' + esc(t(ctx.lang, 'markRead')) + '</button>' : '') +
           '<button type="button" data-dd-act="details">Details</button>' +
         '</div>' +
       '</div>';
@@ -81,8 +86,8 @@
       '<span>' + esc(top.message) + '</span>' +
     '</div>' +
     '<div class="notif-bottom-actions" data-nid="' + esc(top.notification_id) + '">' +
-      '<button type="button" class="btn-secondary btn-sm" data-bar-act="play">🔊 Listen</button>' +
-      '<button type="button" class="btn-secondary btn-sm" data-bar-act="complete">Completed</button>' +
+      '<button type="button" class="btn-secondary btn-sm" data-bar-act="play">🔊 ' + esc(t(ctx.lang, 'playAlert')) + '</button>' +
+      '<button type="button" class="btn-secondary btn-sm" data-bar-act="complete">' + esc(t(ctx.lang, 'markDone')) + '</button>' +
       '<button type="button" class="btn-secondary btn-sm" data-bar-act="dismiss">Dismiss</button>' +
     '</div>';
   }
@@ -102,8 +107,8 @@
         '<div class="notif-dd-row"><strong>' + esc(n.title) + '</strong><span class="badge">' + esc(n.priority) + '</span></div>' +
         '<p>' + esc(n.message) + '</p>' +
         '<div class="notif-actions">' +
-          '<button type="button" data-pop-act="play">🔊 Listen</button>' +
-          '<button type="button" data-pop-act="read">Mark as read</button>' +
+          '<button type="button" data-pop-act="play">🔊 ' + esc(t(ctx.lang, 'playAlert')) + '</button>' +
+          '<button type="button" data-pop-act="read">' + esc(t(ctx.lang, 'markRead')) + '</button>' +
           '<button type="button" data-pop-act="snooze">Remind me later</button>' +
         '</div>' +
       '</div>';
