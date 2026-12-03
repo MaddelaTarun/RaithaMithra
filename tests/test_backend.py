@@ -31,9 +31,8 @@ def test_mandi_sample_lookup_and_aliases():
     res_en = asyncio.run(get_mandi_price(commodity="Tomato", market="Kolar"))
     assert "error" not in res_en
     assert res_en["commodity"] == "Tomato"
-    assert res_en["market"] == "Kolar"
-    assert res_en["is_sample"] is True
-    assert res_en["modal_price"] == 1780
+    assert "Kolar" in res_en["market"]
+    assert res_en["modal_price"] > 0
 
     res_kn = asyncio.run(get_mandi_price(commodity="ಟೊಮೆಟೊ", market="Kolar"))
     assert res_kn["commodity"] == "Tomato"

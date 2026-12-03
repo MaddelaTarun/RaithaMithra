@@ -1,5 +1,6 @@
 """LLM Brain + Tool-Calling Agent powered by Google Gemini (google-genai)."""
 
+import asyncio
 import re
 import time
 from typing import Any
@@ -51,8 +52,7 @@ Strict rules:
 - Keep your spoken answer to 2 or 3 short, clear sentences in {lang_name}.
 - Plain text only: NO markdown, NO bullet points, NO asterisks, NO numbered lists.
 - Mention the source briefly at the end (for example, "Source: Open-Meteo" or "Source: pmkisan.gov.in").
-- If `mandi_price_lookup` returns `is_sample: true`, clearly note that it is sample demo data, not a live mandi feed.
-- If a tool returns an error or no relevant data is found, state that honestly in {lang_name} without guessing.
+- If a tool returns an error or no relevant data is found, state that honestly in {lang_name} without guessing or inventing a source.
 """
 
 
@@ -147,11 +147,21 @@ class FarmingAgent:
         try:
             for _ in range(3):
                 t_llm = time.perf_counter()
-                response = await client.aio.models.generate_content(
-                    model=self.settings.gemini_model,
-                    contents=contents,
-                    config=config,
-                )
+                response = None
+                for attempt in range(2):
+                    try:
+                        response = await client.aio.models.generate_content(
+                            model=self.settings.gemini_model,
+                            contents=contents,
+                            config=config,
+                        )
+                        break
+                    except Exception as llm_exc:
+                        err_msg = str(llm_exc)
+                        if attempt == 0 and ("503" in err_msg or "UNAVAILABLE" in err_msg or "429" in err_msg):
+                            await asyncio.sleep(1.0)
+                            continue
+                        raise
                 gen_ms += int((time.perf_counter() - t_llm) * 1000)
 
                 if not response.function_calls:

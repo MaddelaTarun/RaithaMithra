@@ -44,6 +44,61 @@
     "source": "Agmarknet (sample)"
   },
   {
+    "commodity": "Carrot",
+    "market": "Kolar",
+    "state": "Karnataka",
+    "min_price": 2200,
+    "modal_price": 2650,
+    "max_price": 3100,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Cabbage",
+    "market": "Kolar",
+    "state": "Karnataka",
+    "min_price": 900,
+    "modal_price": 1200,
+    "max_price": 1500,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Beans",
+    "market": "Kolar",
+    "state": "Karnataka",
+    "min_price": 3400,
+    "modal_price": 3950,
+    "max_price": 4500,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Green Chilli",
+    "market": "Kolar",
+    "state": "Karnataka",
+    "min_price": 2800,
+    "modal_price": 3300,
+    "max_price": 3850,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Carrot",
+    "market": "Bengaluru",
+    "state": "Karnataka",
+    "min_price": 2400,
+    "modal_price": 2850,
+    "max_price": 3300,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
     "commodity": "Tomato",
     "market": "Bengaluru",
     "state": "Karnataka",
@@ -72,6 +127,17 @@
     "min_price": 3300,
     "modal_price": 3550,
     "max_price": 3800,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Paddy",
+    "market": "Mandya",
+    "state": "Karnataka",
+    "min_price": 2200,
+    "modal_price": 2350,
+    "max_price": 2500,
     "unit": "INR/quintal",
     "date": "2026-12-03",
     "source": "Agmarknet (sample)"
