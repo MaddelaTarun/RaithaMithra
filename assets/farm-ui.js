@@ -293,8 +293,9 @@
       ctx.lang = (e.detail && e.detail.lang) || 'en';
       applyFarmI18n();
       if (ctx.farmer) {
-        Api.generateNotifications(ctx.farmer.id, ctx.lang).catch(function () {}).finally(function () {
+        Api.generateNotifications(ctx.farmer.id, ctx.lang).catch(function () { }).finally(function () {
           reloadAll();
+          if (ctx.selectedCycleId) loadSelectedWeatherAndAdvice(false);
         });
       } else {
         reloadAll();
