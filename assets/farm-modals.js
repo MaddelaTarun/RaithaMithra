@@ -157,15 +157,18 @@
         navigator.geolocation.getCurrentPosition(function (pos) {
           var lat = Number(pos.coords.latitude.toFixed(5));
           var lon = Number(pos.coords.longitude.toFixed(5));
-          Api.reverseGeocode(lat, lon).then(function (geo) {
+          var applyLoc = function (name) {
             var d = loadDraft();
             d.latitude = lat;
             d.longitude = lon;
-            d.location_name = geo.label || (lat + ', ' + lon);
+            d.location_name = name;
             saveDraft(d);
-            document.getElementById('wizLoc').value = d.location_name;
+            var locEl = document.getElementById('wizLoc');
+            if (locEl) locEl.value = d.location_name;
             status.textContent = d.location_name + ' (' + lat + ', ' + lon + ')';
-          });
+          };
+          Api.reverseGeocode(lat, lon).then(function (geo) { applyLoc(geo.label || (lat + ', ' + lon)); })
+            .catch(function () { applyLoc(lat + ', ' + lon); });
         }, function () {
           status.textContent = 'Location permission denied — please type your town/village.';
         });
