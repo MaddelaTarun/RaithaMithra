@@ -65,6 +65,9 @@
     searchLocations: function (q) {
       return req('/locations/search?q=' + encodeURIComponent(q));
     },
+    reverseGeocode: function (lat, lon) {
+      return req('/locations/reverse?lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon));
+    },
     createCycle: function (data) { return req('/cycles', jsonOpts('POST', data)); },
     updateCycle: function (cycleId, farmerId, data) {
       return req('/cycles/' + cycleId + '?farmer_id=' + farmerId, jsonOpts('PATCH', data));

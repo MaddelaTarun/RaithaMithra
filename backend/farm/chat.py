@@ -129,6 +129,12 @@ MESSAGES: dict[str, dict[str, str]] = {
         "kn": "ಈಗ ಹವಾಮಾನ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ, ಹಾಗಾಗಿ ಊಹಿಸುವುದಿಲ್ಲ. {action}",
         "ta": "இப்போது வானிலை தரவு இல்லை, எனவே ஊகிக்க மாட்டேன். {action}",
     },
+    "need_date": {
+        "en": "On which date did you plant {crop}? For example today, yesterday, or 2026-11-15.",
+        "hi": "आपने {crop} किस तारीख को बोई? जैसे आज, कल, या 2026-11-15।",
+        "kn": "ನೀವು {crop} ಯಾವ ದಿನಾಂಕದಂದು ನೆಟ್ಟಿದ್ದೀರಿ? ಉದಾಹರಣೆಗೆ ಇಂದು, ನಿನ್ನೆ, ಅಥವಾ 2026-11-15.",
+        "ta": "நீங்கள் {crop} எந்த தேதியில் நட்டீர்கள்? உதாரணமாக இன்று, நேற்று, அல்லது 2026-11-15.",
+    },
     "default_field": {"en": "Field 1", "hi": "खेत 1", "kn": "ಹೊಲ 1", "ta": "நிலம் 1"},
 }
 
@@ -216,6 +222,24 @@ def _area(text: str) -> tuple[float | None, str | None]:
             if number:
                 return number, unit
     return None, None
+
+
+def _extract_date(text: str) -> str | None:
+    iso = re.search(r"\b(20\d{2})-(\d{1,2})-(\d{1,2})\b", text)
+    if iso:
+        try:
+            from datetime import date as _date
+            return _date(int(iso.group(1)), int(iso.group(2)), int(iso.group(3))).isoformat()
+        except ValueError:
+            return None
+    dmy = re.search(r"\b(\d{1,2})[/-](\d{1,2})[/-](20\d{2})\b", text)
+    if dmy:
+        try:
+            from datetime import date as _date
+            return _date(int(dmy.group(3)), int(dmy.group(2)), int(dmy.group(1))).isoformat()
+        except ValueError:
+            return None
+    return None
 
 
 def _days_ago(text: str) -> int | None:
@@ -354,6 +378,9 @@ def _draft(text: str) -> dict[str, Any]:
     area, unit = _area(text)
     crop = _crop(text)
     days = _days_ago(text)
+    sowing_date = _extract_date(text)
+    if not sowing_date and days is not None:
+        sowing_date = (today() - timedelta(days=days)).isoformat()
     return {
         "crop_name": crop["name"] if crop else None,
         "crop_key": crop["id"] if crop else None,
@@ -361,6 +388,7 @@ def _draft(text: str) -> dict[str, Any]:
         "area": area,
         "area_unit": unit,
         "days": days,
+        "sowing_date": sowing_date,
         "stage": _stage(text, crop["id"] if crop else None),
         "location": _extract_location(text),
     }
@@ -369,9 +397,14 @@ def _draft(text: str) -> dict[str, Any]:
 def _merge(draft: dict[str, Any], text: str, existing: dict[str, Any]) -> dict[str, Any]:
     extra = _draft(text)
     merged = dict(existing)
-    for key in ("crop_name", "crop_key", "area", "area_unit", "days", "stage", "location"):
+    for key in ("crop_name", "crop_key", "area", "area_unit", "days", "sowing_date", "stage", "location"):
         if extra.get(key) is not None:
             merged[key] = extra[key]
+    clean = text.strip(" .,!?")
+    if not merged.get("crop_name") and clean and len(clean.split()) <= 3 and not _area(text)[0] and _days_ago(text) is None and not _extract_date(text):
+        merged["crop_name"] = clean.title()
+    elif merged.get("crop_name") and merged.get("area") and merged.get("sowing_date") and not merged.get("location") and clean and len(clean.split()) <= 4 and not _is_yes(clean) and not _is_no(clean):
+        merged["location"] = clean.title()
     return merged
 
 
@@ -387,23 +420,26 @@ def _registration_turn(service: FarmService, farmer: dict[str, Any], lang: str,
     draft = dict(draft)
     if not draft.get("crop_name"):
         _PENDING[farmer["id"]] = draft
-        return _reply(_t(lang, "need_crop"), "register_crop", needs_confirmation=False)
+        return _reply(_t(lang, "need_crop"), "register_crop", needs_confirmation=False, draft=draft)
     if not draft.get("area"):
         _PENDING[farmer["id"]] = draft
-        return _reply(_t(lang, "need_area", crop=draft["crop_name"]), "register_crop", needs_confirmation=False)
+        return _reply(_t(lang, "need_area", crop=draft["crop_name"]), "register_crop", needs_confirmation=False, draft=draft)
+    if not draft.get("sowing_date"):
+        _PENDING[farmer["id"]] = draft
+        return _reply(_t(lang, "need_date", crop=draft["crop_name"]), "register_crop", needs_confirmation=False, draft=draft)
     location = draft.get("location") or _location_of(service, farmer)
     if not location:
         _PENDING[farmer["id"]] = draft
-        return _reply(_t(lang, "need_location"), "register_crop", needs_confirmation=False)
+        return _reply(_t(lang, "need_location"), "register_crop", needs_confirmation=False, draft=draft)
+    draft["location"] = location
     field_name, _ = _field_label(service, farmer["id"], lang)
-    sowing = (today() - timedelta(days=draft["days"])).isoformat() if draft.get("days") is not None else today().isoformat()
-    draft["sowing_date"] = sowing
+    sowing = draft["sowing_date"]
     draft["unit"] = draft.get("area_unit") or "acres"
     _PENDING[farmer["id"]] = {"action": "confirm", "draft": draft}
     return _reply(
         _t(lang, "confirm", crop=draft["crop_name"], area=_fmt(draft["area"]), unit=draft["unit"],
            field=field_name, date=sowing),
-        "register_crop", needs_confirmation=True,
+        "register_crop", needs_confirmation=True, draft=draft,
     )
 
 

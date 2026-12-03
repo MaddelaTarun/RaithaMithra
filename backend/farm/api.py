@@ -19,7 +19,7 @@ from backend.config import ROOT_DIR
 from backend.farm import catalog, chat, db, intelligence, notifications
 from backend.farm.service import FarmService, get_service
 from backend.services.stt import transcribe_audio
-from backend.tools.weather import search_locations
+from backend.tools.weather import reverse_geocode, search_locations
 
 router = APIRouter(prefix="/api/farm", tags=["farm"])
 
@@ -471,6 +471,11 @@ async def locations_search(q: str = Query(..., min_length=2, max_length=80)) -> 
         }
     except Exception as exc:
         return {"locations": [], "error": f"Location search unavailable: {exc}"}
+
+
+@router.get("/locations/reverse")
+async def locations_reverse(lat: float = Query(..., ge=-90, le=90), lon: float = Query(..., ge=-180, le=180)) -> dict[str, Any]:
+    return await reverse_geocode(lat, lon)
 
 
 @router.get("/weather")

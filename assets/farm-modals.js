@@ -1,9 +1,10 @@
-/* Simple modals for My Farm: Add Crop (Manual & Voice), Location Search, Report Issue. */
+/* 4-step One-Question-at-a-Time Crop Registration Wizard (Voice + Text + Use My Location). */
 (function () {
   'use strict';
 
   var Api = window.RMFarmApi;
   var I18n = window.RMFarmI18n;
+  var DRAFT_KEY = 'rm-reg-draft';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -12,6 +13,21 @@
   }
 
   function t(lang, key, vars) { return I18n.t(lang, key, vars); }
+
+  function loadDraft() {
+    try {
+      var raw = localStorage.getItem(DRAFT_KEY);
+      return raw ? JSON.parse(raw) : { step: 1 };
+    } catch (e) { return { step: 1 }; }
+  }
+
+  function saveDraft(draft) {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch (e) {}
+  }
+
+  function clearDraft() {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  }
 
   function openModal(title, html) {
     document.getElementById('farmModalTitle').textContent = title;
@@ -28,181 +44,260 @@
     if (window.RMApp && window.RMApp.toast) window.RMApp.toast(msg);
   }
 
-  function openCropModal(ctx, initialTab) {
+  function normalizeDateInput(raw) {
+    var s = (raw || '').trim().toLowerCase();
+    var today = new Date();
+    if (!s) return null;
+    if (/^(today|आज|ಇಂದು|இன்று)$/.test(s)) return today.toISOString().slice(0, 10);
+    if (/^(yesterday|कल|ನಿನ್ನೆ|நேற்று)$/.test(s)) {
+      today.setDate(today.getDate() - 1);
+      return today.toISOString().slice(0, 10);
+    }
+    var daysMatch = s.match(/(\d+)\s*(?:days?|दिन|ದಿನ|நாட்)/);
+    if (daysMatch) {
+      today.setDate(today.getDate() - Number(daysMatch[1]));
+      return today.toISOString().slice(0, 10);
+    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    return null;
+  }
+
+  function parseAreaInput(raw) {
+    var s = (raw || '').trim().toLowerCase();
+    var numMatch = s.match(/(\d+(?:\.\d+)?)/);
+    var num = numMatch ? Number(numMatch[1]) : NaN;
+    if (!num || num <= 0) return null;
+    var unit = 'acres';
+    if (/hectare|ha|हेक्टेयर|ಹೆಕ್ಟೇರ್|ஹெக்டேர்/.test(s)) unit = 'hectares';
+    else if (/gunta|गुंटा|ಗುಂಟೆ|குண்டா/.test(s)) unit = 'guntas';
+    return { area: num, unit: unit };
+  }
+
+  function renderWizard(ctx) {
     var lang = ctx.lang;
-    var tab = initialTab === 'voice' ? 'voice' : 'manual';
-    var cropOptions = (ctx.catalog.crops || []).map(function (c) {
-      return '<option value="' + esc(c.name) + '">';
-    }).join('');
+    var d = loadDraft();
+    var step = d.step || 1;
     var todayStr = new Date().toISOString().slice(0, 10);
+    var html = '<div class="farm-form">';
 
-    var tabsHtml = '<div class="farm-tabs">' +
-      '<button type="button" class="farm-tab ' + (tab === 'manual' ? 'is-active' : '') + '" data-tab="manual">' + esc(t(lang, 'manualTab')) + '</button>' +
-      '<button type="button" class="farm-tab ' + (tab === 'voice' ? 'is-active' : '') + '" data-tab="voice">' + esc(t(lang, 'voiceTab')) + '</button>' +
-    '</div>';
-
-    var manualHtml = '<form class="farm-form" id="cropManualForm" ' + (tab === 'voice' ? 'hidden' : '') + '>' +
-      '<label class="farm-field">Crop Name *' +
-        '<input name="crop_name" list="rmCropList" required placeholder="Tomato, Ragi, Onion...">' +
-        '<datalist id="rmCropList">' + cropOptions + '</datalist>' +
-      '</label>' +
-      '<label class="farm-field">Farm Location *' +
-        '<div style="display:flex;gap:6px">' +
-          '<input name="location_name" id="cropLocInput" required placeholder="Mysore, Kolar..." value="' + esc(ctx.farmer.location_name || '') + '">' +
-          '<button type="button" class="btn-secondary btn-sm" id="cropGpsBtn">' + esc(t(lang, 'useGps')) + '</button>' +
+    if (step === 1) {
+      var opts = (ctx.catalog.crops || []).map(function (c) {
+        return '<option value="' + esc(c.name) + '">' + esc(I18n.cropLabel(lang, c.id)) + '</option>';
+      }).join('');
+      html += '<p><strong>' + esc(t(lang, 'q1Crop')) + '</strong></p>' +
+        '<input id="wizInput" list="wizCropList" placeholder="Tomato, Ragi..." value="' + esc(d.crop_name || '') + '">' +
+        '<datalist id="wizCropList">' + opts + '</datalist>';
+    } else if (step === 2) {
+      html += '<p><strong>' + esc(t(lang, 'q2Area')) + '</strong></p>' +
+        '<div class="farm-form-row">' +
+          '<input id="wizAreaVal" type="number" step="0.01" min="0.01" placeholder="1" value="' + esc(d.area || '') + '">' +
+          '<select id="wizAreaUnit">' +
+            '<option value="acres" ' + (d.area_unit === 'acres' ? 'selected' : '') + '>' + esc(I18n.unitLabel(lang, 'acres')) + '</option>' +
+            '<option value="guntas" ' + (d.area_unit === 'guntas' ? 'selected' : '') + '>' + esc(I18n.unitLabel(lang, 'guntas')) + '</option>' +
+            '<option value="hectares" ' + (d.area_unit === 'hectares' ? 'selected' : '') + '>' + esc(I18n.unitLabel(lang, 'hectares')) + '</option>' +
+          '</select>' +
+        '</div>';
+    } else if (step === 3) {
+      html += '<p><strong>' + esc(t(lang, 'q3Date')) + '</strong></p>' +
+        '<input id="wizDate" type="date" max="' + todayStr + '" value="' + esc(d.sowing_date || todayStr) + '">';
+    } else if (step === 4) {
+      html += '<p><strong>' + esc(t(lang, 'q4Location')) + '</strong></p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button type="button" class="btn-secondary btn-sm" id="wizGpsBtn">' + esc(t(lang, 'useMyLocation')) + '</button>' +
+          '<input id="wizLoc" style="flex:1" placeholder="Mysore, Kolar..." value="' + esc(d.location_name || '') + '">' +
         '</div>' +
-        '<input type="hidden" name="latitude"><input type="hidden" name="longitude">' +
-        '<span id="cropGpsLabel" class="stat-meta"></span>' +
-      '</label>' +
-      '<div class="farm-form-row">' +
-        '<label class="farm-field">Cultivated Area (acres) *<input type="number" step="0.01" min="0.01" name="area" required placeholder="1"></label>' +
-        '<label class="farm-field">Sowing Date *<input type="date" name="sowing_date" max="' + todayStr + '" required value="' + todayStr + '"></label>' +
-      '</div>' +
-      '<button type="submit" class="btn-primary">' + esc(t(lang, 'saveCrop')) + '</button>' +
-    '</form>';
-
-    var voiceHtml = '<div class="voice-reg-box" id="cropVoiceBox" ' + (tab === 'manual' ? 'hidden' : '') + '>' +
-      '<p class="stat-meta">' + esc(t(lang, 'voicePromptHint')) + '</p>' +
-      '<div class="voice-reg-log" id="voiceRegLog"></div>' +
-      '<div class="farm-form-row">' +
-        '<button type="button" class="btn-primary" id="voiceRegMicBtn">' + esc(t(lang, 'speakBtn')) + '</button>' +
-        '<form id="voiceRegTextForm" style="display:flex;gap:6px">' +
-          '<input id="voiceRegInput" placeholder="Or type here..." style="flex:1;padding:8px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--text)">' +
-          '<button type="submit" class="btn-secondary btn-sm">' + esc(t(lang, 'sendText')) + '</button>' +
-        '</form>' +
-      '</div>' +
-    '</div>';
-
-    openModal(t(lang, 'addCrop'), tabsHtml + manualHtml + voiceHtml);
-    bindCropModal(ctx);
-  }
-
-  function bindCropModal(ctx) {
-    var body = document.getElementById('farmModalBody');
-    var form = document.getElementById('cropManualForm');
-    var voiceBox = document.getElementById('cropVoiceBox');
-    body.querySelectorAll('.farm-tab').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        body.querySelectorAll('.farm-tab').forEach(function (b) { b.classList.remove('is-active'); });
-        btn.classList.add('is-active');
-        var isVoice = btn.getAttribute('data-tab') === 'voice';
-        form.hidden = isVoice;
-        voiceBox.hidden = !isVoice;
-      });
-    });
-
-    document.getElementById('cropGpsBtn').addEventListener('click', function () {
-      if (!navigator.geolocation) { toast('GPS not supported.'); return; }
-      navigator.geolocation.getCurrentPosition(function (pos) {
-        form.latitude.value = pos.coords.latitude.toFixed(5);
-        form.longitude.value = pos.coords.longitude.toFixed(5);
-        document.getElementById('cropGpsLabel').textContent = 'GPS: ' + form.latitude.value + ', ' + form.longitude.value;
-      }, function () { toast('Location permission denied — enter town/village name.'); });
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var fd = new FormData(form);
-      var loc = (fd.get('location_name') || '').trim();
-      var lat = fd.get('latitude') ? Number(fd.get('latitude')) : null;
-      var lon = fd.get('longitude') ? Number(fd.get('longitude')) : null;
-      var area = Number(fd.get('area'));
-
-      var farmPromise = Api.createFarm({
-        farmer_id: ctx.farmer.id,
-        name: loc + ' Farm',
-        location_name: loc,
-        latitude: lat,
-        longitude: lon
-      });
-
-      farmPromise.then(function (farm) {
-        return Api.createField({
-          farm_id: farm.id,
-          name: fd.get('crop_name') + ' Plot',
-          area: area,
-          area_unit: 'acres'
-        });
-      }).then(function (field) {
-        return Api.createCycle({
-          field_id: field.id,
-          crop_name: fd.get('crop_name'),
-          area: area,
-          area_unit: 'acres',
-          sowing_date: fd.get('sowing_date'),
-          stage: 'sowing'
-        });
-      }).then(function (cycle) {
-        closeModal();
-        Api.generateNotifications(ctx.farmer.id).finally(function () { ctx.reload(cycle.id); });
-      }).catch(function (err) { toast(err.message); });
-    });
-
-    bindVoiceRegistration(ctx);
-  }
-
-  function bindVoiceRegistration(ctx) {
-    var log = document.getElementById('voiceRegLog');
-    var micBtn = document.getElementById('voiceRegMicBtn');
-    var textForm = document.getElementById('voiceRegTextForm');
-    var input = document.getElementById('voiceRegInput');
-    var recorder = null;
-    var chunks = [];
-
-    function appendBubble(who, text) {
-      log.insertAdjacentHTML('beforeend', '<div class="voice-bubble is-' + who + '">' + esc(text) + '</div>');
-      log.scrollTop = log.scrollHeight;
+        '<span id="wizGpsStatus" class="stat-meta">' + (d.latitude ? esc(d.latitude + ', ' + d.longitude) : '') + '</span>';
+    } else {
+      html += '<p><strong>' + esc(t(lang, 'confirmSummary')) + '</strong></p>' +
+        '<ul class="farm-list-compact">' +
+          '<li>' + esc(I18n.cropLabel(lang, d.crop_name)) + '</li>' +
+          '<li>' + esc(d.area + ' ' + I18n.unitLabel(lang, d.area_unit)) + '</li>' +
+          '<li>' + esc(t(lang, 'sownOn', { date: d.sowing_date })) + '</li>' +
+          '<li>' + esc(d.location_name) + (d.latitude ? ' (' + d.latitude + ', ' + d.longitude + ')' : '') + '</li>' +
+        '</ul>';
     }
 
-    function handleAnswer(res) {
-      appendBubble('bot', res.text || '');
-      if (window.RMApp && window.RMApp.speak) window.RMApp.speak(res.text || '', ctx.lang, null);
-      if (res.data && res.data.saved) {
-        Api.generateNotifications(ctx.farmer.id).finally(function () {
-          ctx.reload(res.data.crop_id || null);
-        });
-      }
+    html += '<div id="wizVoiceErr" class="stat-meta" style="color:var(--red-text)"></div>' +
+      '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px">' +
+        (step <= 4 ? '<button type="button" class="btn-secondary" id="wizMicBtn">🎤 ' + esc(t(lang, 'speakBtn')) + '</button>' : '<span></span>') +
+        '<div style="display:flex;gap:8px">' +
+          (step > 1 ? '<button type="button" class="btn-secondary" id="wizBackBtn">' + esc(t(lang, 'backBtn')) + '</button>' : '') +
+          (step <= 4
+            ? '<button type="button" class="btn-primary" id="wizNextBtn">' + esc(t(lang, 'nextBtn')) + '</button>'
+            : '<button type="button" class="btn-primary" id="wizSaveBtn">' + esc(t(lang, 'saveCrop')) + '</button>') +
+        '</div>' +
+      '</div></div>';
+
+    openModal(t(lang, 'addCrop'), html);
+    bindWizardEvents(ctx, step);
+  }
+
+  function bindWizardEvents(ctx, step) {
+    var lang = ctx.lang;
+    var backBtn = document.getElementById('wizBackBtn');
+    var nextBtn = document.getElementById('wizNextBtn');
+    var saveBtn = document.getElementById('wizSaveBtn');
+    var micBtn = document.getElementById('wizMicBtn');
+    var gpsBtn = document.getElementById('wizGpsBtn');
+
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        var d = loadDraft();
+        d.step = Math.max(1, step - 1);
+        saveDraft(d);
+        renderWizard(ctx);
+      });
     }
 
-    textForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var txt = input.value.trim();
-      if (!txt) return;
-      input.value = '';
-      appendBubble('user', txt);
-      Api.chat(ctx.farmer.id, ctx.lang, txt).then(handleAnswer).catch(function (err) { toast(err.message); });
-    });
+    if (gpsBtn) {
+      gpsBtn.addEventListener('click', function () {
+        if (!navigator.geolocation) { toast('GPS unavailable — enter town name.'); return; }
+        var status = document.getElementById('wizGpsStatus');
+        status.textContent = 'Detecting location...';
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          var lat = Number(pos.coords.latitude.toFixed(5));
+          var lon = Number(pos.coords.longitude.toFixed(5));
+          Api.reverseGeocode(lat, lon).then(function (geo) {
+            var d = loadDraft();
+            d.latitude = lat;
+            d.longitude = lon;
+            d.location_name = geo.label || (lat + ', ' + lon);
+            saveDraft(d);
+            document.getElementById('wizLoc').value = d.location_name;
+            status.textContent = d.location_name + ' (' + lat + ', ' + lon + ')';
+          });
+        }, function () {
+          status.textContent = 'Location permission denied — please type your town/village.';
+        });
+      });
+    }
 
-    micBtn.addEventListener('click', function () {
-      if (recorder && recorder.state === 'recording') {
-        recorder.stop();
-        micBtn.textContent = t(ctx.lang, 'speakBtn');
-        return;
-      }
-      if (!navigator.mediaDevices || !window.MediaRecorder) {
-        toast('Microphone unavailable — please type below.');
-        return;
-      }
-      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-        chunks = [];
-        recorder = new MediaRecorder(stream);
-        recorder.ondataavailable = function (ev) { if (ev.data.size) chunks.push(ev.data); };
-        recorder.onstop = function () {
-          stream.getTracks().forEach(function (tr) { tr.stop(); });
-          var blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
-          var fd = new FormData();
-          fd.append('audio', blob, 'voice.webm');
-          fd.append('farmer_id', String(ctx.farmer.id));
-          fd.append('lang', ctx.lang);
-          Api.voice(fd).then(function (res) {
-            if (res.transcript) appendBubble('user', res.transcript);
-            handleAnswer(res);
-          }).catch(function (err) { toast(err.message); });
-        };
-        recorder.start();
-        micBtn.textContent = t(ctx.lang, 'stopBtn');
-      }).catch(function () { toast('Microphone permission denied.'); });
-    });
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        var d = loadDraft();
+        if (step === 1) {
+          var crop = (document.getElementById('wizInput').value || '').trim();
+          if (!crop) { toast(t(lang, 'q1Crop')); return; }
+          d.crop_name = crop;
+          d.step = 2;
+        } else if (step === 2) {
+          var area = Number(document.getElementById('wizAreaVal').value);
+          if (!area || area <= 0) { toast(t(lang, 'q2Area')); return; }
+          d.area = area;
+          d.area_unit = document.getElementById('wizAreaUnit').value || 'acres';
+          d.step = 3;
+        } else if (step === 3) {
+          var dt = document.getElementById('wizDate').value;
+          if (!dt) { toast(t(lang, 'q3Date')); return; }
+          d.sowing_date = dt;
+          d.step = 4;
+        } else if (step === 4) {
+          var loc = (document.getElementById('wizLoc').value || '').trim();
+          if (!loc) { toast(t(lang, 'q4Location')); return; }
+          d.location_name = loc;
+          d.step = 5;
+        }
+        saveDraft(d);
+        renderWizard(ctx);
+      });
+    }
+
+    if (saveBtn) {
+      saveBtn.addEventListener('click', function () {
+        var d = loadDraft();
+        Api.createFarm({
+          farmer_id: ctx.farmer.id,
+          name: d.location_name + ' Farm',
+          location_name: d.location_name,
+          latitude: d.latitude || null,
+          longitude: d.longitude || null
+        }).then(function (farm) {
+          return Api.createField({
+            farm_id: farm.id,
+            name: d.crop_name + ' Plot',
+            area: d.area,
+            area_unit: d.area_unit || 'acres'
+          });
+        }).then(function (field) {
+          return Api.createCycle({
+            field_id: field.id,
+            crop_name: d.crop_name,
+            area: d.area,
+            area_unit: d.area_unit || 'acres',
+            sowing_date: d.sowing_date,
+            stage: 'sowing'
+          });
+        }).then(function (cycle) {
+          clearDraft();
+          closeModal();
+          Api.generateNotifications(ctx.farmer.id, ctx.lang).finally(function () { ctx.reload(cycle.id); });
+        }).catch(function (err) { toast(err.message); });
+      });
+    }
+
+    if (micBtn) {
+      var recorder = null;
+      var chunks = [];
+      micBtn.addEventListener('click', function () {
+        if (recorder && recorder.state === 'recording') {
+          recorder.stop();
+          micBtn.textContent = '🎤 ' + t(lang, 'speakBtn');
+          return;
+        }
+        if (!navigator.mediaDevices || !window.MediaRecorder) {
+          document.getElementById('wizVoiceErr').textContent = t(lang, 'voiceFailed');
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+          chunks = [];
+          recorder = new MediaRecorder(stream);
+          recorder.ondataavailable = function (ev) { if (ev.data.size) chunks.push(ev.data); };
+          recorder.onstop = function () {
+            stream.getTracks().forEach(function (tr) { tr.stop(); });
+            var blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+            var fd = new FormData();
+            fd.append('audio', blob, 'voice.webm');
+            fd.append('farmer_id', String(ctx.farmer.id));
+            fd.append('lang', lang);
+            Api.voice(fd).then(function (res) {
+              var tr = (res.transcript || '').trim();
+              if (!tr) { document.getElementById('wizVoiceErr').textContent = t(lang, 'voiceFailed'); return; }
+              var d = loadDraft();
+              var extracted = (res.data && res.data.draft) || {};
+              if (extracted.crop_name) d.crop_name = extracted.crop_name;
+              if (extracted.area) { d.area = extracted.area; d.area_unit = extracted.area_unit || 'acres'; }
+              if (extracted.sowing_date) d.sowing_date = extracted.sowing_date;
+              if (extracted.location) d.location_name = extracted.location;
+
+              if (step === 1 && !d.crop_name) d.crop_name = tr;
+              if (step === 2 && !d.area) {
+                var parsedArea = parseAreaInput(tr);
+                if (parsedArea) { d.area = parsedArea.area; d.area_unit = parsedArea.unit; }
+              }
+              if (step === 3 && !d.sowing_date) {
+                var parsedDate = normalizeDateInput(tr);
+                if (parsedDate) d.sowing_date = parsedDate;
+              }
+              if (step === 4 && !d.location_name) d.location_name = tr;
+
+              if (!d.crop_name) d.step = 1;
+              else if (!d.area) d.step = 2;
+              else if (!d.sowing_date) d.step = 3;
+              else if (!d.location_name) d.step = 4;
+              else d.step = 5;
+              saveDraft(d);
+              renderWizard(ctx);
+            }).catch(function (err) {
+              document.getElementById('wizVoiceErr').textContent = err.message || t(lang, 'voiceFailed');
+            });
+          };
+          recorder.start();
+          micBtn.textContent = '⏹ ' + t(lang, 'stopBtn');
+        }).catch(function () {
+          document.getElementById('wizVoiceErr').textContent = t(lang, 'voiceFailed');
+        });
+      });
+    }
   }
 
   function openLocationModal(ctx, farmId) {
@@ -224,7 +319,7 @@
       Api.searchLocations(q).then(function (res) {
         var list = res.locations || [];
         if (!list.length) {
-          box.innerHTML = '<p class="stat-meta">' + esc(res.error || 'No locations found. Try just the town name.') + '</p>';
+          box.innerHTML = '<p class="stat-meta">' + esc(res.error || 'No locations found.') + '</p>';
           return;
         }
         box.innerHTML = list.map(function (loc, idx) {
@@ -271,14 +366,14 @@
         language: ctx.lang
       }).then(function () {
         closeModal();
-        Api.generateNotifications(ctx.farmer.id).finally(function () { ctx.reload(cycle.id); });
+        Api.generateNotifications(ctx.farmer.id, ctx.lang).finally(function () { ctx.reload(cycle.id); });
       }).catch(function (err) { toast(err.message); });
     });
   }
 
   window.RMFarmModals = {
     close: closeModal,
-    openCrop: openCropModal,
+    openCrop: function (ctx) { renderWizard(ctx); },
     openLocation: openLocationModal,
     openObs: openObsModal
   };

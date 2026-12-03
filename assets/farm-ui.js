@@ -53,13 +53,13 @@
       var c = item.crop || item;
       var stages = stagesForCrop(c.crop_key);
       var stageOpts = stages.map(function (s) {
-        return '<option value="' + esc(s.key) + '" ' + (s.key === c.stage ? 'selected' : '') + '>' + esc(s.label) + '</option>';
+        return '<option value="' + esc(s.key) + '" ' + (s.key === c.stage ? 'selected' : '') + '>' + esc(I18n.stageLabel(ctx.lang, s.key, s.label)) + '</option>';
       }).join('');
       var selected = c.id === ctx.selectedCycleId ? 'is-selected' : '';
       return '<div class="crop-card ' + selected + '" data-cycle-id="' + c.id + '">' +
         '<div class="crop-card-head"><div>' +
-          '<h4 class="crop-card-title">' + esc(c.crop_name) + '</h4>' +
-          '<p class="crop-card-sub">' + esc(c.farm_location || c.farm_name || '') + (c.area ? ' · ' + esc(c.area + ' ' + (c.area_unit || 'acres')) : '') + '</p>' +
+          '<h4 class="crop-card-title">' + esc(I18n.cropLabel(ctx.lang, c.crop_key || c.crop_name)) + '</h4>' +
+          '<p class="crop-card-sub">' + esc(c.farm_location || c.farm_name || '') + (c.area ? ' · ' + esc(c.area + ' ' + I18n.unitLabel(ctx.lang, c.area_unit || 'acres')) : '') + '</p>' +
         '</div><span class="stage-pill">' + esc(t('daysAfterSowing', { days: item.days_after_sowing })) + '</span></div>' +
         '<p class="crop-card-sub">' + esc(t('sownOn', { date: c.sowing_date })) + '</p>' +
         '<div class="farm-form-row" style="align-items:center">' +
@@ -117,12 +117,18 @@
     box.innerHTML = (res.ai_error && !isLive ? '<p class="stat-meta">' + esc(res.ai_error) + '</p>' : '') +
       items.map(function (a, i) {
         var src = (a.source_urls && a.source_urls[0]) ? '<a class="link-btn" href="' + esc(a.source_urls[0]) + '" target="_blank" rel="noopener noreferrer">Source</a>' : '';
+        var what = a.what || a.action || '';
+        var why = a.why || a.reason || '';
         return '<div class="advice-card">' +
           '<div class="notif-item-top"><strong>' + esc(a.title) + '</strong>' +
             '<button type="button" class="btn-secondary btn-sm" data-speak-advice="' + i + '">' + esc(t('playAlert')) + '</button>' +
           '</div>' +
-          '<p>' + esc(a.action) + '</p>' +
-          '<p class="stat-meta">' + esc(a.reason) + ' ' + src + '</p>' +
+          '<p><b>' + esc(t('whatDo')) + ':</b> ' + esc(what) + '</p>' +
+          '<p class="stat-meta"><b>' + esc(t('whyNow')) + ':</b> ' + esc(why) + '</p>' +
+          (a.how ? '<p class="stat-meta"><b>' + esc(t('howDo')) + ':</b> ' + esc(a.how) + '</p>' : '') +
+          (a.when ? '<p class="stat-meta"><b>' + esc(t('whenDo')) + ':</b> ' + esc(a.when) + '</p>' : '') +
+          (a.avoid ? '<p class="stat-meta"><b>' + esc(t('avoidDo')) + ':</b> ' + esc(a.avoid) + '</p>' : '') +
+          src +
         '</div>';
       }).join('');
     box._adviceItems = items;
@@ -253,7 +259,7 @@
       var items = document.getElementById('farmAdviceBox')._adviceItems || [];
       var item = items[Number(btn.getAttribute('data-speak-advice'))];
       if (item && window.RMApp && window.RMApp.speak) {
-        window.RMApp.speak(item.title + '. ' + item.action, ctx.lang, btn);
+        window.RMApp.speak(item.title + '. ' + (item.what || item.action || ''), ctx.lang, btn);
       }
     });
 

@@ -413,6 +413,13 @@ async def generate_ai_advice(service: FarmService, cycle_id: int, lang: str = "e
     rag_hits = _rag.search(f"{cycle['crop_name']} {cycle.get('stage')} care irrigation pest", top_k=2) if _rag else []
     fallback_recs = recommendations_for_cycle(cycle, None if weather.get("error") else weather, soil_records)[:3]
 
+    for rec in fallback_recs:
+        rec.setdefault("what", rec.get("action"))
+        rec.setdefault("why", rec.get("reason"))
+        rec.setdefault("how", "Inspect the field in person and follow local KVK guidance.")
+        rec.setdefault("when", "Today or before the next irrigation/rain event.")
+        rec.setdefault("avoid", "Do not apply unverified chemical sprays or fertilizer doses.")
+
     from backend.config import get_settings
     settings = get_settings()
     if not settings.gemini_api_key:
@@ -436,11 +443,14 @@ async def generate_ai_advice(service: FarmService, cycle_id: int, lang: str = "e
     }
     target_language = LANG_NAMES.get(lang, "English")
     prompt = (
-        f"You are an agricultural advisor for Indian farmers. Respond in {target_language}.\n"
-        "Give 2 to 3 short, practical actions based ONLY on the JSON context below.\n"
+        f"You are an agricultural advisor for Indian farmers. Respond ONLY in {target_language}.\n"
+        "Give 2 to 3 short, practical recommendations based ONLY on the JSON context below.\n"
         "Rules: Never invent weather, soil values, pesticide names, or fertilizer doses. "
-        "If pest/disease is reported, advise inspection and contacting KVK (1800-180-1551) before spraying.\n"
-        "Return JSON: {\"advice\": [{\"title\": str, \"action\": str, \"reason\": str, \"source_urls\": [str]}]}.\n"
+        "If soil is unknown/unverified, advise a soil test. If pest/disease is reported, advise inspection and contacting KVK (1800-180-1551) before spraying.\n"
+        "For EACH recommendation return JSON with keys: "
+        "title, what (What should I do?), why (Why should I do it now?), how (How should I do it?), "
+        "when (When should I do it?), avoid (What should I avoid?), source_urls (list of strings).\n"
+        "Return JSON: {\"advice\": [...]}.\n"
         f"Context:\n{json.dumps(context_payload, ensure_ascii=False)}"
     )
     try:

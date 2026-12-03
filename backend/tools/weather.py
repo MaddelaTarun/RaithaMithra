@@ -154,6 +154,23 @@ async def search_locations(query: str, count: int = 5) -> list[dict[str, Any]]:
     return []
 
 
+async def reverse_geocode(latitude: float, longitude: float) -> dict[str, Any]:
+    """Reverse geocode lat/lon to a readable town/district name using OpenStreetMap Nominatim."""
+    url = "https://nominatim.openstreetmap.org/reverse"
+    try:
+        async with httpx.AsyncClient(timeout=8.0, headers={"User-Agent": "RaithaMithra/1.0"}) as client:
+            resp = await client.get(url, params={"lat": latitude, "lon": longitude, "format": "jsonv2", "accept-language": "en"})
+            resp.raise_for_status()
+            data = resp.json()
+            addr = data.get("address") or {}
+            place = addr.get("village") or addr.get("town") or addr.get("city") or addr.get("county") or addr.get("state_district")
+            state = addr.get("state") or ""
+            label = ", ".join(p for p in (place, state) if p) or data.get("display_name") or f"{latitude:.4f}, {longitude:.4f}"
+            return {"label": label, "latitude": latitude, "longitude": longitude}
+    except Exception as exc:
+        return {"label": f"{latitude:.4f}, {longitude:.4f}", "latitude": latitude, "longitude": longitude, "error": str(exc)}
+
+
 async def get_weather_forecast(location: str = "Kolar") -> dict[str, Any]:
     """Fetch 3-day weather forecast and spraying advisory for an Indian location.
 

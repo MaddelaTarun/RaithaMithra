@@ -203,3 +203,38 @@ def test_yesterday_voice_registration_and_ai_advice_fallback(farm_client, monkey
         adv = client.get(f"/api/farm/cycles/{cycles[0]['crop']['id']}/advice?farmer_id={farmer['id']}&lang=en").json()
         assert adv["mode"] == "fallback_advisory"
         assert len(adv["advice"]) >= 1
+
+
+def test_kannada_hindi_voice_registration_and_4_step_flow(farm_client):
+    client, _ = farm_client
+    kn_farmer = client.post("/api/farm/farmers", json={"name": "Kumar", "language": "kn"}).json()
+
+    # Kannada sentence with ಟೊಮೇಟೊ + ಒಂದು ಎಕರೆ -> asks Q3 planting date
+    r1 = client.post("/api/farm/chat", json={
+        "farmer_id": kn_farmer["id"], "lang": "kn",
+        "text": "ನಾನು ಒಂದು ಎಕರೆ ಜಮೀನಿನಲ್ಲಿ ಟೊಮೇಟೊ ಬೆಳೆದಿದ್ದೇನೆ.",
+    }).json()
+    assert r1["data"]["draft"]["crop_name"] == "Tomato"
+    assert r1["data"]["draft"]["area"] == 1.0
+    assert r1["intent"] == "register_crop"
+
+    # Answer planting date ("ನಿನ್ನೆ" = yesterday) -> asks Q4 location
+    r2 = client.post("/api/farm/chat", json={"farmer_id": kn_farmer["id"], "lang": "kn", "text": "ನಿನ್ನೆ"}).json()
+    assert r2["data"]["draft"]["sowing_date"] is not None
+
+    # Answer location -> confirmation
+    r3 = client.post("/api/farm/chat", json={"farmer_id": kn_farmer["id"], "lang": "kn", "text": "Mysore"}).json()
+    assert r3["needs_confirmation"] is True
+
+    # Confirm -> saved
+    r4 = client.post("/api/farm/chat", json={"farmer_id": kn_farmer["id"], "lang": "kn", "text": "ಹೌದು"}).json()
+    assert r4["data"]["saved"] is True
+
+    # Hindi sentence
+    hi_farmer = client.post("/api/farm/farmers", json={"name": "Ram", "language": "hi"}).json()
+    h1 = client.post("/api/farm/chat", json={
+        "farmer_id": hi_farmer["id"], "lang": "hi",
+        "text": "मैंने एक एकड़ में टमाटर लगाया है।",
+    }).json()
+    assert h1["data"]["draft"]["crop_name"] == "Tomato"
+    assert h1["data"]["draft"]["area"] == 1.0

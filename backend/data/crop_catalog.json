@@ -3,7 +3,7 @@
     {
       "id": "tomato",
       "name": "Tomato",
-      "aliases": ["tomato", "tamatar", "टमाटर", "ಟೊಮೆಟೊ", "தக்காளி"],
+      "aliases": ["tomato", "tomatoes", "tamatar", "टमाटर", "ಟೊಮೆಟೊ", "ಟೊಮೇಟೊ", "தக்காளி"],
       "duration_min_days": 90,
       "duration_max_days": 120,
       "source_url": "https://www.icar.org.in/",
@@ -59,7 +59,7 @@
     {
       "id": "paddy",
       "name": "Paddy",
-      "aliases": ["paddy", "rice", "धान", "ಭತ್ತ", "நெல்"],
+      "aliases": ["paddy", "rice", "dhan", "धान", "चावल", "ಭತ್ತ", "ಅಕ್ಕಿ", "நெல்"],
       "duration_min_days": 110,
       "duration_max_days": 140,
       "source_url": "https://www.icar.org.in/",
