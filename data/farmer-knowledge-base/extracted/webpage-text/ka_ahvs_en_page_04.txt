@@ -1,0 +1,117 @@
+Guidelines for Indian Government Websites and apps (GIGW) | India
+Accessibility Tools
+Accessibility Tools
+Color Contrast
+High Contrast
+Normal Contrast
+Highlight Links
+Invert
+Saturation
+Text Size
+Font Size Increase
+Font Size Decrease
+Normal Font
+Text Spacing
+Line Height
+Other controls
+Hide Images
+Big Cursor
+भारत सरकार
+Government of India
+GUIDELINES FOR
+INDIAN GOVERNMENT WEBSITES AND APPS
+Search
+Search
+Menu Toggle
+More
+Home
+GIGW 3.0
+Innovation Challenge
+About the Challenge
+Scope of Work
+FAQs
+Stages
+Final Outcome
+Participation Process Flow
+Evaluation Parameters
+Evaluation Process
+Timelines and Deliverables
+Rules and Guidelines
+Govt. Communications
+Certification
+Website Quality Certification
+List of Compliant Websites
+Resources
+Quick Tips
+Tools
+Articles & Blogs
+Compliance HandBook
+GuDApps
+About GuDApps
+Objectives
+GuDApps Guidelines
+Contact
+Ranking
+CIOs
+WIM Login
+Close
+GIGW
+Manual 3.0
+Download
+GIGW
+Manual 2.0
+Download
+Tools and Resources
+Validation Tools: HTML, CSS, Broken Links
+Accessibility
+Mobile Friendliness
+Assistive Technologies
+Screen Reader Access
+MORE
+Tips and Tricks
+Using semantically correct markup
+Designing accessible and usable forms
+Promoting your website
+Providing meaningful alternate descriptions for non text elements
+MORE
+FAQs
+Who will assess the compliance of these guidelines?
+Will the website get any certificate upon compliance to these guidelines?
+Are these guidelines mandated by the Government of India?
+What are the benefits of making a website compliant to these guidelines?
+MORE
+Support
+SERVICE
+Contact
+webguidelines[at]nic[dot]in
+Guidelines for Indian Government Websites (GIGW 3.0)
+Compliant Websites
+Department of Justice
+Ministry of Ports,Shipping and Waterways
+DOT
+All Compliant Websites
+Guidelines for Development of Applications (GudApps)
+To provide a set of guidelines and best practices through a series of documents addressing different aspects of eGovernance solution development
+GIGW Compliance & Certification Handbook
+As the world adopts the Internet media for delivery of information and services, it becomes necessary to establish standards that serve as a frame.
+Creating Accessible Word and Libre document
+Guidelines to create accessible PDFs from MS Word Doc and
+Libre Office Doc to ensure PDFs are accessible to individuals with disabilities.
+Get Certified
+STQC offers Certified Quality Website (CQW) certification for GIGW compliant websites
+Useful Links
+Help
+Website Policies
+Contact Us
+Link to us
+Feedback
+FAQs
+Content Owned by India Portal Team
+Developed and hosted by
+National Informatics Centre
+,
+Ministry of Electronics & Information Technology
+, Government of India
+Last Updated:
+03.12.2026
+Go to top

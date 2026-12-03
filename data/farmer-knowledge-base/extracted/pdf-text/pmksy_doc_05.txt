@@ -1,0 +1,243 @@
+--- PAGE 1 ---
+
+
+--- PAGE 2 ---
+A
+web
+enabled
+progress
+monitoring
+system which facilitates district wise physical
+and financial progress data entry and report
+generation on Draught Prone Area Program
+(DPAP), Desert Development Program (DDP)
+and other category of micro irrigation projects.
+
+
+--- PAGE 3 ---
+1.
+PMKSY Portal
+2.
+Micro Irrigation Website
+3.
+Progress Monitoring System
+4.
+Login
+5.
+State Wise Physical and Financial Target
+6.
+District Wise Physical and Financial Target
+7.
+District Wise Physical Progress
+8.
+District Wise Financial Progress
+9.
+District Wise Physical and Financial through Excel File
+10. Other Source Physical Progress
+11. Add Beneficiary
+12. Reports
+13. Contact Details
+
+
+--- PAGE 4 ---
+
+
+--- PAGE 5 ---
+
+
+--- PAGE 6 ---
+
+
+--- PAGE 7 ---
+
+
+--- PAGE 8 ---
+
+
+--- PAGE 9 ---
+Home
+
+
+--- PAGE 10 ---
+1.   State Wise Physical & Financial Target
+
+
+--- PAGE 11 ---
+
+
+--- PAGE 12 ---
+2. District Wise Physical & Financial Target
+
+
+--- PAGE 13 ---
+
+
+--- PAGE 14 ---
+
+
+--- PAGE 15 ---
+
+
+--- PAGE 16 ---
+Select the Category
+
+
+--- PAGE 17 ---
+Select Crop
+
+
+--- PAGE 18 ---
+Select Financial Year
+After all selection click on Get Data Button
+
+
+--- PAGE 19 ---
+
+
+--- PAGE 20 ---
+3.  District Wise Physical Progress
+a. Select the Financial Year
+b. Select Month
+c.
+Select Category
+d. Select Crop
+After Selection Click on Get Data Button
+
+
+--- PAGE 21 ---
+
+
+--- PAGE 22 ---
+4. District Wise Financial Progress
+
+
+--- PAGE 23 ---
+
+
+--- PAGE 24 ---
+5. District Wise Physical & Financial Progress through Excel File
+For Generate 
+the excel file 
+format
+For Uploading the 
+proper format of 
+excel 
+
+
+--- PAGE 25 ---
+After click on “Generate Excel File For Download” 
+a. Select the credentials like
+Financial Year, State, District, Month & Crops
+After All selection click on Generate and Download button
+
+
+--- PAGE 26 ---
+• This type of format is download
+After fill the proper details  Click on upload Excel File 
+
+
+--- PAGE 27 ---
+1.
+2.
+3
+4
+Following the points 
+from 1 to 4 and click on 
+Upload File  button
+
+
+--- PAGE 28 ---
+6. Add Other Source Progress
+Select State 
+Select Financial Year
+Select Month
+Click for load Data
+
+
+--- PAGE 29 ---
+Please fill the details 
+of Drip & Sprinkler of 
+Physical 
+Achievement(Area in 
+ha)
+Click here for Save
+For reset
+Cancel
+
+
+--- PAGE 30 ---
+6. Add Beneficiary
+
+
+--- PAGE 31 ---
+Fill all details like Location Details, Beneficiary Details, Crop Activity Details & Transaction Details
+
+
+--- PAGE 32 ---
+7. Reports
+
+
+--- PAGE 33 ---
+7.1 All India Crop Wise Progress Report
+1
+2
+3
+4
+Follow the points and generate the Physical Report
+For Financial Select Radio button “Financial ”
+
+
+--- PAGE 34 ---
+7.2 State Level Crops Wise Progress Report
+• Select Physical/Financial Progress
+• Report Format like PDF, EXCEL, WORD
+• Select State 
+• Select Financial Year
+• Click on Generate Report
+
+
+--- PAGE 35 ---
+7.3  All State Crop Wise Progress Report
+• Select Physical/Financial Progress
+• Select Format
+• Select Financial Year
+• Generate Report
+
+
+--- PAGE 36 ---
+7.4 Physical Progress Monitoring Report
+• Select State
+• Select Financial Year
+• Select Month
+• Select Cumulative
+• Click on View Report
+
+
+--- PAGE 37 ---
+
+
+--- PAGE 38 ---
+7.5 Financial Progress Monitoring Report
+• Select State
+• Select Financial Year
+• Select Month
+• Select Cumulative
+• Click on View Report
+
+
+--- PAGE 39 ---
+7.6  Data Reporting System
+Select Financial Year
+Click on View Report
+
+
+--- PAGE 40 ---
+
+
+--- PAGE 41 ---
+Contact details
+
+
+--- PAGE 42 ---
+Support/Feedback
+support.pmksy-dac@gov.in
