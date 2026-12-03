@@ -160,6 +160,45 @@ TEMPLATES: dict[str, dict[str, dict[str, str]]] = {
 }
 
 
+STAGE_LABELS: dict[str, dict[str, str]] = {
+    "land_preparation": {"en": "Land preparation", "hi": "खेत की तैयारी", "kn": "ಭೂಮಿ ಸಿದ್ಧತೆ", "ta": "நிலம் தயாரிப்பு"},
+    "sowing": {"en": "Sowing", "hi": "बुवाई", "kn": "ಬಿತ್ತನೆ", "ta": "விதைப்பு"},
+    "germination": {"en": "Germination", "hi": "अंकुरण", "kn": "ಮೊಳಕೆಯೊಡೆಯುವಿಕೆ", "ta": "முளைப்பு"},
+    "seedling_establishment": {"en": "Seedling establishment", "hi": "रोपाई / पौध स्थापना", "kn": "ಸಸಿ ಬೇರೂರುವಿಕೆ", "ta": "நாற்று நிலை"},
+    "vegetative_growth": {"en": "Vegetative growth", "hi": "वानस्पतिक वृद्धि", "kn": "ಸಸ್ಯ ಬೆಳವಣಿಗೆ", "ta": "தாவர வளர்ச்சி"},
+    "flowering": {"en": "Flowering", "hi": "फूल आना", "kn": "ಹೂಬಿಡುವ ಹಂತ", "ta": "பூக்கும் நிலை"},
+    "fruiting": {"en": "Fruiting", "hi": "फल बनना", "kn": "ಕಾಯಿ / ಹಣ್ಣು ಹಂತ", "ta": "காய்க்கும் நிலை"},
+    "maturity": {"en": "Maturity", "hi": "पकना", "kn": "ಪಕ್ವತೆ", "ta": "முதிர்ச்சி"},
+    "harvesting": {"en": "Harvesting", "hi": "कटाई", "kn": "ಕೊಯ್ಲು", "ta": "அறுவடை"},
+    "post_harvest": {"en": "Post-harvest", "hi": "कटाई के बाद", "kn": "ಕೊಯ್ಲು ನಂತರ", "ta": "அறுவடைக்குப் பின்"},
+}
+
+CROP_LABELS: dict[str, dict[str, str]] = {
+    "tomato": {"en": "Tomato", "hi": "टमाटर", "kn": "ಟೊಮೆಟೊ", "ta": "தக்காளி"},
+    "ragi": {"en": "Ragi", "hi": "रागी", "kn": "ರಾಗಿ", "ta": "கேழ்வரகு"},
+    "onion": {"en": "Onion", "hi": "प्याज", "kn": "ಈರುಳ್ಳಿ", "ta": "வெங்காயம்"},
+    "paddy": {"en": "Paddy", "hi": "धान", "kn": "ಭತ್ತ", "ta": "நெல்"},
+    "rice": {"en": "Rice", "hi": "धान", "kn": "ಭತ್ತ", "ta": "நெல்"},
+    "maize": {"en": "Maize", "hi": "मक्का", "kn": "ಮೆಕ್ಕೆಜೋಳ", "ta": "மக்காச்சೋள"},
+    "potato": {"en": "Potato", "hi": "आलू", "kn": "ಆಲೂಗಡ್ಡೆ", "ta": "உருளைக்கிழங்கு"},
+    "chilli": {"en": "Chilli", "hi": "मिर्च", "kn": "ಮೆಣಸಿನಕಾಯಿ", "ta": "மிளகாய்"},
+}
+
+
+def _loc_stage(stage: str | None, crop_key: str | None, lang: str) -> str:
+    key = (stage or "sowing").lower()
+    if key in STAGE_LABELS:
+        return STAGE_LABELS[key].get(lang, STAGE_LABELS[key]["en"])
+    return catalog.stage_label(stage, crop_key)
+
+
+def _loc_crop(crop_name: str, crop_key: str | None, lang: str) -> str:
+    key = (crop_key or crop_name or "").lower().strip()
+    if key in CROP_LABELS:
+        return CROP_LABELS[key].get(lang, crop_name)
+    return crop_name
+
+
 def _text(category: str, lang: str, values: dict[str, Any]) -> dict[str, str]:
     lang = lang if lang in {"en", "hi", "kn", "ta"} else "en"
     template = TEMPLATES.get(category, TEMPLATES["advisory"]).get(lang) or TEMPLATES["advisory"]["en"]
@@ -282,16 +321,13 @@ async def ensure_for_cycle(service: FarmService, cycle: dict[str, Any]) -> list[
     today_key = date.today().isoformat()
 
     stage_values = {
-        "crop": cycle["crop_name"], "field": cycle.get("field_name") or field.get("name") or "field",
-        "stage": catalog.stage_label(cycle.get("stage"), cycle.get("crop_key")),
+        "crop": _loc_crop(cycle["crop_name"], cycle.get("crop_key"), lang),
+        "field": cycle.get("field_name") or field.get("name") or "field",
+        "stage": _loc_stage(cycle.get("stage"), cycle.get("crop_key"), lang),
         "days": intelligence.days_after_sowing(cycle),
     }
-    if lang != "en":
-        existing_lang = lang
-    else:
-        existing_lang = lang
     stage_note = create_notification(
-        service, cycle["farmer_id"], cycle["field_id"], cycle["id"], existing_lang, "stage_reminder", "normal",
+        service, cycle["farmer_id"], cycle["field_id"], cycle["id"], lang, "stage_reminder", "normal",
         stage_values, source_urls=["https://www.icar.org.in/"], confidence=0.9,
         dedupe_key=f"stage:{cycle['id']}:{cycle.get('stage')}",
     )
@@ -304,9 +340,9 @@ async def ensure_for_cycle(service: FarmService, cycle: dict[str, Any]) -> list[
         if category == "rain_precaution" and "wind" in rec["title"].lower():
             category = "spray_precaution"
         values = {
-            "crop": cycle["crop_name"],
+            "crop": _loc_crop(cycle["crop_name"], cycle.get("crop_key"), lang),
             "field": cycle.get("field_name") or field.get("name") or "field",
-            "stage": catalog.stage_label(cycle.get("stage"), cycle.get("crop_key")),
+            "stage": _loc_stage(cycle.get("stage"), cycle.get("crop_key"), lang),
             "location": (weather.get("location") if weather and not weather.get("error") else None)
                         or cycle.get("farm_location") or "your farm",
             "message": rec["reason"],

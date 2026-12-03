@@ -130,17 +130,20 @@
 
   function renderNotifications() {
     var list = document.getElementById('farmNotifList');
-    if (!ctx.notifications.length) {
+    var active = ctx.notifications.filter(function (n) {
+      return n.status === 'pending' || n.status === 'scheduled';
+    });
+    if (!active.length) {
       list.innerHTML = '<div class="farm-empty">' + esc(t('noNotifs')) + '</div>';
       return;
     }
-    list.innerHTML = ctx.notifications.map(function (n) {
-      var cls = (n.priority === 'high' ? 'is-high ' : '') + (n.status === 'read' ? 'is-read' : '');
+    list.innerHTML = active.map(function (n) {
+      var cls = n.priority === 'high' ? 'is-high' : '';
       return '<div class="notif-item ' + cls + '" data-nid="' + esc(n.notification_id) + '">' +
-        '<div class="notif-item-top"><strong>' + esc(n.title) + '</strong><span class="badge">' + esc(n.status) + '</span></div>' +
+        '<div class="notif-item-top"><strong>' + esc(n.title) + '</strong><span class="badge">' + esc(n.priority === 'high' ? t('highPriority') : n.category.replace('_', ' ')) + '</span></div>' +
         '<p>' + esc(n.message) + '</p>' +
         '<div class="notif-actions">' +
-          '<button type="button" data-nact="play">' + esc(t('playAlert')) + '</button>' +
+          '<button type="button" data-nact="play">🔊 ' + esc(t('playAlert')) + '</button>' +
           '<button type="button" data-nact="read">' + esc(t('markRead')) + '</button>' +
           '<button type="button" data-nact="complete">' + esc(t('markDone')) + '</button>' +
         '</div></div>';

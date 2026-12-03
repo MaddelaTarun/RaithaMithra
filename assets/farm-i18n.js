@@ -40,7 +40,14 @@
       stopBtn: 'Stop',
       sendText: 'Send',
       liveAi: 'Live Gemini AI',
-      fallbackAi: 'Verified Fallback (AI unavailable)'
+      fallbackAi: 'Verified Fallback (AI unavailable)',
+      notifDropdownTitle: 'Notifications',
+      markAllRead: 'Mark all read',
+      remindLater: 'Remind me later',
+      dismiss: 'Dismiss',
+      details: 'Details',
+      popupTitle: 'Important Farm Alert',
+      highPriority: 'High'
     },
     hi: {
       kicker: 'मेरा खेत',
@@ -79,7 +86,14 @@
       stopBtn: 'रोकें',
       sendText: 'भेजें',
       liveAi: 'लाइव Gemini AI',
-      fallbackAi: 'सत्यापित सलाह (AI अनुपलब्ध)'
+      fallbackAi: 'सत्यापित सलाह (AI अनुपलब्ध)',
+      notifDropdownTitle: 'सूचनाएँ',
+      markAllRead: 'सभी पढ़ा हुआ चिह्नित करें',
+      remindLater: 'बाद में याद दिलाएँ',
+      dismiss: 'हटाएँ',
+      details: 'विवरण',
+      popupTitle: 'महत्वपूर्ण खेत अलर्ट',
+      highPriority: 'जरूरी'
     },
     kn: {
       kicker: 'ನನ್ನ ಹೊಲ',
@@ -118,7 +132,14 @@
       stopBtn: 'ನಿಲ್ಲಿಸಿ',
       sendText: 'ಕಳುಹಿಸಿ',
       liveAi: 'ಲೈವ್ Gemini AI',
-      fallbackAi: 'ಪರಿಶೀಲಿತ ಸಲಹೆ (AI ಲಭ್ಯವಿಲ್ಲ)'
+      fallbackAi: 'ಪರಿಶೀಲಿತ ಸಲಹೆ (AI ಲಭ್ಯವಿಲ್ಲ)',
+      notifDropdownTitle: 'ಅಧಿಸೂಚನೆಗಳು',
+      markAllRead: 'ಎಲ್ಲವನ್ನೂ ಓದಿದೆ ಎಂದು ಗುರುತಿಸಿ',
+      remindLater: 'ನಂತರ ನೆನಪಿಸಿ',
+      dismiss: 'ವಜಾಗೊಳಿಸಿ',
+      details: 'ವಿವರಗಳು',
+      popupTitle: 'ಪ್ರಮುಖ ಹೊಲ ಎಚ್ಚರಿಕೆ',
+      highPriority: 'ಮುಖ್ಯ'
     },
     ta: {
       kicker: 'என் பண்ணை',
@@ -157,7 +178,14 @@
       stopBtn: 'நிறுத்து',
       sendText: 'அனுப்பு',
       liveAi: 'நேரடி Gemini AI',
-      fallbackAi: 'சரிபார்க்கப்பட்ட ஆலோசனை'
+      fallbackAi: 'சரிபார்க்கப்பட்ட ஆலோசனை',
+      notifDropdownTitle: 'அறிவிப்புகள்',
+      markAllRead: 'அனைத்தையும் படித்ததாக குறி',
+      remindLater: 'பின்னர் நினைவூட்டு',
+      dismiss: 'நீக்கு',
+      details: 'விவரம்',
+      popupTitle: 'முக்கிய பண்ணை எச்சரிக்கை',
+      highPriority: 'முக்கியம்'
     }
   };
 

@@ -48,23 +48,23 @@
     badge.textContent = String(unread.length);
     badge.hidden = unread.length === 0;
 
-    if (!ctx.notifications.length) {
+    if (!unread.length) {
       listEl.innerHTML = '<div class="farm-empty">' + esc(t(ctx.lang, 'noNotifs')) + '</div>';
       return;
     }
 
-    listEl.innerHTML = ctx.notifications.slice(0, 10).map(function (n) {
-      var cls = (n.priority === 'high' ? 'is-high ' : '') + (n.status === 'read' || n.status === 'completed' ? 'is-read' : '');
+    listEl.innerHTML = unread.slice(0, 10).map(function (n) {
+      var cls = n.priority === 'high' ? 'is-high' : '';
       return '<div class="notif-dd-item ' + cls + '" data-nid="' + esc(n.notification_id) + '">' +
         '<div class="notif-dd-row">' +
           '<strong>' + esc(n.title) + '</strong>' +
-          '<span class="stat-meta">' + esc(shortTime(n.created_at)) + (n.priority === 'high' ? ' · High' : '') + '</span>' +
+          '<span class="stat-meta">' + esc(shortTime(n.created_at)) + (n.priority === 'high' ? ' · ' + esc(t(ctx.lang, 'highPriority')) : '') + '</span>' +
         '</div>' +
         '<p class="notif-dd-msg">' + esc(n.message) + '</p>' +
         '<div class="notif-actions">' +
-          '<button type="button" data-dd-act="play" aria-label="Listen">🔊 ' + esc(t(ctx.lang, 'playAlert')) + '</button>' +
-          (isUnread(n) ? '<button type="button" data-dd-act="read">' + esc(t(ctx.lang, 'markRead')) + '</button>' : '') +
-          '<button type="button" data-dd-act="details">Details</button>' +
+          '<button type="button" data-dd-act="play" aria-label="' + esc(t(ctx.lang, 'playAlert')) + '">🔊 ' + esc(t(ctx.lang, 'playAlert')) + '</button>' +
+          '<button type="button" data-dd-act="read">' + esc(t(ctx.lang, 'markRead')) + '</button>' +
+          '<button type="button" data-dd-act="details">' + esc(t(ctx.lang, 'details')) + '</button>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -88,7 +88,7 @@
     '<div class="notif-bottom-actions" data-nid="' + esc(top.notification_id) + '">' +
       '<button type="button" class="btn-secondary btn-sm" data-bar-act="play">🔊 ' + esc(t(ctx.lang, 'playAlert')) + '</button>' +
       '<button type="button" class="btn-secondary btn-sm" data-bar-act="complete">' + esc(t(ctx.lang, 'markDone')) + '</button>' +
-      '<button type="button" class="btn-secondary btn-sm" data-bar-act="dismiss">Dismiss</button>' +
+      '<button type="button" class="btn-secondary btn-sm" data-bar-act="dismiss">' + esc(t(ctx.lang, 'dismiss')) + '</button>' +
     '</div>';
   }
 
@@ -104,12 +104,12 @@
 
     body.innerHTML = '<div class="notif-popup-list">' + due.slice(0, 4).map(function (n) {
       return '<div class="notif-popup-item" data-nid="' + esc(n.notification_id) + '">' +
-        '<div class="notif-dd-row"><strong>' + esc(n.title) + '</strong><span class="badge">' + esc(n.priority) + '</span></div>' +
+        '<div class="notif-dd-row"><strong>' + esc(n.title) + '</strong><span class="badge">' + esc(n.priority === 'high' ? t(ctx.lang, 'highPriority') : n.priority) + '</span></div>' +
         '<p>' + esc(n.message) + '</p>' +
         '<div class="notif-actions">' +
           '<button type="button" data-pop-act="play">🔊 ' + esc(t(ctx.lang, 'playAlert')) + '</button>' +
           '<button type="button" data-pop-act="read">' + esc(t(ctx.lang, 'markRead')) + '</button>' +
-          '<button type="button" data-pop-act="snooze">Remind me later</button>' +
+          '<button type="button" data-pop-act="snooze">' + esc(t(ctx.lang, 'remindLater')) + '</button>' +
         '</div>' +
       '</div>';
     }).join('') + '</div>';
