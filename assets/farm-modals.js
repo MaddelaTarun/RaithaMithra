@@ -104,9 +104,10 @@
       html += '<p><strong>' + esc(t(lang, 'q4Location')) + '</strong></p>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
           '<button type="button" class="btn-secondary btn-sm" id="wizGpsBtn">' + esc(t(lang, 'useMyLocation')) + '</button>' +
-          '<input id="wizLoc" style="flex:1" placeholder="Mysore, Kolar..." value="' + esc(d.location_name || '') + '">' +
+          '<input id="wizLoc" style="flex:1" autocomplete="off" placeholder="Mysore, Kolar..." value="' + esc(d.location_name || '') + '">' +
         '</div>' +
-        '<span id="wizGpsStatus" class="stat-meta">' + (d.latitude ? esc(d.latitude + ', ' + d.longitude) : '') + '</span>';
+        '<div id="wizLocResults" class="loc-search-results"></div>' +
+        '<span id="wizGpsStatus" class="stat-meta">' + (d.latitude ? esc((d.location_name || '') + ' (' + d.latitude + ', ' + d.longitude + ')') : '') + '</span>';
     } else {
       html += '<p><strong>' + esc(t(lang, 'confirmSummary')) + '</strong></p>' +
         '<ul class="farm-list-compact">' +
@@ -150,28 +151,69 @@
     }
 
     if (gpsBtn) {
+      var wizLocEl = document.getElementById('wizLoc');
+      var wizResEl = document.getElementById('wizLocResults');
+      var locTimer = null;
+      var status = document.getElementById('wizGpsStatus');
+
+      var setLocationData = function (name, lat, lon) {
+        var d = loadDraft();
+        d.location_name = name;
+        d.latitude = lat;
+        d.longitude = lon;
+        saveDraft(d);
+        if (wizLocEl) wizLocEl.value = name;
+        if (wizResEl) wizResEl.innerHTML = '';
+        if (status) status.textContent = name + (lat != null ? ' (' + lat + ', ' + lon + ')' : '');
+      };
+
+      if (wizLocEl && wizResEl) {
+        wizLocEl.addEventListener('input', function () {
+          clearTimeout(locTimer);
+          var q = wizLocEl.value.trim();
+          var d = loadDraft();
+          if (d.location_name !== q) { d.latitude = null; d.longitude = null; saveDraft(d); }
+          if (q.length < 2) { wizResEl.innerHTML = ''; return; }
+          locTimer = setTimeout(function () {
+            Api.searchLocations(q).then(function (res) {
+              var list = res.locations || [];
+              wizResEl.innerHTML = list.map(function (loc, idx) {
+                return '<button type="button" class="loc-result-btn" data-wloc-idx="' + idx + '">' + esc(loc.label) + '</button>';
+              }).join('');
+              wizResEl.querySelectorAll('[data-wloc-idx]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                  var chosen = list[Number(btn.getAttribute('data-wloc-idx'))];
+                  setLocationData(chosen.label, chosen.latitude, chosen.longitude);
+                });
+              });
+            }).catch(function () {});
+          }, 250);
+        });
+      }
+
       gpsBtn.addEventListener('click', function () {
-        if (!navigator.geolocation) { toast('GPS unavailable — enter town name.'); return; }
-        var status = document.getElementById('wizGpsStatus');
+        if (!navigator.geolocation) {
+          status.textContent = 'GPS unavailable in this browser — type your town/village.';
+          return;
+        }
+        gpsBtn.disabled = true;
         status.textContent = 'Detecting location...';
         navigator.geolocation.getCurrentPosition(function (pos) {
+          gpsBtn.disabled = false;
           var lat = Number(pos.coords.latitude.toFixed(5));
           var lon = Number(pos.coords.longitude.toFixed(5));
-          var applyLoc = function (name) {
-            var d = loadDraft();
-            d.latitude = lat;
-            d.longitude = lon;
-            d.location_name = name;
-            saveDraft(d);
-            var locEl = document.getElementById('wizLoc');
-            if (locEl) locEl.value = d.location_name;
-            status.textContent = d.location_name + ' (' + lat + ', ' + lon + ')';
-          };
-          Api.reverseGeocode(lat, lon).then(function (geo) { applyLoc(geo.label || (lat + ', ' + lon)); })
-            .catch(function () { applyLoc(lat + ', ' + lon); });
-        }, function () {
-          status.textContent = 'Location permission denied — please type your town/village.';
-        });
+          Api.reverseGeocode(lat, lon).then(function (geo) {
+            setLocationData(geo.label || (lat + ', ' + lon), lat, lon);
+          }).catch(function () {
+            setLocationData(lat + ', ' + lon, lat, lon);
+          });
+        }, function (err) {
+          gpsBtn.disabled = false;
+          var reason = err && err.code === 1
+            ? 'Location permission denied — type your town/village below.'
+            : (err && err.code === 3 ? 'Location timed out — type your town/village below.' : 'Location unavailable — type your town/village below.');
+          status.textContent = reason;
+        }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
       });
     }
 
@@ -197,8 +239,27 @@
         } else if (step === 4) {
           var loc = (document.getElementById('wizLoc').value || '').trim();
           if (!loc) { toast(t(lang, 'q4Location')); return; }
-          d.location_name = loc;
-          d.step = 5;
+          if (d.latitude != null && d.longitude != null && d.location_name === loc) {
+            d.step = 5;
+            saveDraft(d);
+            renderWizard(ctx);
+            return;
+          }
+          nextBtn.disabled = true;
+          Api.searchLocations(loc).then(function (res) {
+            var first = (res.locations || [])[0];
+            d.location_name = first ? first.label : loc;
+            d.latitude = first ? first.latitude : null;
+            d.longitude = first ? first.longitude : null;
+          }).catch(function () {
+            d.location_name = loc;
+          }).finally(function () {
+            nextBtn.disabled = false;
+            d.step = 5;
+            saveDraft(d);
+            renderWizard(ctx);
+          });
+          return;
         }
         saveDraft(d);
         renderWizard(ctx);
