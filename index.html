@@ -140,6 +140,19 @@
           <button class="icon-btn mobile-new" id="newChatMobile" type="button" aria-label="New conversation">
             <svg class="icon"><use href="#i-plus"/></svg>
           </button>
+          <div class="notif-bell-wrap" id="notifBellWrap">
+            <button class="icon-btn" id="notifBellBtn" type="button" aria-label="Notifications" aria-expanded="false">
+              <svg class="icon"><use href="#i-bell"/></svg>
+              <span class="notif-bell-badge" id="notifBellBadge" hidden>0</span>
+            </button>
+            <div class="notif-dropdown card" id="notifBellDropdown" hidden>
+              <div class="notif-dropdown-head">
+                <strong>Notifications</strong>
+                <button type="button" class="link-btn" id="notifMarkAllReadBtn">Mark all read</button>
+              </div>
+              <div class="notif-dropdown-list" id="notifDropdownList"></div>
+            </div>
+          </div>
           <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Turn spoken answers off">
             <svg class="icon icon-sound-on"><use href="#i-speaker"/></svg>
             <svg class="icon icon-sound-off"><use href="#i-speaker-off"/></svg>
@@ -419,6 +432,21 @@
           </article>
         </div>
       </section>
+
+      <div class="notif-bottom-bar" id="farmBottomNotifBar" hidden></div>
+    </div>
+  </div>
+
+  <!-- Important Notification Popup -->
+  <div class="farm-modal-backdrop" id="notifPopupBackdrop" hidden>
+    <div class="farm-modal notif-popup" role="dialog" aria-modal="true" aria-labelledby="notifPopupTitle">
+      <header class="farm-modal-head">
+        <h3 id="notifPopupTitle">Important Farm Alert</h3>
+        <button class="ghost-icon" id="notifPopupClose" type="button" aria-label="Close">
+          <svg class="icon"><use href="#i-x"/></svg>
+        </button>
+      </header>
+      <div id="notifPopupBody"></div>
     </div>
   </div>
 
@@ -440,6 +468,7 @@
   <script src="assets/farm-i18n.js"></script>
   <script src="assets/farm-api.js"></script>
   <script src="assets/farm-modals.js"></script>
+  <script src="assets/farm-notifs.js"></script>
   <script src="assets/farm-ui.js"></script>
 </body>
 </html>

@@ -163,10 +163,13 @@ def test_catalog_and_original_ui_endpoints(farm_client):
     cat = client.get("/api/farm/catalog").json()
     assert len(cat["crops"]) >= 1
 
-    # M. Original routes & My Farm UI section
+    # M. Original routes & My Farm UI + notification bell/bottom-bar/popup
     index = client.get("/")
     assert index.status_code == 200
     assert "myFarm" in index.text
+    assert "notifBellBtn" in index.text
+    assert "farmBottomNotifBar" in index.text
+    assert "notifPopupBackdrop" in index.text
     assert "RaithaMithra" in index.text
     assert client.get("/api/health").status_code == 200
 

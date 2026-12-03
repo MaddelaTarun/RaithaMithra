@@ -541,9 +541,12 @@ def list_notifications(farmer_id: int = Query(...), include_dismissed: bool = Fa
 
 
 @router.post("/notifications/generate")
-async def generate_notifications(farmer_id: int = Query(...)) -> dict[str, Any]:
+async def generate_notifications(farmer_id: int = Query(...), lang: str | None = None) -> dict[str, Any]:
     service = get_service()
     _farmer(service, farmer_id)
+    if lang and lang in LANGS:
+        with service._conn() as conn:
+            conn.execute("UPDATE farmers SET language = ? WHERE id = ?", (lang, farmer_id))
     created: list[dict[str, Any]] = []
     for cycle in service.list_cycles(farmer_id):
         try:

@@ -91,8 +91,9 @@
       return req('/voice', { method: 'POST', body: formData });
     },
     listNotifications: function (farmerId) { return req('/notifications?farmer_id=' + farmerId); },
-    generateNotifications: function (farmerId) {
-      return req('/notifications/generate?farmer_id=' + farmerId, { method: 'POST' });
+    generateNotifications: function (farmerId, lang) {
+      var q = '/notifications/generate?farmer_id=' + farmerId + (lang ? '&lang=' + encodeURIComponent(lang) : '');
+      return req(q, { method: 'POST' });
     },
     actNotification: function (notifId, farmerId, action, minutes) {
       return req('/notifications/' + encodeURIComponent(notifId), jsonOpts('POST', {

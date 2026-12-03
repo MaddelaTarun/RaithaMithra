@@ -172,6 +172,8 @@
       if (!ctx.selectedCycleId && ctx.crops.length) ctx.selectedCycleId = (ctx.crops[0].crop || ctx.crops[0]).id;
       renderCropCards();
       renderNotifications();
+      if (window.RMFarmNotifs) window.RMFarmNotifs.render(ctx, !ctx._initialPopupChecked);
+      ctx._initialPopupChecked = true;
       document.getElementById('farmNotifHistory').innerHTML = history.slice(0, 8).map(function (h) {
         return '<div>' + esc(h.notification_id + ' · ' + h.action + ' · ' + h.at) + '</div>';
       }).join('') || '<div>No history yet.</div>';
@@ -186,8 +188,15 @@
     Promise.all([Api.getCatalog(), Api.ensureFarmer(ctx.lang)]).then(function (res) {
       ctx.catalog = res[0];
       ctx.farmer = res[1];
-      return reloadAll();
+      if (window.RMFarmNotifs) window.RMFarmNotifs.bind(ctx);
+      return Api.generateNotifications(ctx.farmer.id, ctx.lang).catch(function () {}).then(function () {
+        return reloadAll();
+      });
     }).catch(function () {});
+
+    setInterval(function () {
+      if (ctx.farmer) reloadAll();
+    }, 60000);
 
     document.getElementById('farmAddCropBtn').addEventListener('click', function () { Modals.openCrop(ctx, 'manual'); });
     document.getElementById('farmVoiceAddBtn').addEventListener('click', function () { Modals.openCrop(ctx, 'voice'); });
@@ -198,7 +207,7 @@
       if (item) Modals.openLocation(ctx, (item.crop || item).farm_id);
     });
     document.getElementById('farmRefreshAlertsBtn').addEventListener('click', function () {
-      Api.generateNotifications(ctx.farmer.id).then(function () { return reloadAll(); });
+      Api.generateNotifications(ctx.farmer.id, ctx.lang).then(function () { return reloadAll(); });
     });
     document.getElementById('farmModalClose').addEventListener('click', Modals.close);
     document.getElementById('farmModalBackdrop').addEventListener('click', function (e) {
@@ -253,7 +262,7 @@
       if (act === 'play') {
         var n = ctx.notifications.find(function (x) { return x.notification_id === nid; });
         if (n && window.RMApp && window.RMApp.speak) {
-          window.RMApp.speak(n.title + '. ' + n.message, n.language || ctx.lang, btn);
+          window.RMApp.speak(n.title + '. ' + n.message, ctx.lang || n.language, btn);
         }
         return;
       }
