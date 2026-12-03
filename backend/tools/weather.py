@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import Any
 import httpx
 
@@ -88,9 +89,11 @@ def _parse_forecast(data: dict[str, Any], display_name: str) -> dict[str, Any]:
         "current": {
             "temperature_c": cur.get("temperature_2m"),
             "apparent_c": cur.get("apparent_temperature"),
+            "humidity_pct": cur.get("relative_humidity_2m"),
             "wind_kmh": cur.get("wind_speed_10m"),
             "condition": WMO_CONDITIONS.get(cur_code, "Variable"),
         },
+        "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "daily": daily,
         "spray_advice": spray,
         "source": {
@@ -112,7 +115,7 @@ async def get_weather_at(latitude: float, longitude: float, label: str = "Farm")
                 params={
                     "latitude": latitude,
                     "longitude": longitude,
-                    "current": "temperature_2m,apparent_temperature,weather_code,wind_speed_10m",
+                    "current": "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m",
                     "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,weather_code",
                     "forecast_days": 3,
                     "timezone": "auto",
@@ -198,7 +201,7 @@ async def get_weather_forecast(location: str = "Kolar") -> dict[str, Any]:
                 params={
                     "latitude": chosen["latitude"],
                     "longitude": chosen["longitude"],
-                    "current": "temperature_2m,apparent_temperature,weather_code,wind_speed_10m",
+                    "current": "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m",
                     "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,weather_code",
                     "forecast_days": 3,
                     "timezone": "auto",

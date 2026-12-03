@@ -286,10 +286,10 @@ async def get_cycle(cycle_id: int, farmer_id: int | None = None, lang: str = "en
 
 
 @router.get("/cycles/{cycle_id}/advice")
-async def cycle_advice(cycle_id: int, farmer_id: int | None = None, lang: str = "en") -> dict[str, Any]:
+async def cycle_advice(cycle_id: int, farmer_id: int | None = None, lang: str = "en", refresh: bool = False) -> dict[str, Any]:
     service = get_service()
     _cycle(service, cycle_id, farmer_id)
-    result = await intelligence.generate_ai_advice(service, cycle_id, _lang(lang))
+    result = await intelligence.generate_ai_advice(service, cycle_id, _lang(lang), refresh=refresh)
     if not result:
         raise HTTPException(status_code=404, detail="Crop not found.")
     return result

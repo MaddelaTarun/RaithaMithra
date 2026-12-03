@@ -110,11 +110,20 @@
     var isLive = res.mode === 'live_ai';
     badge.textContent = isLive ? t('liveAi') : t('fallbackAi');
     var items = res.advice || [];
+    var soilInfo = res.soil_assessment || {};
+    var soilBanner = '<div class="advice-card" style="margin-bottom:8px">' +
+      '<div class="notif-item-top"><strong>Soil: ' + esc(soilInfo.verified_lab_available ? 'Verified Lab / Soil Health Card' : (soilInfo.farmer_reported_available ? 'Farmer Reported (Unverified)' : 'Unknown')) + '</strong>' +
+      '<button type="button" class="btn-secondary btn-sm" id="adviceAddSoilBtn">+ Soil Test</button></div>' +
+      '<p class="stat-meta">' + esc(soilInfo.status_note || '') + '</p>' +
+      (res.analyzed_at ? '<p class="stat-meta">Analyzed: ' + esc(res.analyzed_at) + (res.data_sources && res.data_sources.length ? ' · Sources: ' + esc(res.data_sources.join(', ')) : '') + '</p>' : '') +
+    '</div>';
     if (!items.length) {
-      box.innerHTML = '<div class="farm-empty">' + esc(res.ai_error || 'No advice available.') + '</div>';
+      box.innerHTML = soilBanner + '<div class="farm-empty">' + esc(res.ai_error || 'No advice available.') + '</div>';
+      var sb0 = document.getElementById('adviceAddSoilBtn');
+      if (sb0) sb0.addEventListener('click', function () { var it = selectedCropItem(); if (it) Modals.openSoil(ctx, it.crop || it); });
       return;
     }
-    box.innerHTML = (res.ai_error && !isLive ? '<p class="stat-meta">' + esc(res.ai_error) + '</p>' : '') +
+    box.innerHTML = soilBanner + (res.ai_error && !isLive ? '<p class="stat-meta">' + esc(res.ai_error) + '</p>' : '') +
       items.map(function (a, i) {
         var src = (a.source_urls && a.source_urls[0]) ? '<a class="link-btn" href="' + esc(a.source_urls[0]) + '" target="_blank" rel="noopener noreferrer">Source</a>' : '';
         var what = a.what || a.action || '';
@@ -132,6 +141,8 @@
         '</div>';
       }).join('');
     box._adviceItems = items;
+    var sb = document.getElementById('adviceAddSoilBtn');
+    if (sb) sb.addEventListener('click', function () { var it = selectedCropItem(); if (it) Modals.openSoil(ctx, it.crop || it); });
   }
 
   function renderNotifications() {
@@ -163,7 +174,7 @@
     renderAdvice(null);
     return Promise.all([
       Api.getWeather(c.field_id, ctx.farmer.id, Boolean(forceWeather)).then(renderWeather),
-      Api.getAdvice(c.id, ctx.farmer.id, ctx.lang).then(renderAdvice).catch(function () { renderAdvice({ mode: 'fallback_advisory', advice: [] }); })
+      Api.getAdvice(c.id, ctx.farmer.id, ctx.lang, Boolean(forceWeather)).then(renderAdvice).catch(function () { renderAdvice({ mode: 'fallback_advisory', advice: [] }); })
     ]);
   }
 
@@ -210,7 +221,7 @@
     document.getElementById('farmAddCropBtn').addEventListener('click', function () { Modals.openCrop(ctx, 'manual'); });
     document.getElementById('farmVoiceAddBtn').addEventListener('click', function () { Modals.openCrop(ctx, 'voice'); });
     document.getElementById('farmRefreshWeatherBtn').addEventListener('click', function () { loadSelectedWeatherAndAdvice(true); });
-    document.getElementById('farmRefreshAdviceBtn').addEventListener('click', function () { loadSelectedWeatherAndAdvice(false); });
+    document.getElementById('farmRefreshAdviceBtn').addEventListener('click', function () { loadSelectedWeatherAndAdvice(true); });
     document.getElementById('farmChangeLocBtn').addEventListener('click', function () {
       var item = selectedCropItem();
       if (item) Modals.openLocation(ctx, (item.crop || item).farm_id);

@@ -371,10 +371,53 @@
     });
   }
 
+  function openSoilModal(ctx, cycle) {
+    var html = '<form class="farm-form" id="soilForm">' +
+      '<div class="farm-form-row">' +
+        '<label class="farm-field">Soil Type<input name="soil_type" placeholder="Red loam"></label>' +
+        '<label class="farm-field">Verification *<select name="verification_status">' +
+          '<option value="verified_lab">Verified Lab / Soil Health Card</option>' +
+          '<option value="farmer_reported">Farmer Reported</option>' +
+        '</select></label>' +
+      '</div>' +
+      '<div class="farm-form-row">' +
+        '<label class="farm-field">pH (0-14)<input type="number" step="0.1" min="0" max="14" name="ph"></label>' +
+        '<label class="farm-field">Organic Carbon (%)<input type="number" step="0.01" min="0" name="organic_carbon"></label>' +
+      '</div>' +
+      '<div class="farm-form-row">' +
+        '<label class="farm-field">N / P / K (kg/ha)<div style="display:flex;gap:4px">' +
+          '<input type="number" step="1" name="nitrogen" placeholder="N">' +
+          '<input type="number" step="1" name="phosphorus" placeholder="P">' +
+          '<input type="number" step="1" name="potassium" placeholder="K">' +
+        '</div></label>' +
+        '<label class="farm-field">Data Source *<input name="source" required value="Soil Health Card"></label>' +
+      '</div>' +
+      '<button type="submit" class="btn-primary">Save &amp; Re-analyze</button></form>';
+    openModal('Soil Health Card / Lab Test', html);
+    document.getElementById('soilForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fd = new FormData(e.target);
+      var num = function (k) { return fd.get(k) ? Number(fd.get(k)) : null; };
+      Api.addSoil({
+        field_id: cycle.field_id,
+        soil_type: fd.get('soil_type') || null,
+        ph: num('ph'),
+        organic_carbon: num('organic_carbon'),
+        nitrogen: num('nitrogen'),
+        phosphorus: num('phosphorus'),
+        potassium: num('potassium'),
+        source: fd.get('source'),
+        verification_status: fd.get('verification_status')
+      }).then(function () { closeModal(); ctx.reload(cycle.id); })
+        .catch(function (err) { toast(err.message); });
+    });
+  }
+
   window.RMFarmModals = {
     close: closeModal,
     openCrop: function (ctx) { renderWizard(ctx); },
     openLocation: openLocationModal,
-    openObs: openObsModal
+    openObs: openObsModal,
+    openSoil: openSoilModal
   };
 })();

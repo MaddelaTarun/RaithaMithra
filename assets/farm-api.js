@@ -59,8 +59,8 @@
     getCycle: function (cycleId, farmerId, lang) {
       return req('/cycles/' + cycleId + '?farmer_id=' + farmerId + '&lang=' + encodeURIComponent(lang || 'en'));
     },
-    getAdvice: function (cycleId, farmerId, lang) {
-      return req('/cycles/' + cycleId + '/advice?farmer_id=' + farmerId + '&lang=' + encodeURIComponent(lang || 'en'));
+    getAdvice: function (cycleId, farmerId, lang, refresh) {
+      return req('/cycles/' + cycleId + '/advice?farmer_id=' + farmerId + '&lang=' + encodeURIComponent(lang || 'en') + '&refresh=' + (refresh ? 'true' : 'false'));
     },
     searchLocations: function (q) {
       return req('/locations/search?q=' + encodeURIComponent(q));

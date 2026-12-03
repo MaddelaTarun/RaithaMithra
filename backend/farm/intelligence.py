@@ -391,9 +391,33 @@ def observation_recommendation(cycle: dict[str, Any], kind: str, note: str | Non
 
 
 LANG_NAMES = {"en": "English", "hi": "Hindi", "kn": "Kannada", "ta": "Tamil"}
+_ADVICE_CACHE: dict[tuple[int, str], dict[str, Any]] = {}
 
 
-async def generate_ai_advice(service: FarmService, cycle_id: int, lang: str = "en") -> dict[str, Any] | None:
+def _soil_assessment(soil_records: list[dict[str, Any]]) -> dict[str, Any]:
+    verified = [r for r in soil_records if r.get("verification_status") == "verified_lab"]
+    reported = [r for r in soil_records if r.get("verification_status") == "farmer_reported"]
+    estimated = [r for r in soil_records if r.get("verification_status") == "estimated_geospatial"]
+    if verified:
+        note = "Verified Soil Health Card / lab results on record."
+    elif reported:
+        note = "Farmer-reported soil values only (not lab-verified)."
+    elif estimated:
+        note = "Estimated geospatial soil data only (not lab-verified)."
+    else:
+        note = "No verified soil records on file. Actual soil quality cannot be determined without a Soil Health Card or lab test."
+    return {
+        "verified_lab_available": bool(verified),
+        "farmer_reported_available": bool(reported),
+        "estimated_available": bool(estimated),
+        "status_note": note,
+        "latest_verified": verified[0] if verified else None,
+        "records": soil_records[:3],
+    }
+
+
+async def generate_ai_advice(service: FarmService, cycle_id: int, lang: str = "en",
+                             refresh: bool = False) -> dict[str, Any] | None:
     """Generate real AI crop advice using Gemini + RAG + weather + soil + observations.
 
     Never presents fallback advisories as live AI analysis.
@@ -406,50 +430,90 @@ async def generate_ai_advice(service: FarmService, cycle_id: int, lang: str = "e
         "id": cycle["field_id"], "farm_id": cycle["farm_id"], "name": cycle["field_name"],
         "soil_type": cycle.get("soil_type"),
     }
-    weather = await field_weather(service, field)
+    weather = await field_weather(service, field, force=refresh)
     soil_records = service.list_soil_records(cycle["field_id"])
+    soil_info = _soil_assessment(soil_records)
     observations = _observations_for(service, cycle_id)
     days = days_after_sowing(cycle)
     rag_hits = _rag.search(f"{cycle['crop_name']} {cycle.get('stage')} care irrigation pest", top_k=2) if _rag else []
-    fallback_recs = recommendations_for_cycle(cycle, None if weather.get("error") else weather, soil_records)[:3]
 
+    fingerprint = json.dumps({
+        "stage": cycle.get("stage"),
+        "sowing_date": cycle.get("sowing_date"),
+        "location": cycle.get("farm_location"),
+        "lat": cycle.get("latitude"),
+        "lon": cycle.get("longitude"),
+        "weather_at": weather.get("fetched_at") if not weather.get("error") else "err",
+        "soil_id": soil_records[0]["id"] if soil_records else None,
+        "obs_id": observations[0]["id"] if observations else None,
+    }, sort_keys=True)
+
+    cache_key = (cycle_id, lang)
+    if not refresh and cache_key in _ADVICE_CACHE and _ADVICE_CACHE[cache_key].get("_fp") == fingerprint:
+        cached = dict(_ADVICE_CACHE[cache_key])
+        cached.pop("_fp", None)
+        return cached
+
+    data_sources = []
+    if not weather.get("error"):
+        data_sources.append(f"Open-Meteo ({weather.get('fetched_at') or 'live'})")
+    if soil_info["verified_lab_available"]:
+        data_sources.append("Verified Soil Health Card / Lab")
+    elif soil_records:
+        data_sources.append("Unverified / Estimated Soil Record")
+    else:
+        data_sources.append("Soil quality: Unknown")
+    if rag_hits:
+        data_sources.extend([h.get("title") or "ICAR/KVK Guide" for h in rag_hits])
+
+    fallback_recs = recommendations_for_cycle(cycle, None if weather.get("error") else weather, soil_records)[:3]
     for rec in fallback_recs:
         rec.setdefault("what", rec.get("action"))
         rec.setdefault("why", rec.get("reason"))
-        rec.setdefault("how", "Inspect the field in person and follow local KVK guidance.")
-        rec.setdefault("when", "Today or before the next irrigation/rain event.")
+        rec.setdefault("how", "Check field conditions directly and follow local KVK guidance.")
+        rec.setdefault("when", "Before the next irrigation or rainfall window.")
         rec.setdefault("avoid", "Do not apply unverified chemical sprays or fertilizer doses.")
 
+    analyzed_at = now_iso()
     from backend.config import get_settings
     settings = get_settings()
     if not settings.gemini_api_key:
         return {
             "mode": "fallback_advisory",
             "ai_error": "GEMINI_API_KEY is not configured.",
+            "analyzed_at": analyzed_at,
+            "data_sources": data_sources,
+            "soil_assessment": soil_info,
             "advice": fallback_recs,
         }
 
     context_payload = {
         "crop": cycle["crop_name"],
         "variety": cycle.get("variety"),
+        "area": cycle.get("area"),
+        "area_unit": cycle.get("area_unit"),
         "sowing_date": cycle["sowing_date"],
         "days_after_sowing": days,
         "farmer_confirmed_stage": cycle.get("stage"),
         "location": cycle.get("farm_location"),
+        "coordinates": {"latitude": cycle.get("latitude"), "longitude": cycle.get("longitude")},
         "weather": weather if not weather.get("error") else {"error": weather.get("error")},
-        "soil_records": soil_records[:2],
-        "recent_observations": [{"kind": o["kind"], "note": o.get("note")} for o in observations[:3]],
+        "soil_assessment": soil_info,
+        "recent_observations": [{"kind": o["kind"], "note": o.get("note"), "created_at": o.get("created_at")} for o in observations[:3]],
         "trusted_sources": [{"title": h.get("title"), "url": h.get("url"), "snippet": (h.get("text") or "")[:300]} for h in rag_hits],
     }
     target_language = LANG_NAMES.get(lang, "English")
     prompt = (
-        f"You are an agricultural advisor for Indian farmers. Respond ONLY in {target_language}.\n"
-        "Give 2 to 3 short, practical recommendations based ONLY on the JSON context below.\n"
-        "Rules: Never invent weather, soil values, pesticide names, or fertilizer doses. "
-        "If soil is unknown/unverified, advise a soil test. If pest/disease is reported, advise inspection and contacting KVK (1800-180-1551) before spraying.\n"
-        "For EACH recommendation return JSON with keys: "
-        "title, what (What should I do?), why (Why should I do it now?), how (How should I do it?), "
-        "when (When should I do it?), avoid (What should I avoid?), source_urls (list of strings).\n"
+        f"You are an expert agronomist advising an Indian farmer. Respond ONLY in {target_language}.\n"
+        "Analyze the EXACT JSON farm context below (coordinates, current temperature, humidity, wind, 3-day rainfall forecast, "
+        "soil verification status, crop stage, days after sowing, observations, and trusted agricultural snippets).\n"
+        "Strict rules:\n"
+        "1. Be specific to this crop, stage, and today's actual weather numbers (e.g. quote temperature, rain mm, wind km/h, or verified soil pH/NPK). "
+        "Do NOT give generic filler like 'inspect your crop' without tying it to a concrete weather/stage/observation signal.\n"
+        "2. If soil_assessment.verified_lab_available is false, explicitly state that actual soil quality cannot be determined without a Soil Health Card/lab test, and do NOT diagnose deficiencies or prescribe fertilizer doses.\n"
+        "3. Never invent pesticide names, chemical doses, or missing weather/soil values.\n"
+        "4. For EACH recommendation return JSON keys: title, what (What should I do?), why (Why should I do it?), "
+        "how (How should I do it?), when (When should I do it?), avoid (What should I avoid?), source_urls (list of URLs).\n"
         "Return JSON: {\"advice\": [...]}.\n"
         f"Context:\n{json.dumps(context_payload, ensure_ascii=False)}"
     )
@@ -467,14 +531,22 @@ async def generate_ai_advice(service: FarmService, cycle_id: int, lang: str = "e
         items = parsed.get("advice") or []
         if not isinstance(items, list) or not items:
             raise ValueError("Empty AI advice response.")
-        return {
+        result = {
             "mode": "live_ai",
             "model": settings.gemini_model,
+            "analyzed_at": analyzed_at,
+            "data_sources": data_sources,
+            "soil_assessment": soil_info,
             "advice": items[:3],
         }
+        _ADVICE_CACHE[cache_key] = {**result, "_fp": fingerprint}
+        return result
     except Exception as exc:
         return {
             "mode": "fallback_advisory",
             "ai_error": f"AI service unavailable: {exc}",
+            "analyzed_at": analyzed_at,
+            "data_sources": data_sources,
+            "soil_assessment": soil_info,
             "advice": fallback_recs,
         }
