@@ -1,0 +1,110 @@
+[
+  {
+    "doc_id": "pm-kisan",
+    "title": "PM-KISAN — Official portal",
+    "domain": "pmkisan.gov.in",
+    "url": "https://pmkisan.gov.in/",
+    "tagKey": "sourceOfficial",
+    "last_updated": "2026-01-15",
+    "text": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) is a central sector scheme providing income support of ₹6,000 per year to all eligible landholding farmer families. The amount is paid in three equal installments of ₹2,000 every four months directly into the farmer's Aadhaar-linked bank account via Direct Benefit Transfer (DBT). e-KYC is mandatory for receiving installments and can be completed via OTP on pmkisan.gov.in or biometric authentication at Common Service Centres (CSCs). Farmers can check beneficiary status and payment history using their Aadhaar number or registration number on the PM-KISAN portal."
+  },
+  {
+    "doc_id": "pmfby",
+    "title": "PMFBY — Crop Insurance Scheme",
+    "domain": "pmfby.gov.in",
+    "url": "https://pmfby.gov.in/",
+    "tagKey": "sourceOfficial",
+    "last_updated": "2026-01-15",
+    "text": "Pradhan Mantri Fasal Bima Yojana (PMFBY) provides comprehensive crop insurance against non-preventable natural risks from pre-sowing to post-harvest. Farmers pay a uniform maximum premium of 2% for Kharif crops, 1.5% for Rabi crops, and 5% for annual commercial and horticultural crops; the remaining premium is subsidized by the Government. In case of localized calamities like hailstorm, landslide, or inundation, farmers must report crop loss within 72 hours through the Crop Insurance app, CSC, bank, or toll-free helpline 14447."
+  },
+  {
+    "doc_id": "kcc",
+    "title": "Kisan Credit Card (KCC) — NABARD / myScheme",
+    "domain": "myscheme.gov.in",
+    "url": "https://www.myscheme.gov.in/schemes/kcc",
+    "tagKey": "sourceOfficial",
+    "last_updated": "2026-01-15",
+    "text": "The Kisan Credit Card (KCC) scheme provides timely and adequate short-term credit to farmers for cultivation expenses, post-harvest expenses, and allied activities like dairy and fisheries. Short-term crop loans up to ₹3 lakh carry a subsidized interest rate of 7% per annum, with an additional 3% prompt repayment incentive reducing the effective interest rate to 4% per annum for timely repayers. Collateral-free KCC loans are available up to ₹1.60 lakh (or ₹2 lakh as per RBI revised limit for agricultural loans). Farmers can apply through commercial banks, Regional Rural Banks (RRBs), or cooperative banks."
+  },
+  {
+    "doc_id": "soil-health-card",
+    "title": "Soil Health Card Scheme",
+    "domain": "soilhealth.dac.gov.in",
+    "url": "https://soilhealth.dac.gov.in/",
+    "tagKey": "sourceOfficial",
+    "last_updated": "2026-01-15",
+    "text": "The Soil Health Card (SHC) scheme provides farmers with a crop-wise soil nutrient report every two years. It tests 12 parameters including Nitrogen (N), Phosphorus (P), Potassium (K), Sulphur (S), Zinc, Boron, Iron, Manganese, Copper, pH, Electrical Conductivity (EC), and Organic Carbon (OC). Based on soil test results, the card recommends balanced fertilizer and micronutrient application to improve soil fertility and reduce unnecessary input costs. Farmers can obtain soil testing through local Krishi Vigyan Kendras (KVKs) or state agriculture department labs."
+  },
+  {
+    "doc_id": "pmksy",
+    "title": "PMKSY — Per Drop More Crop (Micro Irrigation)",
+    "domain": "pmksy.gov.in",
+    "url": "https://pmksy.gov.in/",
+    "tagKey": "sourceOfficial",
+    "last_updated": "2026-01-15",
+    "text": "Pradhan Mantri Krishi Sinchayee Yojana (PMKSY) promotes micro-irrigation such as drip and sprinkler systems under 'Per Drop More Crop'. Small and marginal farmers are eligible for up to 55% subsidy and other farmers up to 45% subsidy on drip and sprinkler installation, with some states offering additional top-up subsidies. Micro-irrigation saves 30% to 50% water compared to flood irrigation and improves fertilizer use efficiency through fertigation."
+  },
+  {
+    "doc_id": "enam",
+    "title": "e-NAM — National Agriculture Market",
+    "domain": "enam.gov.in",
+    "url": "https://enam.gov.in/",
+    "tagKey": "sourceOfficial",
+    "last_updated": "2026-01-15",
+    "text": "e-NAM is a pan-India electronic trading portal that networks existing APMC mandis to create a unified national market for agricultural commodities. Farmers can register at their nearest e-NAM mandi or online using Aadhaar, bank account details, and passbook to access transparent price discovery, digital weighing, assaying, and direct bank settlement. The e-NAM mobile app also shows daily mandi arrivals and modal prices across integrated markets."
+  },
+  {
+    "doc_id": "karnataka-rsk",
+    "title": "Raitha Samparka Kendra & Karnataka Farm Schemes",
+    "domain": "raitamitra.karnataka.gov.in",
+    "url": "https://raitamitra.karnataka.gov.in/",
+    "tagKey": "sourceOfficial",
+    "last_updated": "2026-01-15",
+    "text": "In Karnataka, farmers can visit their hobli-level Raitha Samparka Kendra (RSK) for subsidized certified seeds, soil testing, farm mechanization subsidies (Krishi Yantra Dhare), micro-irrigation applications, and Krishi Bhagya farm pond assistance. State portal Raita Mitra (raitamitra.karnataka.gov.in) and FRUITS (Farmer Registration and Unified Beneficiary Information System) ID are used to apply for state agriculture and horticulture subsidies without repeated paperwork."
+  },
+  {
+    "doc_id": "icar-spray-advisory",
+    "title": "ICAR — Weather & Spraying Advisory",
+    "domain": "icar.org.in",
+    "url": "https://icar.org.in/",
+    "tagKey": "sourceGuide",
+    "last_updated": "2026-01-15",
+    "text": "ICAR agromet guidelines recommend avoiding foliar spraying when rain is forecast within 6 to 24 hours, as rainfall washes off the spray and reduces effectiveness. Avoid spraying during high winds (above 15-20 km/h) to prevent spray drift, and avoid midday heat when evaporation is high. The best spraying window is early morning (6 AM to 9 AM) or late afternoon on calm, dry days. Always wear protective gear and consult a local Krishi Vigyan Kendra (KVK) or Kisan Call Centre (1800-180-1551) before selecting any plant protection product; never guess chemical dosages."
+  },
+  {
+    "doc_id": "imd-agromet",
+    "title": "IMD — Agromet Irrigation & Rain Advisory",
+    "domain": "mausam.imd.gov.in",
+    "url": "https://mausam.imd.gov.in/",
+    "tagKey": "sourceGuide",
+    "last_updated": "2026-01-15",
+    "text": "IMD Gramin Krishi Mausam Sewa (GKMS) advises farmers to withhold irrigation if moderate to heavy rainfall (above 10 mm) is forecast in the next 2 to 3 days, and to ensure proper field drainage channels in low-lying plots before heavy showers. For harvested produce on threshing floors or in open storage, cover grain and vegetables with waterproof tarpaulins when rain probability exceeds 50%."
+  },
+  {
+    "doc_id": "icar-tomato-guide",
+    "title": "ICAR — Tomato Cultivation & Harvest Handling",
+    "domain": "icar.org.in",
+    "url": "https://icar.org.in/",
+    "tagKey": "sourceGuide",
+    "last_updated": "2026-01-15",
+    "text": "Tomato grows best in well-drained loamy soil with pH 6.0 to 7.0 and daytime temperatures between 20°C and 30°C. Stake indeterminate varieties and maintain regular, even moisture to reduce blossom-end rot and fruit cracking. Harvest tomatoes at the breaker or turning stage for distant mandi transport, and sort/grade in plastic crates in shade to reduce bruising and get better mandi prices."
+  },
+  {
+    "doc_id": "icar-ragi-guide",
+    "title": "ICAR — Ragi (Finger Millet) Cultivation Guide",
+    "domain": "icar.org.in",
+    "url": "https://icar.org.in/",
+    "tagKey": "sourceGuide",
+    "last_updated": "2026-01-15",
+    "text": "Ragi (finger millet) is a drought-hardy Kharif and summer crop suited to red sandy loam soils in Karnataka and Tamil Nadu. Recommended spacing is 22.5 to 30 cm between rows with weeding at 20 and 40 days after sowing or transplanting. Harvest earheads when they turn brown and dry them to around 12% moisture before storage to prevent fungal spoilage."
+  },
+  {
+    "doc_id": "kisan-call-centre",
+    "title": "Kisan Call Centre (1800-180-1551) — Farmer Helpline",
+    "domain": "agricoop.gov.in",
+    "url": "https://agricoop.gov.in/",
+    "tagKey": "sourceOfficial",
+    "last_updated": "2026-01-15",
+    "text": "The Kisan Call Centre (KCC) toll-free helpline 1800-180-1551 operates from 6:00 AM to 10:00 PM all seven days a week in 22 Indian languages including Kannada, Hindi, Tamil, Telugu, and Marathi. Farmers can call free from any landline or mobile phone to speak with trained agriculture graduates for crop-specific pest diagnosis, safe dosage guidance, soil health advice, and local scheme support."
+  }
+]

@@ -262,7 +262,11 @@
     seq: 0,
     sendSeq: 0,
     pending: [],
-    speakingBtn: null
+    speakingBtn: null,
+    backendOnline: false,
+    geminiReady: false,
+    activeAudio: null,
+    activeAudioUrl: null
   };
 
   var els = {
@@ -283,6 +287,9 @@
   var toastTimer = null;
   var micAbort = false;
   var speakSeq = 0;
+  var mediaRecorder = null;
+  var mediaStream = null;
+  var recordedChunks = [];
 
   function t(key) { return I18N[state.lang][key] || I18N.en[key] || key; }
 
@@ -382,17 +389,24 @@
 
   function stopSpeaking() {
     speakSeq++;
+    if (state.activeAudio) {
+      try { state.activeAudio.pause(); } catch (e) {}
+      state.activeAudio = null;
+    }
+    if (state.activeAudioUrl) {
+      try { URL.revokeObjectURL(state.activeAudioUrl); } catch (e) {}
+      state.activeAudioUrl = null;
+    }
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     setSpeakingUI(null);
   }
 
-  function speak(text, lang, btn) {
+  function speakBrowserFallback(text, lang, btn, token) {
     if (!('speechSynthesis' in window)) {
+      if (token === speakSeq) setSpeakingUI(null);
       toast(t('toastNoVoice'));
       return;
     }
-    stopSpeaking();
-    var token = ++speakSeq;
     var utter = new SpeechSynthesisUtterance(text);
     utter.lang = LOCALES[lang] || 'en-IN';
     utter.rate = 0.9;
@@ -406,6 +420,45 @@
     utter.onerror = function () { if (token === speakSeq) setSpeakingUI(null); };
     window.speechSynthesis.speak(utter);
     setSpeakingUI(btn || null);
+  }
+
+  function speak(text, lang, btn) {
+    stopSpeaking();
+    var token = ++speakSeq;
+    if (!state.backendOnline) {
+      speakBrowserFallback(text, lang, btn, token);
+      return;
+    }
+
+    setSpeakingUI(btn || null);
+    fetch('/api/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text, lang: lang || state.lang })
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('TTS HTTP ' + res.status);
+        return res.blob();
+      })
+      .then(function (blob) {
+        if (token !== speakSeq) return;
+        var url = URL.createObjectURL(blob);
+        var audio = new Audio(url);
+        state.activeAudio = audio;
+        state.activeAudioUrl = url;
+        audio.onended = function () {
+          if (token === speakSeq) stopSpeaking();
+        };
+        audio.onerror = function () {
+          if (token === speakSeq) speakBrowserFallback(text, lang, btn, token);
+        };
+        audio.play().catch(function () {
+          if (token === speakSeq) speakBrowserFallback(text, lang, btn, token);
+        });
+      })
+      .catch(function () {
+        if (token === speakSeq) speakBrowserFallback(text, lang, btn, token);
+      });
   }
 
   /* ---------- Messages ---------- */
@@ -468,11 +521,13 @@
   }
 
   function renderAnswer(demo, intent, lang) {
-    var isFallback = intent === 'fallback';
+    var isFallback = demo.is_fallback != null ? Boolean(demo.is_fallback) : (intent === 'fallback');
     var badge = isFallback
       ? '<span class="pill pill-warn"><span class="status-dot"></span>' + esc(t('safeFallback')) + '</span>'
-      : '<span class="pill"><span class="status-dot"></span>' + esc(t('grounded')) + ' · ' + Math.round(demo.confidence * 100) + '%</span>';
-    var tools = demo.tools.map(function (tool) { return '<span class="tool-chip">' + esc(tool) + '</span>'; }).join('');
+      : '<span class="pill"><span class="status-dot"></span>' + esc(t('grounded')) + ' · ' + Math.round((demo.confidence || 0) * 100) + '%</span>';
+    var tools = (demo.tools || []).map(function (tool) { return '<span class="tool-chip">' + esc(tool) + '</span>'; }).join('');
+    var answerText = demo.text != null ? demo.text : demo.answer;
+    var timings = demo.timings_ms || demo.timings || [['tGenerate', 1]];
 
     return '<article class="msg msg-bot" data-lang="' + lang + '">' +
       '<header class="msg-head">' +
@@ -483,13 +538,27 @@
           '<button class="ghost-icon" type="button" data-copy aria-label="' + esc(t('copyAria')) + '">' + icon('i-copy') + '</button>' +
         '</div>' +
       '</header>' +
-      '<p class="answer">' + esc(demo.answer) + '</p>' +
+      '<p class="answer">' + esc(answerText) + '</p>' +
       renderSources(demo) +
       '<footer class="msg-foot">' + tools +
         '<details class="debug"><summary>' + icon('i-chevron-right') + esc(t('details')) + '</summary>' +
-        renderTimings(demo.timings) + '</details>' +
+        renderTimings(timings) + '</details>' +
       '</footer>' +
       '</article>';
+  }
+
+  function finishAsk(typingId, sendId, payload, intent, lang) {
+    if (sendId !== state.sendSeq) return;
+    var node = document.getElementById(typingId);
+    if (!node) return;
+    node.outerHTML = renderAnswer(payload, intent, lang);
+    scrollThread();
+    if (state.sound) {
+      var cards = els.thread.querySelectorAll('.msg-bot');
+      var lastCard = cards[cards.length - 1];
+      var last = lastCard ? lastCard.querySelector('[data-speak]') : null;
+      speak(payload.text != null ? payload.text : payload.answer, lang, last);
+    }
   }
 
   function ask(question, forcedIntent, via) {
@@ -513,7 +582,7 @@
     var typingHtml = '<article class="msg msg-bot" id="' + typingId + '">' +
       '<div class="typing-card">' +
         '<span class="avatar">' + icon('i-sprout') + '</span>' +
-        '<div class="typing-text">' + esc(t('statusStt')) + '</div>' +
+        '<div class="typing-text">' + esc(state.backendOnline ? t('statusSearch') : t('statusStt')) + '</div>' +
         '<span class="typing-dots"><i></i><i></i><i></i></span>' +
       '</div>' +
       '</article>';
@@ -527,22 +596,36 @@
     var typingEl = document.getElementById(typingId);
     var statusEl = typingEl ? typingEl.querySelector('.typing-text') : null;
     var setStatus = function (key) { if (statusEl) statusEl.textContent = t(key); };
+
+    if (state.backendOnline) {
+      schedule(function () { setStatus('statusFetch'); }, 450);
+      schedule(function () { setStatus('statusWrite'); }, 1100);
+      fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: text, lang: lang })
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          clearPending();
+          finishAsk(typingId, sendId, data, data.is_fallback ? 'fallback' : intent, lang);
+        })
+        .catch(function () {
+          clearPending();
+          finishAsk(typingId, sendId, demo, intent, lang);
+        });
+      return;
+    }
+
     schedule(function () { setStatus('statusSearch'); }, 380);
     schedule(function () { setStatus(intent === 'fallback' ? 'statusWrite' : 'statusFetch'); }, 760);
     schedule(function () { setStatus('statusWrite'); }, 1080);
 
     schedule(function () {
-      if (sendId !== state.sendSeq) return;
-      var node = document.getElementById(typingId);
-      if (!node) return;
-      node.outerHTML = renderAnswer(demo, intent, lang);
-      scrollThread();
-      if (state.sound) {
-        var cards = els.thread.querySelectorAll('.msg-bot');
-        var lastCard = cards[cards.length - 1];
-        var last = lastCard ? lastCard.querySelector('[data-speak]') : null;
-        speak(demo.answer, lang, last);
-      }
+      finishAsk(typingId, sendId, demo, intent, lang);
     }, 1450);
   }
 
@@ -589,7 +672,22 @@
     }
   }
 
+  function cleanupRecorder() {
+    if (mediaStream) {
+      mediaStream.getTracks().forEach(function (tr) { tr.stop(); });
+      mediaStream = null;
+    }
+    mediaRecorder = null;
+    recordedChunks = [];
+  }
+
   function stopListening() {
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      micAbort = false;
+      try { mediaRecorder.stop(); } catch (e) { cleanupRecorder(); }
+      if (listening) setListening(false);
+      return;
+    }
     micAbort = true;
     if (recognition) {
       try { recognition.abort(); } catch (e) {}
@@ -614,9 +712,63 @@
     }, 1800);
   }
 
+  function startBackendRecording() {
+    micAbort = false;
+    recordedChunks = [];
+    navigator.mediaDevices.getUserMedia({ audio: true })
+      .then(function (stream) {
+        mediaStream = stream;
+        var mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
+        mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = function (e) {
+          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        };
+        mediaRecorder.onstop = function () {
+          var chunks = recordedChunks.slice();
+          var recMime = (mediaRecorder && mediaRecorder.mimeType) || 'audio/webm';
+          cleanupRecorder();
+          if (micAbort || !chunks.length) {
+            toast(t('toastNoSpeech'));
+            return;
+          }
+          var blob = new Blob(chunks, { type: recMime });
+          var form = new FormData();
+          form.append('audio', blob, 'recording.webm');
+          form.append('lang', state.lang);
+          els.micStatus.textContent = t('statusStt');
+          fetch('/api/stt', { method: 'POST', body: form })
+            .then(function (res) {
+              if (!res.ok) throw new Error('STT ' + res.status);
+              return res.json();
+            })
+            .then(function (data) {
+              els.micStatus.textContent = t('tapSpeak');
+              if (data && data.text) ask(data.text, null, 'voice');
+              else toast(t('toastNoSpeech'));
+            })
+            .catch(function () {
+              els.micStatus.textContent = t('tapSpeak');
+              toast(t('toastNoSpeech'));
+            });
+        };
+        mediaRecorder.start();
+        setListening(true);
+      })
+      .catch(function () {
+        cleanupRecorder();
+        toast(t('toastMicBlocked'));
+        setTimeout(simulateVoice, 350);
+      });
+  }
+
   function startListening() {
     if (listening) { stopListening(); return; }
     stopSpeaking();
+
+    if (state.backendOnline && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+      startBackendRecording();
+      return;
+    }
 
     if (!SR) { simulateVoice(); return; }
 
@@ -680,6 +832,55 @@
     } catch (e) { fail(); }
   }
 
+  function hydrateBackend() {
+    fetch('/api/health')
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (h) {
+        if (!h || !h.ok) return;
+        state.backendOnline = true;
+        state.geminiReady = Boolean(h.gemini_configured);
+        var modeEl = $('[data-i18n="demoMode"]');
+        var noteEl = $('[data-i18n="prototypeNote"]');
+        if (modeEl && state.geminiReady) modeEl.textContent = 'Live AI';
+        if (noteEl && state.geminiReady) noteEl.textContent = 'Gemini + RAG + edge-tts';
+
+        return fetch('/api/weather?location=Kolar')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (w) {
+            if (!w || w.error || !w.current) return;
+            var wCard = $('.weather-card');
+            if (!wCard) return;
+            var badge = wCard.querySelector('.badge-live');
+            var tempEl = wCard.querySelector('.weather-temp');
+            var condEl = wCard.querySelector('.weather-cond');
+            var rainEls = $$('.fc-rain', wCard);
+            var advEl = wCard.querySelector('.advice p');
+            if (badge) badge.textContent = 'Live';
+            if (tempEl && w.current.temperature_c != null) {
+              tempEl.innerHTML = Math.round(w.current.temperature_c) + '<span>°C</span>';
+            }
+            if (condEl && w.current.condition) {
+              var spans = condEl.querySelectorAll('span');
+              if (spans[0]) spans[0].textContent = w.current.condition;
+              if (spans[1] && w.current.apparent_c != null) spans[1].textContent = 'Feels like ' + Math.round(w.current.apparent_c) + '°';
+            }
+            if (Array.isArray(w.daily)) {
+              w.daily.slice(0, 3).forEach(function (day, i) {
+                if (rainEls[i] && day.precipitation_mm != null) {
+                  rainEls[i].textContent = Math.round(day.precipitation_mm) + ' mm';
+                }
+              });
+            }
+            if (advEl && w.spray_advice && w.spray_advice.recommendation) {
+              advEl.textContent = w.spray_advice.recommendation;
+            }
+          });
+      })
+      .catch(function () {
+        state.backendOnline = false;
+      });
+  }
+
   /* ---------- Init ---------- */
   function init() {
     var savedLang = safeGet('rm-lang', '');
@@ -690,6 +891,7 @@
     els.langSelect.value = state.lang;
     applyTheme(state.theme);
     applyI18n();
+    hydrateBackend();
 
     els.langSelect.addEventListener('change', function (e) { setLanguage(e.target.value); });
 

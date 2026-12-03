@@ -53,3 +53,25 @@ answer(question, lang) -> { text, sources, tools, timings_ms }
 The answer card, source cards and technical-details panel already accept that shape. Weather and mandi data shown in the rail are demo values; the mandi card is explicitly labelled **Sample**. No pesticide dosage advice is given; the Kisan Call Centre number is present in the sidebar, the rail and the composer disclaimer.
 
 Only theme, language and sound preferences are stored locally. No personal data is collected.
+
+
+## Running the Backend
+
+1. Copy `.env.example` to `.env` and add your `GEMINI_API_KEY` (required for Gemini LLM, Embeddings, and Gemini Audio STT). Optionally add `GROQ_API_KEY` for faster Whisper STT and `DATA_GOV_API_KEY` for live Agmarknet mandi prices.
+2. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+3. Start the FastAPI server (which also serves the web UI at `http://127.0.0.1:8000`):
+
+```bash
+python -m uvicorn backend.main:app --reload
+```
+
+4. Run the test suite:
+
+```bash
+python -m pytest -v
+```

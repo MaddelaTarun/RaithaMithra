@@ -1,0 +1,123 @@
+[
+  {
+    "commodity": "Tomato",
+    "market": "Kolar",
+    "state": "Karnataka",
+    "min_price": 1450,
+    "modal_price": 1780,
+    "max_price": 2100,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Ragi",
+    "market": "Kolar",
+    "state": "Karnataka",
+    "min_price": 3200,
+    "modal_price": 3480,
+    "max_price": 3750,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Onion",
+    "market": "Kolar",
+    "state": "Karnataka",
+    "min_price": 1950,
+    "modal_price": 2240,
+    "max_price": 2580,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Potato",
+    "market": "Kolar",
+    "state": "Karnataka",
+    "min_price": 1600,
+    "modal_price": 1850,
+    "max_price": 2150,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Tomato",
+    "market": "Bengaluru",
+    "state": "Karnataka",
+    "min_price": 1550,
+    "modal_price": 1900,
+    "max_price": 2250,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Onion",
+    "market": "Bengaluru",
+    "state": "Karnataka",
+    "min_price": 2100,
+    "modal_price": 2400,
+    "max_price": 2750,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Ragi",
+    "market": "Mysuru",
+    "state": "Karnataka",
+    "min_price": 3300,
+    "modal_price": 3550,
+    "max_price": 3800,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Maize",
+    "market": "Hubballi",
+    "state": "Karnataka",
+    "min_price": 1900,
+    "modal_price": 2150,
+    "max_price": 2350,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Groundnut",
+    "market": "Chitradurga",
+    "state": "Karnataka",
+    "min_price": 5200,
+    "modal_price": 5650,
+    "max_price": 6100,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Onion",
+    "market": "Nashik",
+    "state": "Maharashtra",
+    "min_price": 1800,
+    "modal_price": 2180,
+    "max_price": 2500,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  },
+  {
+    "commodity": "Tomato",
+    "market": "Nashik",
+    "state": "Maharashtra",
+    "min_price": 1300,
+    "modal_price": 1650,
+    "max_price": 1950,
+    "unit": "INR/quintal",
+    "date": "2026-12-03",
+    "source": "Agmarknet (sample)"
+  }
+]
