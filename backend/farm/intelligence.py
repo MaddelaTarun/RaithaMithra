@@ -56,11 +56,12 @@ def weather_context(weather: dict[str, Any]) -> dict[str, Any] | None:
     if not weather or weather.get("error"):
         return None
     daily = weather.get("daily") or []
-    next_two = daily[:2]
-    total_rain = round(sum(float(d.get("precipitation_mm") or 0) for d in next_two), 1)
-    max_prob = max([int(d.get("precip_prob_pct") or 0) for d in next_two] or [0])
-    max_temp = max([float(d.get("temp_max_c") or 0) for d in next_two] or [0])
-    max_wind = max([float(d.get("wind_max_kmh") or 0) for d in next_two] or [0])
+    near = daily[:2]
+    horizon = daily[:7]
+    total_rain = round(sum(float(d.get("precipitation_mm") or 0) for d in near), 1)
+    max_prob = max([int(d.get("precip_prob_pct") or 0) for d in horizon] or [0])
+    max_temp = max([float(d.get("temp_max_c") or 0) for d in horizon] or [0])
+    max_wind = max([float(d.get("wind_max_kmh") or 0) for d in horizon] or [0])
     return {
         "location": weather.get("location"),
         "rain_next_2_days_mm": total_rain,
@@ -230,7 +231,7 @@ async def field_weather(service: FarmService, field: dict[str, Any],
     if farm.get("latitude") is not None and farm.get("longitude") is not None:
         weather = await get_weather_at(float(farm["latitude"]), float(farm["longitude"]), label)
     elif farm.get("location_name"):
-        weather = await get_weather_forecast(farm["location_name"])
+        weather = await get_weather_forecast(farm["location_name"], days=7)
         if not weather.get("error"):
             weather["location"] = f"{label} ({weather.get('location')})"
     else:
@@ -392,6 +393,7 @@ def observation_recommendation(cycle: dict[str, Any], kind: str, note: str | Non
 
 LANG_NAMES = {"en": "English", "hi": "Hindi", "kn": "Kannada", "ta": "Tamil"}
 _ADVICE_CACHE: dict[tuple[int, str], dict[str, Any]] = {}
+_LAST_GOOD_ADVICE: dict[int, dict[str, Any]] = {}
 
 
 def _soil_assessment(soil_records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -505,7 +507,7 @@ async def generate_ai_advice(service: FarmService, cycle_id: int, lang: str = "e
     target_language = LANG_NAMES.get(lang, "English")
     prompt = (
         f"You are an expert agronomist advising an Indian farmer. Respond ONLY in {target_language}.\n"
-        "Analyze the EXACT JSON farm context below (coordinates, current temperature, humidity, wind, 3-day rainfall forecast, "
+        "Analyze the EXACT JSON farm context below (coordinates, current temperature, humidity, wind, 7-day rainfall forecast, "
         "soil verification status, crop stage, days after sowing, observations, and trusted agricultural snippets).\n"
         "Strict rules:\n"
         "1. Be specific to this crop, stage, and today's actual weather numbers (e.g. quote temperature, rain mm, wind km/h, or verified soil pH/NPK). "
@@ -540,11 +542,18 @@ async def generate_ai_advice(service: FarmService, cycle_id: int, lang: str = "e
             "advice": items[:3],
         }
         _ADVICE_CACHE[cache_key] = {**result, "_fp": fingerprint}
+        _LAST_GOOD_ADVICE[cycle_id] = result
         return result
     except Exception as exc:
+        ai_error = f"AI service unavailable: {exc}"
+        last_good = _LAST_GOOD_ADVICE.get(cycle_id)
+        if last_good:
+            retained = dict(last_good)
+            retained["ai_error"] = ai_error
+            return retained
         return {
             "mode": "fallback_advisory",
-            "ai_error": f"AI service unavailable: {exc}",
+            "ai_error": ai_error,
             "analyzed_at": analyzed_at,
             "data_sources": data_sources,
             "soil_assessment": soil_info,

@@ -89,7 +89,7 @@
       '<span class="weather-temp">' + Math.round(cur.temperature_c || 0) + '<span>°C</span></span>' +
       '<span class="weather-cond"><b>' + esc(weather.location || '') + '</b><span>' + esc(cur.condition || '') + '</span></span>' +
     '</div>' +
-    '<ul class="farm-list-compact">' + (weather.daily || []).slice(0, 3).map(function (d) {
+    '<ul class="farm-list-compact">' + (weather.daily || []).slice(0, 7).map(function (d) {
       return '<li><b>' + esc(d.date) + '</b>: ' + Math.round(d.temp_max_c || 0) + '°C · Rain ' + (d.precipitation_mm || 0) + ' mm (' + (d.precip_prob_pct || 0) + '%)</li>';
     }).join('') + '</ul>' +
     (spray ? '<p class="stat-meta" style="margin-top:10px">' + esc(spray) + '</p>' : '');

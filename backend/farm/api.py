@@ -292,7 +292,11 @@ async def cycle_advice(cycle_id: int, farmer_id: int | None = None, lang: str = 
     result = await intelligence.generate_ai_advice(service, cycle_id, _lang(lang), refresh=refresh)
     if not result:
         raise HTTPException(status_code=404, detail="Crop not found.")
-    return result
+    tasks: list[dict[str, Any]] = []
+    if result.get("mode") == "live_ai" and isinstance(result.get("advice") or [], list):
+        tasks = await notifications.tasks_for_advice(service, service.get_cycle(cycle_id), _lang(lang),
+                                                     result["advice"])
+    return {**result, "tasks_created": tasks}
 
 
 @router.patch("/cycles/{cycle_id}")

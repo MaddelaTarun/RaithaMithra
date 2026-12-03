@@ -389,6 +389,37 @@ def notify_observation(service: FarmService, cycle: dict[str, Any], kind: str,
     )
 
 
+def task_from_advice(service: FarmService, cycle: dict[str, Any], lang: str,
+                     item: dict[str, Any]) -> dict[str, Any] | None:
+    """Persist one Gemini actionable recommendation as a farmer task notification."""
+    when = str(item.get("when") or "").strip()
+    values = {
+        "crop": _loc_crop(cycle["crop_name"], cycle.get("crop_key"), lang),
+        "field": cycle.get("field_name") or "field",
+        "stage": _loc_stage(cycle.get("stage"), cycle.get("crop_key"), lang),
+        "location": cycle.get("farm_location") or "your farm",
+        "message": " ".join(str(x or "") for x in (item.get("what"), item.get("why"))).strip(),
+    }
+    key = f"ai_task:{cycle['id']}:{date.today().isoformat()}:{when[:24]}"
+    return create_notification(
+        service, cycle["farmer_id"], cycle["field_id"], cycle["id"], lang, "advisory",
+        "high" if "avoid" in when.lower() else "normal",
+        values, recommended_action=item.get("how") or item.get("when") or item.get("action"),
+        source_urls=item.get("source_urls") or [], confidence=item.get("confidence") or 0.6,
+        dedupe_key=key,
+    )
+
+
+async def tasks_for_advice(service: FarmService, cycle: dict[str, Any], lang: str,
+                           advice_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    created: list[dict[str, Any]] = []
+    for item in advice_items or []:
+        note = task_from_advice(service, cycle, lang, item)
+        if note:
+            created.append(note)
+    return created
+
+
 def list_notifications(service: FarmService, farmer_id: int, include_dismissed: bool = False) -> list[dict[str, Any]]:
     sql = "SELECT * FROM notifications WHERE farmer_id = ?"
     if not include_dismissed:

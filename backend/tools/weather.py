@@ -59,10 +59,10 @@ def _build_spray_advice(daily: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def _parse_forecast(data: dict[str, Any], display_name: str) -> dict[str, Any]:
+def _parse_forecast(data: dict[str, Any], display_name: str, days: int = 7) -> dict[str, Any]:
     cur = data.get("current") or {}
     d_raw = data.get("daily") or {}
-    dates = d_raw.get("time") or []
+    dates = (d_raw.get("time") or [])[: max(1, days)]
     daily = []
     for idx, date_str in enumerate(dates):
         w_code = (d_raw.get("weather_code") or [0])[idx] if idx < len(d_raw.get("weather_code") or []) else 0
@@ -106,8 +106,8 @@ def _parse_forecast(data: dict[str, Any], display_name: str) -> dict[str, Any]:
     }
 
 
-async def get_weather_at(latitude: float, longitude: float, label: str = "Farm") -> dict[str, Any]:
-    """Fetch a 3-day forecast for exact field coordinates. Never raises."""
+async def get_weather_at(latitude: float, longitude: float, label: str = "Farm", days: int = 7) -> dict[str, Any]:
+    """Fetch a `days` day forecast for exact field coordinates. Never raises."""
     try:
         async with httpx.AsyncClient(timeout=8.0) as client:
             resp = await client.get(
@@ -117,12 +117,12 @@ async def get_weather_at(latitude: float, longitude: float, label: str = "Farm")
                     "longitude": longitude,
                     "current": "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m",
                     "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,weather_code",
-                    "forecast_days": 3,
+                    "forecast_days": max(1, days),
                     "timezone": "auto",
                 },
             )
             resp.raise_for_status()
-            return _parse_forecast(resp.json(), label)
+            return _parse_forecast(resp.json(), label, days)
     except Exception as exc:
         return {"error": f"Weather lookup failed: {exc}"}
 
@@ -174,8 +174,8 @@ async def reverse_geocode(latitude: float, longitude: float) -> dict[str, Any]:
         return {"label": f"{latitude:.4f}, {longitude:.4f}", "latitude": latitude, "longitude": longitude, "error": str(exc)}
 
 
-async def get_weather_forecast(location: str = "Kolar") -> dict[str, Any]:
-    """Fetch 3-day weather forecast and spraying advisory for an Indian location.
+async def get_weather_forecast(location: str = "Kolar", days: int = 7) -> dict[str, Any]:
+    """Fetch a `days` day weather forecast and spraying advisory for an Indian location.
 
     Never raises; returns {"error": ...} on failure.
     """
@@ -203,7 +203,7 @@ async def get_weather_forecast(location: str = "Kolar") -> dict[str, Any]:
                     "longitude": chosen["longitude"],
                     "current": "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m",
                     "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,weather_code",
-                    "forecast_days": 3,
+                    "forecast_days": max(1, days),
                     "timezone": "auto",
                 },
             )

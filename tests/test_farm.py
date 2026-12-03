@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 from datetime import date, timedelta
-from unittest.mock import AsyncMock, patch
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from fastapi.testclient import TestClient
@@ -238,3 +240,37 @@ def test_kannada_hindi_voice_registration_and_4_step_flow(farm_client):
     }).json()
     assert h1["data"]["draft"]["crop_name"] == "Tomato"
     assert h1["data"]["draft"]["area"] == 1.0
+
+
+def test_live_ai_advice_creates_task_reminders(farm_client, monkeypatch):
+    client, _ = farm_client
+    farmer = client.post("/api/farm/farmers", json={"name": "Kumar", "language": "en"}).json()
+    farm = client.post("/api/farm/farms", json={
+        "farmer_id": farmer["id"], "name": "Task Farm", "location_name": "Kolar",
+        "latitude": 13.136, "longitude": 78.129,
+    }).json()
+    field = client.post("/api/farm/fields", json={
+        "farm_id": farm["id"], "name": "Task Field", "area": 1.0, "area_unit": "acres",
+    }).json()
+    cycle = client.post("/api/farm/cycles", json={
+        "field_id": field["id"], "crop_name": "Tomato", "variety": "Arka Rakshak",
+        "area": 1.0, "area_unit": "acres", "sowing_date": (date.today() - timedelta(days=20)).isoformat(),
+        "stage": "vegetative_growth",
+    }).json()
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    fake_resp = SimpleNamespace(text=json.dumps({"advice": [{
+        "title": "Inspect tomato for pests", "what": "Walk the field and look at leaves.",
+        "why": "Pest pressure can rise at this stage.", "how": "Take photos and share with KVK.",
+        "when": "In two days", "avoid": "Do not spray any chemical.", "source_urls": [], "confidence": 0.8,
+    }]}))
+    fake_client = MagicMock()
+    fake_client.aio.models.generate_content = AsyncMock(return_value=fake_resp)
+    with patch("backend.farm.intelligence.get_weather_at", new=AsyncMock(return_value=_sample_weather("Task Field"))):
+        with patch("google.genai.Client", return_value=fake_client):
+            adv = client.get(f"/api/farm/cycles/{cycle['id']}/advice?farmer_id={farmer['id']}").json()
+
+    assert adv["mode"] == "live_ai"
+    assert len(adv["tasks_created"]) == 1
+    notifs = client.get(f"/api/farm/notifications?farmer_id={farmer['id']}").json()["notifications"]
+    assert any(n.get("category") == "advisory" for n in notifs)
