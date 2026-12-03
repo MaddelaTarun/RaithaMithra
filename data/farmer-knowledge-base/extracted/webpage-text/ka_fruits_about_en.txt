@@ -1,0 +1,66 @@
+About Us
+F
+armer
+R
+egistration and
+U
+nified beneficiary
+I
+nforma
+T
+ion
+S
+ystem
+FRUITS
+Home
+About Us
+FRUITS stands for
+Farmer Registration and Unified Beneficiary
+Information System
+. It is an e-Governance initiative of the
+Government of Karnataka developed by the National Informatics Centre
+(NIC) in association with DPAR (e-Governance).
+FRUITS provides a unified platform for maintaining farmer information,
+including land and crop details, and supports the delivery of benefits
+and services provided by Agriculture and allied departments.
+The system helps maintain an organised and authenticated farmer database,
+improves transparency in beneficiary selection, and enables efficient
+delivery of government benefits through digital integration.
+Contact Us
+FRUITS-PMU ,
+Centre for e-Governance,
+DPAR (e-Gov),
+Government of Karnataka.
+e-Mail: fruitshelpdesk[at]karnataka[dot]gov[dot]in
+080-22208333
+080-22209331
+080-22209332
+Help
+This section provides assistance to citizens using the FRUITS portal.
+For assistance in using online services, citizens may refer to the
+instructions provided on the respective service pages.
+Archive
+The following software library versions are retained for archival
+and reference purposes:
+Bootstrap 3.3.7
+jQuery 3.3.1
+Farmer Registration and Unified beneficiary Information System FRUITS
+Designed, Developed and Hosted By: National Informatics Centre, Karnataka State Centre.
+Website Content Managed By FRUITS-PMU, Centre for e-Governance, DPAR (e-Gov), Government of Karnataka.
+Useful Links
+About Us
+Sitemap
+Help
+Feedback
+Contact Us
+Archive
+Website Policies
+Website policy
+Terms & Conditions
+Copyright Policy
+Hyperlinking Policy
+Cookie Settings
+Related Links
+National Portal of India
+Last Updated On:
+08-10-2026
