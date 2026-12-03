@@ -58,6 +58,72 @@ def _build_spray_advice(daily: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _parse_forecast(data: dict[str, Any], display_name: str) -> dict[str, Any]:
+    cur = data.get("current") or {}
+    d_raw = data.get("daily") or {}
+    dates = d_raw.get("time") or []
+    daily = []
+    for idx, date_str in enumerate(dates):
+        w_code = (d_raw.get("weather_code") or [0])[idx] if idx < len(d_raw.get("weather_code") or []) else 0
+        daily.append(
+            {
+                "date": date_str,
+                "temp_max_c": (d_raw.get("temperature_2m_max") or [None])[idx],
+                "temp_min_c": (d_raw.get("temperature_2m_min") or [None])[idx],
+                "precipitation_mm": (d_raw.get("precipitation_sum") or [0])[idx],
+                "precip_prob_pct": (d_raw.get("precipitation_probability_max") or [0])[idx],
+                "wind_max_kmh": (d_raw.get("wind_speed_10m_max") or [0])[idx],
+                "condition": WMO_CONDITIONS.get(w_code, "Variable"),
+            }
+        )
+
+    spray = _build_spray_advice(daily) if daily else {
+        "can_spray_today": False,
+        "recommendation": "Forecast unavailable; check local weather before spraying.",
+    }
+
+    cur_code = cur.get("weather_code", 0)
+    return {
+        "location": display_name,
+        "current": {
+            "temperature_c": cur.get("temperature_2m"),
+            "apparent_c": cur.get("apparent_temperature"),
+            "wind_kmh": cur.get("wind_speed_10m"),
+            "condition": WMO_CONDITIONS.get(cur_code, "Variable"),
+        },
+        "daily": daily,
+        "spray_advice": spray,
+        "source": {
+            "initial": "O",
+            "title": f"Open-Meteo — {display_name} forecast",
+            "domain": "open-meteo.com",
+            "url": "https://open-meteo.com/",
+            "tagKey": "sourceWeather",
+        },
+    }
+
+
+async def get_weather_at(latitude: float, longitude: float, label: str = "Farm") -> dict[str, Any]:
+    """Fetch a 3-day forecast for exact field coordinates. Never raises."""
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            resp = await client.get(
+                FORECAST_URL,
+                params={
+                    "latitude": latitude,
+                    "longitude": longitude,
+                    "current": "temperature_2m,apparent_temperature,weather_code,wind_speed_10m",
+                    "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,weather_code",
+                    "forecast_days": 3,
+                    "timezone": "auto",
+                },
+            )
+            resp.raise_for_status()
+            return _parse_forecast(resp.json(), label)
+    except Exception as exc:
+        return {"error": f"Weather lookup failed: {exc}"}
+
+
 async def get_weather_forecast(location: str = "Kolar") -> dict[str, Any]:
     """Fetch 3-day weather forecast and spraying advisory for an Indian location.
 
@@ -77,8 +143,6 @@ async def get_weather_forecast(location: str = "Kolar") -> dict[str, Any]:
 
             # Prefer India match when multiple countries share a city name.
             chosen = next((r for r in results if r.get("country_code") == "IN"), results[0])
-            lat = chosen["latitude"]
-            lon = chosen["longitude"]
             display_name = chosen.get("name", loc_query)
             admin1 = chosen.get("admin1", "")
             full_location = f"{display_name}, {admin1}".strip(", ")
@@ -86,8 +150,8 @@ async def get_weather_forecast(location: str = "Kolar") -> dict[str, Any]:
             fc_resp = await client.get(
                 FORECAST_URL,
                 params={
-                    "latitude": lat,
-                    "longitude": lon,
+                    "latitude": chosen["latitude"],
+                    "longitude": chosen["longitude"],
                     "current": "temperature_2m,apparent_temperature,weather_code,wind_speed_10m",
                     "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,weather_code",
                     "forecast_days": 3,
@@ -95,49 +159,8 @@ async def get_weather_forecast(location: str = "Kolar") -> dict[str, Any]:
                 },
             )
             fc_resp.raise_for_status()
-            data = fc_resp.json()
-
-        cur = data.get("current") or {}
-        d_raw = data.get("daily") or {}
-        dates = d_raw.get("time") or []
-        daily = []
-        for idx, date_str in enumerate(dates):
-            w_code = (d_raw.get("weather_code") or [0])[idx] if idx < len(d_raw.get("weather_code") or []) else 0
-            daily.append(
-                {
-                    "date": date_str,
-                    "temp_max_c": (d_raw.get("temperature_2m_max") or [None])[idx],
-                    "temp_min_c": (d_raw.get("temperature_2m_min") or [None])[idx],
-                    "precipitation_mm": (d_raw.get("precipitation_sum") or [0])[idx],
-                    "precip_prob_pct": (d_raw.get("precipitation_probability_max") or [0])[idx],
-                    "wind_max_kmh": (d_raw.get("wind_speed_10m_max") or [0])[idx],
-                    "condition": WMO_CONDITIONS.get(w_code, "Variable"),
-                }
-            )
-
-        spray = _build_spray_advice(daily) if daily else {
-            "can_spray_today": False,
-            "recommendation": "Forecast unavailable; check local weather before spraying.",
-        }
-
-        cur_code = cur.get("weather_code", 0)
-        return {
-            "location": full_location,
-            "current": {
-                "temperature_c": cur.get("temperature_2m"),
-                "apparent_c": cur.get("apparent_temperature"),
-                "wind_kmh": cur.get("wind_speed_10m"),
-                "condition": WMO_CONDITIONS.get(cur_code, "Variable"),
-            },
-            "daily": daily,
-            "spray_advice": spray,
-            "source": {
-                "initial": "O",
-                "title": f"Open-Meteo — {display_name} forecast",
-                "domain": "open-meteo.com",
-                "url": "https://open-meteo.com/",
-                "tagKey": "sourceWeather",
-            },
-        }
+            result = _parse_forecast(fc_resp.json(), display_name)
+            result["location"] = full_location
+            return result
     except Exception as exc:
         return {"error": f"Weather lookup failed: {exc}"}

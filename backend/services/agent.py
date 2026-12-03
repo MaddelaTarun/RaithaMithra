@@ -9,6 +9,7 @@ from google import genai
 from google.genai import types
 
 from backend.config import get_settings
+from backend.farm import chat as farm_chat
 from backend.rag.store import RagStore
 from backend.tools.mandi import get_mandi_price
 from backend.tools.weather import get_weather_forecast
@@ -109,6 +110,38 @@ class FarmingAgent:
 
         if not clean_q:
             return self._fallback_response(target_lang, stt_ms=stt_ms, check_ms=5)
+
+        # My Farm intents are answered by the deterministic farm module. It only
+        # takes over when a known intent matches and exactly one farmer exists.
+        try:
+            farm = await farm_chat.maybe_handle(clean_q, target_lang)
+        except Exception:
+            farm = None
+        if farm is not None:
+            chips = []
+            for src in farm.get("sources") or []:
+                url = src.get("url") or ""
+                title = src.get("title") or "Farm advisory"
+                if not url:
+                    continue
+                domain = re.sub(r"^https?://(www\.)?", "", url).split("/")[0]
+                chips.append(
+                    {
+                        "initial": title[0].upper(),
+                        "title": title,
+                        "domain": domain,
+                        "url": url,
+                        "tagKey": "sourceGuide",
+                    }
+                )
+            return {
+                "text": farm.get("text") or FALLBACK_TEXT[target_lang],
+                "sources": chips,
+                "tools": ["farm_chat"],
+                "confidence": farm.get("confidence") or 0.8,
+                "is_fallback": False,
+                "timings_ms": self._build_timings(stt_ms=stt_ms, check_ms=5),
+            }
 
         if not self.settings.gemini_api_key:
             return {

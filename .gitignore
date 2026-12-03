@@ -1,1 +1,5 @@
 .env
+backend/data/raitha.db*
+backend/data/observations/
+__pycache__/
+*.pyc

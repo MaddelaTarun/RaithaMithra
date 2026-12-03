@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from backend.config import ROOT_DIR, get_settings
+from backend.farm import db as farm_db
+from backend.farm import intelligence as farm_intelligence
+from backend.farm import notifications as farm_notifications
+from backend.farm.api import router as farm_router
 from backend.rag.store import RagStore
 from backend.services.agent import FarmingAgent
 from backend.services.stt import transcribe_audio
@@ -29,7 +34,18 @@ async def lifespan(_app: FastAPI):
     global rag_store, agent
     rag_store = RagStore()
     agent = FarmingAgent(rag_store=rag_store)
-    yield
+    farm_db.init_db()
+    farm_intelligence.set_rag(rag_store)
+    scheduler = None
+    if not farm_notifications.scheduler_disabled():
+        scheduler = asyncio.create_task(farm_notifications.scheduler_loop())
+    try:
+        yield
+    finally:
+        if scheduler is not None:
+            scheduler.cancel()
+            with suppress(asyncio.CancelledError):
+                await scheduler
 
 
 app = FastAPI(title="RaithaMithra API", version="1.0.0", lifespan=lifespan)
@@ -40,6 +56,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(farm_router)
 
 
 class AskRequest(BaseModel):

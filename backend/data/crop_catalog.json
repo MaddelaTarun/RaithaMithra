@@ -1,0 +1,169 @@
+{
+  "crops": [
+    {
+      "id": "tomato",
+      "name": "Tomato",
+      "aliases": ["tomato", "tamatar", "टमाटर", "ಟೊಮೆಟೊ", "தக்காளி"],
+      "duration_min_days": 90,
+      "duration_max_days": 120,
+      "source_url": "https://www.icar.org.in/",
+      "source_title": "ICAR — Tomato cultivation guidance",
+      "stages": [
+        {"key": "sowing", "label": "Sowing / transplanting", "start_day": 0, "end_day": 7},
+        {"key": "germination", "label": "Germination", "start_day": 3, "end_day": 10},
+        {"key": "seedling_establishment", "label": "Seedling establishment", "start_day": 7, "end_day": 25},
+        {"key": "vegetative_growth", "label": "Vegetative growth", "start_day": 20, "end_day": 45},
+        {"key": "flowering", "label": "Flowering", "start_day": 40, "end_day": 60},
+        {"key": "fruiting", "label": "Fruiting", "start_day": 55, "end_day": 85},
+        {"key": "maturity", "label": "Maturity", "start_day": 80, "end_day": 100},
+        {"key": "harvesting", "label": "Harvesting", "start_day": 90, "end_day": 120}
+      ]
+    },
+    {
+      "id": "ragi",
+      "name": "Ragi",
+      "aliases": ["ragi", "finger millet", "रागी", "ರಾಗಿ", "கேழ்வரகு"],
+      "duration_min_days": 95,
+      "duration_max_days": 120,
+      "source_url": "https://www.icar.org.in/",
+      "source_title": "ICAR — Finger millet cultivation guidance",
+      "stages": [
+        {"key": "land_preparation", "label": "Land preparation", "start_day": -10, "end_day": 0},
+        {"key": "sowing", "label": "Sowing", "start_day": 0, "end_day": 5},
+        {"key": "germination", "label": "Germination", "start_day": 3, "end_day": 8},
+        {"key": "seedling_establishment", "label": "Seedling establishment", "start_day": 7, "end_day": 21},
+        {"key": "vegetative_growth", "label": "Vegetative growth", "start_day": 18, "end_day": 50},
+        {"key": "flowering", "label": "Flowering", "start_day": 45, "end_day": 70},
+        {"key": "maturity", "label": "Maturity", "start_day": 70, "end_day": 95},
+        {"key": "harvesting", "label": "Harvesting", "start_day": 95, "end_day": 120}
+      ]
+    },
+    {
+      "id": "onion",
+      "name": "Onion",
+      "aliases": ["onion", "pyaj", "प्याज", "ಈರುಳ್ಳಿ", "வெங்காயம்"],
+      "duration_min_days": 100,
+      "duration_max_days": 130,
+      "source_url": "https://www.icar.org.in/",
+      "source_title": "ICAR — Onion cultivation guidance",
+      "stages": [
+        {"key": "land_preparation", "label": "Land preparation", "start_day": -10, "end_day": 0},
+        {"key": "sowing", "label": "Sowing / transplanting", "start_day": 0, "end_day": 10},
+        {"key": "germination", "label": "Germination", "start_day": 5, "end_day": 15},
+        {"key": "seedling_establishment", "label": "Seedling establishment", "start_day": 10, "end_day": 30},
+        {"key": "vegetative_growth", "label": "Vegetative growth", "start_day": 25, "end_day": 65},
+        {"key": "maturity", "label": "Maturity / bulbing", "start_day": 65, "end_day": 100},
+        {"key": "harvesting", "label": "Harvesting", "start_day": 100, "end_day": 130}
+      ]
+    },
+    {
+      "id": "paddy",
+      "name": "Paddy",
+      "aliases": ["paddy", "rice", "धान", "ಭತ್ತ", "நெல்"],
+      "duration_min_days": 110,
+      "duration_max_days": 140,
+      "source_url": "https://www.icar.org.in/",
+      "source_title": "ICAR — Paddy cultivation guidance",
+      "stages": [
+        {"key": "land_preparation", "label": "Land preparation", "start_day": -14, "end_day": 0},
+        {"key": "sowing", "label": "Sowing / transplanting", "start_day": 0, "end_day": 10},
+        {"key": "germination", "label": "Germination", "start_day": 4, "end_day": 12},
+        {"key": "seedling_establishment", "label": "Seedling establishment", "start_day": 10, "end_day": 25},
+        {"key": "vegetative_growth", "label": "Vegetative growth", "start_day": 20, "end_day": 55},
+        {"key": "flowering", "label": "Flowering", "start_day": 50, "end_day": 75},
+        {"key": "maturity", "label": "Maturity", "start_day": 75, "end_day": 105},
+        {"key": "harvesting", "label": "Harvesting", "start_day": 105, "end_day": 140}
+      ]
+    },
+    {
+      "id": "maize",
+      "name": "Maize",
+      "aliases": ["maize", "corn", "मक्का", "ಮಕ್ಕೆಜೋಳ", "மக்காச்சோளம்"],
+      "duration_min_days": 90,
+      "duration_max_days": 110,
+      "source_url": "https://www.icar.org.in/",
+      "source_title": "ICAR — Maize cultivation guidance",
+      "stages": [
+        {"key": "land_preparation", "label": "Land preparation", "start_day": -10, "end_day": 0},
+        {"key": "sowing", "label": "Sowing", "start_day": 0, "end_day": 7},
+        {"key": "germination", "label": "Germination", "start_day": 3, "end_day": 10},
+        {"key": "seedling_establishment", "label": "Seedling establishment", "start_day": 7, "end_day": 20},
+        {"key": "vegetative_growth", "label": "Vegetative growth", "start_day": 15, "end_day": 50},
+        {"key": "flowering", "label": "Flowering", "start_day": 45, "end_day": 65},
+        {"key": "fruiting", "label": "Grain filling", "start_day": 60, "end_day": 85},
+        {"key": "maturity", "label": "Maturity", "start_day": 80, "end_day": 100},
+        {"key": "harvesting", "label": "Harvesting", "start_day": 90, "end_day": 110}
+      ]
+    },
+    {
+      "id": "groundnut",
+      "name": "Groundnut",
+      "aliases": ["groundnut", "peanut", "मूंगफली", "ಶೇಂಗಾ", "நிலக்கடலை"],
+      "duration_min_days": 100,
+      "duration_max_days": 120,
+      "source_url": "https://www.icar.org.in/",
+      "source_title": "ICAR — Groundnut cultivation guidance",
+      "stages": [
+        {"key": "land_preparation", "label": "Land preparation", "start_day": -10, "end_day": 0},
+        {"key": "sowing", "label": "Sowing", "start_day": 0, "end_day": 7},
+        {"key": "germination", "label": "Germination", "start_day": 3, "end_day": 10},
+        {"key": "seedling_establishment", "label": "Seedling establishment", "start_day": 7, "end_day": 25},
+        {"key": "vegetative_growth", "label": "Vegetative growth", "start_day": 20, "end_day": 50},
+        {"key": "flowering", "label": "Flowering", "start_day": 30, "end_day": 55},
+        {"key": "fruiting", "label": "Pegging / pod formation", "start_day": 45, "end_day": 90},
+        {"key": "maturity", "label": "Maturity", "start_day": 85, "end_day": 105},
+        {"key": "harvesting", "label": "Harvesting", "start_day": 100, "end_day": 120}
+      ]
+    },
+    {
+      "id": "chilli",
+      "name": "Chilli",
+      "aliases": ["chilli", "chili", "mirchi", "मिर्च", "ಮೆಣಸಿನಕಾಯಿ", "மிளகாய்"],
+      "duration_min_days": 120,
+      "duration_max_days": 150,
+      "source_url": "https://www.icar.org.in/",
+      "source_title": "ICAR — Chilli cultivation guidance",
+      "stages": [
+        {"key": "sowing", "label": "Sowing / transplanting", "start_day": 0, "end_day": 8},
+        {"key": "germination", "label": "Germination", "start_day": 4, "end_day": 12},
+        {"key": "seedling_establishment", "label": "Seedling establishment", "start_day": 8, "end_day": 30},
+        {"key": "vegetative_growth", "label": "Vegetative growth", "start_day": 25, "end_day": 55},
+        {"key": "flowering", "label": "Flowering", "start_day": 50, "end_day": 75},
+        {"key": "fruiting", "label": "Fruiting", "start_day": 65, "end_day": 110},
+        {"key": "maturity", "label": "Maturity", "start_day": 100, "end_day": 130},
+        {"key": "harvesting", "label": "Harvesting", "start_day": 120, "end_day": 150}
+      ]
+    },
+    {
+      "id": "potato",
+      "name": "Potato",
+      "aliases": ["potato", "aloo", "आलू", "ಆಲೂಗಡ್ಡೆ", "உருளைக்கிழங்கு"],
+      "duration_min_days": 80,
+      "duration_max_days": 110,
+      "source_url": "https://www.icar.org.in/",
+      "source_title": "ICAR — Potato cultivation guidance",
+      "stages": [
+        {"key": "land_preparation", "label": "Land preparation", "start_day": -10, "end_day": 0},
+        {"key": "sowing", "label": "Planting", "start_day": 0, "end_day": 7},
+        {"key": "germination", "label": "Germination", "start_day": 5, "end_day": 15},
+        {"key": "seedling_establishment", "label": "Emergence", "start_day": 12, "end_day": 25},
+        {"key": "vegetative_growth", "label": "Vegetative growth", "start_day": 20, "end_day": 50},
+        {"key": "flowering", "label": "Flowering", "start_day": 40, "end_day": 60},
+        {"key": "maturity", "label": "Maturity / tuber bulking", "start_day": 60, "end_day": 90},
+        {"key": "harvesting", "label": "Harvesting", "start_day": 80, "end_day": 110}
+      ]
+    }
+  ],
+  "generic_stages": [
+    {"key": "land_preparation", "label": "Land preparation"},
+    {"key": "sowing", "label": "Sowing / transplanting"},
+    {"key": "germination", "label": "Germination"},
+    {"key": "seedling_establishment", "label": "Seedling establishment"},
+    {"key": "vegetative_growth", "label": "Vegetative growth"},
+    {"key": "flowering", "label": "Flowering"},
+    {"key": "fruiting", "label": "Fruiting"},
+    {"key": "maturity", "label": "Maturity"},
+    {"key": "harvesting", "label": "Harvesting"},
+    {"key": "post_harvest", "label": "Post-harvest"}
+  ]
+}

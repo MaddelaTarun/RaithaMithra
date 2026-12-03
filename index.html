@@ -79,6 +79,11 @@
       <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/></symbol>
       <symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
       <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+      <symbol id="i-droplet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 6.3 9.4a7 7 0 1 0 11.4 0L12 2.7Z"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2.5l1.5-2h4l1.5 2H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 6-12 12M6 6l12 12"/></symbol>
     </defs>
   </svg>
 
@@ -330,10 +335,123 @@
           </article>
         </aside>
       </main>
+
+      <section class="my-farm" id="myFarm" aria-label="My Farm">
+        <div class="farm-header">
+          <div>
+            <p class="eyebrow"><span class="status-dot"></span><span data-farm-i18n="kicker">My Farm · AI Crop Monitoring</span></p>
+            <h2 class="farm-title" data-farm-i18n="title">My Farm &amp; Crop Advisory</h2>
+            <p class="farm-sub" id="farmFarmerLabel" data-farm-i18n="subtitle">Track your fields, growth stages, weather, soil health, and smart alerts.</p>
+          </div>
+          <div class="farm-header-actions">
+            <button class="btn-secondary" id="farmManageFieldsBtn" type="button">
+              <svg class="icon"><use href="#i-pin"/></svg>
+              <span data-farm-i18n="manageFields">Farms &amp; Fields</span>
+            </button>
+            <button class="btn-secondary" id="farmVoiceAddBtn" type="button">
+              <svg class="icon"><use href="#i-mic"/></svg>
+              <span data-farm-i18n="voiceRegister">Voice Register</span>
+            </button>
+            <button class="btn-primary" id="farmAddCropBtn" type="button">
+              <svg class="icon"><use href="#i-plus"/></svg>
+              <span data-farm-i18n="addCrop">Add Crop</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="farm-stats" id="farmStats">
+          <div class="stat-card">
+            <span class="stat-label" data-farm-i18n="totalArea">Total Cultivated Area</span>
+            <strong class="stat-val" id="statTotalArea">0 acres</strong>
+            <span class="stat-meta" id="statFieldCount">0 fields</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" data-farm-i18n="activeCrops">Active Crops</span>
+            <strong class="stat-val" id="statActiveCrops">0</strong>
+            <span class="stat-meta" id="statFarmCount">0 farms</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" data-farm-i18n="upcomingTasks">Upcoming Activities</span>
+            <strong class="stat-val" id="statRecsCount">0</strong>
+            <span class="stat-meta" data-farm-i18n="groundedRules">Weather &amp; stage grounded</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" data-farm-i18n="activeAlerts">Smart Alerts</span>
+            <strong class="stat-val" id="statAlertCount">0</strong>
+            <span class="stat-meta" id="statNextAlert" data-farm-i18n="allCaughtUp">All caught up</span>
+          </div>
+        </div>
+
+        <div class="farm-grid">
+          <div class="farm-main-col">
+            <div class="farm-section-head">
+              <h3 data-farm-i18n="cropsHeading">Registered Crops</h3>
+              <label class="farm-toggle">
+                <input type="checkbox" id="farmShowArchived">
+                <span data-farm-i18n="showArchived">Show archived</span>
+              </label>
+            </div>
+            <div class="crop-cards" id="farmCropCards"></div>
+
+            <div class="crop-detail card" id="farmCropDetail" hidden></div>
+          </div>
+
+          <aside class="farm-side-col">
+            <article class="card farm-notif-card">
+              <div class="card-head">
+                <div>
+                  <p class="card-kicker" data-farm-i18n="notifKicker">Notification Center</p>
+                  <h3 data-farm-i18n="notifTitle">Smart Farm Alerts</h3>
+                </div>
+                <div class="notif-head-actions">
+                  <button class="ghost-icon" id="farmRefreshAlertsBtn" type="button" title="Generate &amp; refresh alerts" aria-label="Refresh alerts">
+                    <svg class="icon"><use href="#i-refresh"/></svg>
+                  </button>
+                  <button class="ghost-icon" id="farmNotifPrefsBtn" type="button" title="Notification preferences" aria-label="Notification preferences">
+                    <svg class="icon"><use href="#i-bell"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="notif-list" id="farmNotifList"></div>
+              <details class="notif-history-wrap" id="farmNotifHistoryWrap">
+                <summary data-farm-i18n="notifHistory">Notification history</summary>
+                <div class="notif-history-list" id="farmNotifHistory"></div>
+              </details>
+            </article>
+
+            <article class="card farm-activity-card">
+              <div class="card-head">
+                <div>
+                  <p class="card-kicker" data-farm-i18n="advisoryKicker">Farm Intelligence</p>
+                  <h3 data-farm-i18n="upcomingActivities">Upcoming Activities</h3>
+                </div>
+              </div>
+              <div class="activity-list" id="farmActivityList"></div>
+            </article>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- My Farm Modal -->
+  <div class="farm-modal-backdrop" id="farmModalBackdrop" hidden>
+    <div class="farm-modal" role="dialog" aria-modal="true" aria-labelledby="farmModalTitle">
+      <header class="farm-modal-head">
+        <h3 id="farmModalTitle">My Farm</h3>
+        <button class="ghost-icon" id="farmModalClose" type="button" aria-label="Close">
+          <svg class="icon"><use href="#i-x"/></svg>
+        </button>
+      </header>
+      <div class="farm-modal-body" id="farmModalBody"></div>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="assets/app.js"></script>
+  <script src="assets/farm-i18n.js"></script>
+  <script src="assets/farm-api.js"></script>
+  <script src="assets/farm-modals.js"></script>
+  <script src="assets/farm-ui.js"></script>
 </body>
 </html>

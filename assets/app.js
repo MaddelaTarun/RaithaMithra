@@ -378,6 +378,7 @@
     state.lang = lang;
     safeSet('rm-lang', lang);
     applyI18n();
+    document.dispatchEvent(new CustomEvent('rm:langchange', { detail: { lang: lang } }));
   }
 
   /* ---------- Voice output ---------- */
@@ -553,6 +554,9 @@
     if (!node) return;
     node.outerHTML = renderAnswer(payload, intent, lang);
     scrollThread();
+    if (Array.isArray(payload.tools) && payload.tools.indexOf('farm_chat') !== -1) {
+      document.dispatchEvent(new CustomEvent('rm:chatfarmupdate'));
+    }
     if (state.sound) {
       var cards = els.thread.querySelectorAll('.msg-bot');
       var lastCard = cards[cards.length - 1];
@@ -965,6 +969,13 @@
     }
 
     setListening(false);
+    window.RMApp = {
+      getLang: function () { return state.lang; },
+      isBackendOnline: function () { return state.backendOnline; },
+      speak: speak,
+      stopSpeaking: stopSpeaking,
+      toast: toast
+    };
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
