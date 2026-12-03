@@ -266,7 +266,8 @@
     backendOnline: false,
     geminiReady: false,
     activeAudio: null,
-    activeAudioUrl: null
+    activeAudioUrl: null,
+    isProcessing: false
   };
 
   var els = {
@@ -274,7 +275,8 @@
     composer: $('#composer'), demoList: $('#demoList'), langSelect: $('#langSelect'),
     heroLang: $('#heroLang'), micStatus: $('#micStatus'), micTimer: $('#micTimer'),
     bigMic: $('#bigMic'), composerMic: $('#composerMic'), soundBtn: $('#soundBtn'),
-    themeBtn: $('#themeBtn'), newChatMobile: $('#newChatMobile'), toast: $('#toast')
+    themeBtn: $('#themeBtn'), newChatMobile: $('#newChatMobile'), toast: $('#toast'),
+    stopBtn: $('#stopBtn'), sendBtn: $('.send-btn')
   };
 
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -399,6 +401,18 @@
     }
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     setSpeakingUI(null);
+  }
+
+  function stopProcessing() {
+    stopListening();
+    stopSpeaking();
+    clearPending();
+    state.isProcessing = false;
+    if (els.stopBtn) els.stopBtn.hidden = true;
+    if (els.bigMic) els.bigMic.disabled = false;
+    if (els.composerMic) els.composerMic.disabled = false;
+    if (els.input) els.input.disabled = false;
+    if (els.sendBtn) els.sendBtn.disabled = false;
   }
 
   function speakBrowserFallback(text, lang, btn, token) {
@@ -559,6 +573,12 @@
       var last = lastCard ? lastCard.querySelector('[data-speak]') : null;
       speak(payload.text != null ? payload.text : payload.answer, lang, last);
     }
+    state.isProcessing = false;
+    if (els.stopBtn) els.stopBtn.hidden = true;
+    if (els.bigMic) els.bigMic.disabled = false;
+    if (els.composerMic) els.composerMic.disabled = false;
+    if (els.input) els.input.disabled = false;
+    if (els.sendBtn) els.sendBtn.disabled = false;
   }
 
   function ask(question, forcedIntent, via) {
@@ -567,6 +587,13 @@
     stopListening();
     stopSpeaking();
     clearPending();
+
+    state.isProcessing = true;
+    if (els.stopBtn) els.stopBtn.hidden = false;
+    if (els.bigMic) els.bigMic.disabled = true;
+    if (els.composerMic) els.composerMic.disabled = true;
+    if (els.input) els.input.disabled = true;
+    if (els.sendBtn) els.sendBtn.disabled = true;
 
     var intent = forcedIntent || detectIntent(text);
     var lang = state.lang;
@@ -636,9 +663,7 @@
   }
 
   function resetConversation() {
-    stopListening();
-    stopSpeaking();
-    clearPending();
+    stopProcessing();
     state.sendSeq++;
     els.thread.innerHTML = '';
     els.stage.classList.remove('has-chat');
@@ -910,6 +935,7 @@
 
     els.bigMic.addEventListener('click', startListening);
     els.composerMic.addEventListener('click', startListening);
+    if (els.stopBtn) els.stopBtn.addEventListener('click', stopProcessing);
     $('#newChat').addEventListener('click', resetConversation);
     if (els.newChatMobile) els.newChatMobile.addEventListener('click', resetConversation);
 
@@ -950,8 +976,12 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        stopListening();
-        stopSpeaking();
+        if (state.isProcessing) {
+          stopProcessing();
+        } else {
+          stopListening();
+          stopSpeaking();
+        }
       }
     });
 

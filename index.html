@@ -97,11 +97,6 @@
         <span data-i18n="newChat">New conversation</span>
       </button>
 
-      <div class="side-section">
-        <p class="side-label" data-i18n="demoQuestions">Demo questions</p>
-        <div class="demo-list" id="demoList"></div>
-      </div>
-
       <div class="side-foot">
         <a class="side-help" href="tel:18001801551">
           <span class="side-help-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
@@ -128,10 +123,6 @@
         </div>
 
         <div class="top-actions">
-          <span class="location-chip">
-            <svg class="icon"><use href="#i-pin"/></svg>
-            <span>Kolar, Karnataka</span>
-          </span>
           <button class="icon-btn mobile-new" id="newChatMobile" type="button" aria-label="New conversation">
             <svg class="icon"><use href="#i-plus"/></svg>
           </button>
@@ -216,6 +207,9 @@
               <button class="send-btn" type="submit" aria-label="Send question">
                 <svg class="icon"><use href="#i-send"/></svg>
               </button>
+              <button class="stop-btn" id="stopBtn" type="button" aria-label="Stop agent" hidden>
+                <svg class="icon"><use href="#i-stop"/></svg>
+              </button>
             </form>
             <p class="composer-note">
               <svg class="icon"><use href="#i-shield"/></svg>
@@ -224,112 +218,7 @@
           </div>
         </section>
 
-        <aside class="rail" aria-label="Today's briefing">
-          <article class="card weather-card">
-            <div class="card-head">
-              <div>
-                <p class="card-kicker" data-i18n="weatherCard">Weather</p>
-                <h3>Kolar</h3>
-              </div>
-              <span class="badge badge-live" data-i18n="demoBadge">Demo</span>
-            </div>
-            <div class="weather-now">
-              <span class="weather-icon"><svg class="icon"><use href="#i-cloud-sun"/></svg></span>
-              <span class="weather-temp">29<span>°C</span></span>
-              <span class="weather-cond"><span data-i18n="partlyCloudy">Partly cloudy</span><span data-i18n="feelsLike">Feels like 31°</span></span>
-            </div>
-            <div class="forecast">
-              <div class="forecast-row">
-                <span class="fc-day" data-day-offset="0">Thu</span>
-                <svg class="icon fc-icon"><use href="#i-cloud-rain"/></svg>
-                <span class="fc-rain">8 mm</span>
-              </div>
-              <div class="forecast-row">
-                <span class="fc-day" data-day-offset="1">Fri</span>
-                <svg class="icon fc-icon"><use href="#i-cloud-rain"/></svg>
-                <span class="fc-rain">7 mm</span>
-              </div>
-              <div class="forecast-row">
-                <span class="fc-day" data-day-offset="2">Sat</span>
-                <svg class="icon fc-icon"><use href="#i-cloud-sun"/></svg>
-                <span class="fc-rain">1 mm</span>
-              </div>
-            </div>
-            <div class="advice">
-              <svg class="icon"><use href="#i-info"/></svg>
-              <p data-i18n="sprayingAdvice">Delay spraying. Rain likely Thu–Fri — best window Saturday morning.</p>
-            </div>
-            <div class="card-foot">
-              <span>Open-Meteo</span>
-              <button type="button" class="link-btn" data-ask="weather"><span data-i18n="askAbout">Ask about this</span><svg class="icon"><use href="#i-arrow-right"/></svg></button>
-            </div>
-          </article>
-
-          <article class="card mandi-card">
-            <div class="card-head">
-              <div>
-                <p class="card-kicker" data-i18n="mandiCard">Mandi prices</p>
-                <h3>Kolar APMC</h3>
-              </div>
-              <span class="badge" data-i18n="sample">Sample</span>
-            </div>
-            <ul class="price-list">
-              <li>
-                <span class="price-name" data-i18n="commodityTomato">Tomato</span>
-                <svg class="spark" viewBox="0 0 52 20" aria-hidden="true"><path d="M1 15 9 12 17 14 25 9 33 11 41 5 51 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                <span class="price-val">₹1,780</span>
-                <span class="price-change">▲ 2.3%</span>
-              </li>
-              <li>
-                <span class="price-name" data-i18n="commodityRagi">Ragi</span>
-                <svg class="spark" viewBox="0 0 52 20" aria-hidden="true"><path d="M1 12 9 13 17 9 25 11 33 7 41 9 51 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                <span class="price-val">₹3,150</span>
-                <span class="price-change">▲ 0.8%</span>
-              </li>
-              <li>
-                <span class="price-name" data-i18n="commodityOnion">Onion</span>
-                <svg class="spark" viewBox="0 0 52 20" aria-hidden="true"><path d="M1 5 9 7 17 6 25 11 33 10 41 14 51 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                <span class="price-val">₹2,100</span>
-                <span class="price-change">▼ 1.1%</span>
-              </li>
-            </ul>
-            <div class="card-foot">
-              <span><span data-i18n="perQuintal">Per quintal</span> · <span data-i18n="today">Today</span></span>
-              <button type="button" class="link-btn" data-ask="price"><span data-i18n="askAbout">Ask about this</span><svg class="icon"><use href="#i-arrow-right"/></svg></button>
-            </div>
-          </article>
-
-          <article class="card scheme-card">
-            <div class="card-head">
-              <div>
-                <p class="card-kicker" data-i18n="schemeCard">Scheme spotlight</p>
-                <h3>PM-KISAN</h3>
-              </div>
-              <span class="badge badge-red" data-i18n="centralScheme">Central scheme</span>
-            </div>
-            <p class="scheme-amount">₹6,000<span data-i18n="perYear"> / year</span></p>
-            <p class="scheme-desc" data-i18n="schemeDesc">Three installments of ₹2,000 straight to your bank account.</p>
-            <ul class="check-list">
-              <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="eligible">Small &amp; marginal farmers</span></li>
-              <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="aadhaar">Aadhaar-linked bank account</span></li>
-            </ul>
-            <div class="card-foot">
-              <a class="link-btn" href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer"><span data-i18n="officialPortal">Official portal</span><svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
-              <button type="button" class="link-btn" data-ask="scheme"><span data-i18n="askAbout">Ask about this</span><svg class="icon"><use href="#i-arrow-right"/></svg></button>
-            </div>
-          </article>
-
-          <article class="help-card">
-            <span class="help-mark"><svg class="icon"><use href="#i-phone"/></svg></span>
-            <div class="help-body">
-              <p class="card-kicker" data-i18n="helpCard">Need a human?</p>
-              <h3 data-i18n="helpTitle">Kisan Call Centre</h3>
-              <a href="tel:18001801551">1800-180-1551</a>
-              <p class="help-note" data-i18n="helpNote">Free call · 6 AM – 10 PM · 22 languages</p>
-            </div>
-          </article>
-        </aside>
-      </main>
+              </main>
     </div>
   </div>
 
