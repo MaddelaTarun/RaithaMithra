@@ -85,7 +85,7 @@ def knowledge_search(query: str) -> dict[str, Any]:
     """Search curated official government farming schemes, crop guides, and helpline documents.
 
     Args:
-        query: Search query about schemes (PM-KISAN, PMFBY, KCC, Soil Health Card, PMKSY, e-NAM), crop cultivation, or spraying/irrigation guidelines.
+        query: Search query in English (translate Kannada/Hindi/Tamil terms to English keywords and scheme names, e.g. 'PM-KISAN annual amount installments').
     """
     return {"query": query}
 
@@ -232,9 +232,10 @@ class FarmingAgent:
                         for h in hits:
                             rag_scores.append(h["score"])
                             if h["score"] >= self.settings.rag_confidence_threshold:
+                                page_suffix = f" (p. {h['page_number']})" if h.get("page_number") else ""
                                 sources_map[h["url"]] = {
-                                    "initial": h["title"][0].upper(),
-                                    "title": h["title"],
+                                    "initial": (h["title"] or "G")[0].upper(),
+                                    "title": f"{h['title']}{page_suffix}",
                                     "domain": h["domain"],
                                     "url": h["url"],
                                     "tagKey": h["tagKey"],

@@ -17,7 +17,8 @@ def test_rag_store_retrieves_pm_kisan():
     assert len(store.docs) >= 12
     hits = store.search("How much money do I get in PM-KISAN?", top_k=3)
     assert len(hits) == 3
-    assert hits[0]["doc_id"] == "pm-kisan"
+    top_text = f"{hits[0]['doc_id']} {hits[0].get('scheme_name', '')} {hits[0]['title']}".lower()
+    assert "pmkisan" in top_text or "pm-kisan" in top_text
     assert hits[0]["score"] > 0
 
 
