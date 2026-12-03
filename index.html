@@ -158,41 +158,6 @@
               </p>
               <h2 class="hero-title" data-i18n="heroTitle">Ask your farm questions. Out loud.</h2>
               <p class="hero-sub" data-i18n="heroSub">Weather, government schemes and mandi prices — short, sourced answers in your language.</p>
-
-              <div class="mic-stage">
-                <span class="mic-ring" aria-hidden="true"></span>
-                <span class="mic-ring mic-ring-2" aria-hidden="true"></span>
-                <button class="big-mic" id="bigMic" type="button" aria-label="Speak your question" aria-pressed="false">
-                  <svg class="icon mic-icon-idle"><use href="#i-mic"/></svg>
-                  <svg class="icon mic-icon-live"><use href="#i-stop"/></svg>
-                </button>
-              </div>
-
-              <div class="mic-status" id="micStatusWrap">
-                <span class="status-dot"></span>
-                <span id="micStatus" data-i18n="tapSpeak">Tap to speak</span>
-                <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <span class="mic-timer" id="micTimer" hidden>0:00</span>
-              </div>
-              <p class="mic-hint" data-i18n="micHint">Kannada · Hindi · Tamil · English</p>
-
-              <div class="hero-chips">
-                <button class="chip" type="button" data-ask="weather">
-                  <svg class="icon"><use href="#i-cloud-sun"/></svg>
-                  <span data-i18n="chipWeather">Weather &amp; spraying</span>
-                  <svg class="icon chip-arrow"><use href="#i-arrow-up-right"/></svg>
-                </button>
-                <button class="chip" type="button" data-ask="scheme">
-                  <svg class="icon"><use href="#i-rupee"/></svg>
-                  <span data-i18n="chipScheme">Scheme amounts</span>
-                  <svg class="icon chip-arrow"><use href="#i-arrow-up-right"/></svg>
-                </button>
-                <button class="chip" type="button" data-ask="price">
-                  <svg class="icon"><use href="#i-trend"/></svg>
-                  <span data-i18n="chipPrice">Mandi prices</span>
-                  <svg class="icon chip-arrow"><use href="#i-arrow-up-right"/></svg>
-                </button>
-              </div>
             </div>
           </div>
 
@@ -201,16 +166,19 @@
           <div class="composer-wrap">
             <form class="composer" id="composer">
               <button class="composer-mic" id="composerMic" type="button" aria-label="Speak your question" aria-pressed="false">
-                <svg class="icon"><use href="#i-mic"/></svg>
+                <svg class="icon mic-icon"><use href="#i-mic"/></svg>
+                <svg class="icon stop-icon" hidden><use href="#i-stop"/></svg>
               </button>
               <input id="composer-input" type="text" autocomplete="off" placeholder="Or type your question…" data-i18n-placeholder="placeholder" aria-label="Your question">
               <button class="send-btn" type="submit" aria-label="Send question">
                 <svg class="icon"><use href="#i-send"/></svg>
               </button>
-              <button class="stop-btn" id="stopBtn" type="button" aria-label="Stop agent" hidden>
-                <svg class="icon"><use href="#i-stop"/></svg>
-              </button>
             </form>
+            <div class="mic-status" id="micStatusWrap" aria-live="polite">
+              <span id="micStatus"></span>
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="mic-timer" id="micTimer" hidden>0:00</span>
+            </div>
             <p class="composer-note">
               <svg class="icon"><use href="#i-shield"/></svg>
               <span data-i18n="disclaimer">General guidance only — no pesticide dosage advice. Helpline: Kisan Call Centre 1800-180-1551.</span>

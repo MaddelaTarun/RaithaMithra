@@ -10,23 +10,15 @@
 
   var I18N = {
     en: {
-      brandTag: "Farmer's voice friend", newChat: 'New conversation', demoQuestions: 'Demo questions',
+      brandTag: "Farmer's voice friend", newChat: 'New conversation',
       helplineShort: 'Kisan Call Centre', prototypeNote: 'UI prototype · responses are mocked',
       online: 'Online', demoMode: 'Demo mode', greeting: 'Namaskara, farmer friend',
       heroEyebrow: 'Voice-first farming assistant', heroTitle: 'Ask your farm questions. Out loud.',
       heroSub: 'Weather, government schemes and mandi prices — short, sourced answers in your language.',
-      tapSpeak: 'Tap to speak', listeningStatus: 'Listening… tap to stop', micHint: 'Kannada · Hindi · Tamil · English',
-      chipWeather: 'Weather & spraying', chipScheme: 'Scheme amounts', chipPrice: 'Mandi prices',
+      tapSpeak: 'Tap to speak', listeningStatus: 'Listening… tap to stop',
       placeholder: 'Or type your question…',
       disclaimer: 'General guidance only — no pesticide dosage advice. Helpline: Kisan Call Centre 1800-180-1551.',
-      weatherCard: 'Weather', demoBadge: 'Demo', partlyCloudy: 'Partly cloudy', feelsLike: 'Feels like 31°',
-      sprayingAdvice: 'Delay spraying. Rain likely Thu–Fri — best window Saturday morning.',
-      askAbout: 'Ask about this', mandiCard: 'Mandi prices', sample: 'Sample',
-      commodityTomato: 'Tomato', commodityRagi: 'Ragi', commodityOnion: 'Onion',
-      perQuintal: 'Per quintal', today: 'Today', schemeCard: 'Scheme spotlight', centralScheme: 'Central scheme',
-      perYear: ' / year', schemeDesc: 'Three installments of ₹2,000 straight to your bank account.',
-      eligible: 'Small & marginal farmers', aadhaar: 'Aadhaar-linked bank account', officialPortal: 'Official portal',
-      helpCard: 'Need a human?', helpTitle: 'Kisan Call Centre', helpNote: 'Free call · 6 AM – 10 PM · 22 languages',
+      demoBadge: 'Demo',
       sourceLabel: 'Sources', grounded: 'Grounded answer', safeFallback: 'Safe fallback', details: 'Technical details',
       noSources: 'No source used — this question is outside the supported topics.',
       statusStt: 'Transcribing your voice…', statusSearch: 'Searching official sources…',
@@ -43,23 +35,15 @@
       toastVoiceUnavailable: 'Voice input unavailable here — using a demo question.', toastNoVoice: 'Speech playback is not available in this browser.'
     },
     hi: {
-      brandTag: 'किसानों का आवाज़ साथी', newChat: 'नई बातचीत', demoQuestions: 'डेमो प्रश्न',
+      brandTag: 'किसानों का आवाज़ साथी', newChat: 'नई बातचीत',
       helplineShort: 'किसान कॉल सेंटर', prototypeNote: 'UI प्रोटोटाइप · जवाब डेमो डेटा से',
       online: 'ऑनलाइन', demoMode: 'डेमो मोड', greeting: 'नमस्ते, किसान मित्र',
       heroEyebrow: 'आवाज़-आधारित कृषि सहायक', heroTitle: 'अपने खेत के सवाल बोलकर पूछें।',
       heroSub: 'मौसम, सरकारी योजनाएँ और मंडी भाव — आपकी भाषा में छोटे, स्रोत-सहित जवाब।',
-      tapSpeak: 'बोलने के लिए दबाएँ', listeningStatus: 'सुन रहे हैं… रोकने के लिए दबाएँ', micHint: 'कन्नड़ · हिन्दी · तमिल · अंग्रेज़ी',
-      chipWeather: 'मौसम और छिड़काव', chipScheme: 'योजना की राशि', chipPrice: 'मंडी भाव',
+      tapSpeak: 'बोलने के लिए दबाएँ', listeningStatus: 'सुन रहे हैं… रोकने के लिए दबाएँ',
       placeholder: 'या अपना सवाल लिखें…',
       disclaimer: 'केवल सामान्य सलाह — कीटनाशक की मात्रा नहीं। हेल्पलाइन: किसान कॉल सेंटर 1800-180-1551।',
-      weatherCard: 'मौसम', demoBadge: 'डेमो', partlyCloudy: 'कुछ बादल', feelsLike: 'महसूस 31°',
-      sprayingAdvice: 'छिड़काव टालें। गुरु–शुक्र बारिश की संभावना — सबसे अच्छा समय शनिवार सुबह।',
-      askAbout: 'इसके बारे में पूछें', mandiCard: 'मंडी भाव', sample: 'नमूना',
-      commodityTomato: 'टमाटर', commodityRagi: 'रागी', commodityOnion: 'प्याज',
-      perQuintal: 'प्रति क्विंटल', today: 'आज', schemeCard: 'योजना परिचय', centralScheme: 'केंद्रीय योजना',
-      perYear: ' / वर्ष', schemeDesc: '₹2,000 की तीन किस्तें सीधे आपके बैंक खाते में।',
-      eligible: 'छोटे और सीमांत किसान', aadhaar: 'आधार से जुड़ा बैंक खाता', officialPortal: 'आधिकारिक पोर्टल',
-      helpCard: 'किसी इंसान से बात करें?', helpTitle: 'किसान कॉल सेंटर', helpNote: 'मुफ़्त कॉल · सुबह 6 – रात 10 · 22 भाषाएँ',
+      demoBadge: 'डेमो',
       sourceLabel: 'स्रोत', grounded: 'स्रोत-आधारित जवाब', safeFallback: 'सुरक्षित जवाब', details: 'तकनीकी जानकारी',
       noSources: 'कोई स्रोत नहीं — यह सवाल समर्थित विषयों से बाहर है।',
       statusStt: 'आपकी आवाज़ लिख रहे हैं…', statusSearch: 'आधिकारिक स्रोत खोज रहे हैं…',
@@ -76,23 +60,15 @@
       toastVoiceUnavailable: 'यहाँ आवाज़ इनपुट उपलब्ध नहीं — डेमो सवाल लिया जा रहा है।', toastNoVoice: 'इस ब्राउज़र में आवाज़ सुनाना उपलब्ध नहीं है।'
     },
     kn: {
-      brandTag: 'ರೈತರ ಧ್ವನಿ ಮಿತ್ರ', newChat: 'ಹೊಸ ಸಂಭಾಷಣೆ', demoQuestions: 'ಡೆಮೊ ಪ್ರಶ್ನೆಗಳು',
+      brandTag: 'ರೈತರ ಧ್ವನಿ ಮಿತ್ರ', newChat: 'ಹೊಸ ಸಂಭಾಷಣೆ',
       helplineShort: 'ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್', prototypeNote: 'UI ಮಾದರಿ · ಉತ್ತರಗಳು ಡೆಮೊ ಡೇಟಾ',
       online: 'ಆನ್‌ಲೈನ್', demoMode: 'ಡೆಮೊ ಮೋಡ್', greeting: 'ನಮಸ್ಕಾರ, ರೈತ ಮಿತ್ರ',
       heroEyebrow: 'ಧ್ವನಿ ಆಧಾರಿತ ಕೃಷಿ ಸಹಾಯಕ', heroTitle: 'ನಿಮ್ಮ ಬೆಳೆ ಪ್ರಶ್ನೆಗಳನ್ನು ಧ್ವನಿಯಲ್ಲಿ ಕೇಳಿ.',
       heroSub: 'ಹವಾಮಾನ, ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು ಮತ್ತು ಮಂಡಿ ಬೆಲೆಗಳು — ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಸಣ್ಣ, ಮೂಲಸಹಿತ ಉತ್ತರ.',
-      tapSpeak: 'ಮಾತನಾಡಲು ಒತ್ತಿ', listeningStatus: 'ಕೇಳುತ್ತಿದ್ದೇವೆ… ನಿಲ್ಲಿಸಲು ಒತ್ತಿ', micHint: 'ಕನ್ನಡ · ಹಿಂದಿ · ತಮಿಳು · ಇಂಗ್ಲಿಷ್',
-      chipWeather: 'ಹವಾಮಾನ ಮತ್ತು ಸಿಂಪಡಣೆ', chipScheme: 'ಯೋಜನೆ ಮೊತ್ತ', chipPrice: 'ಮಂಡಿ ಬೆಲೆ',
+      tapSpeak: 'ಮಾತನಾಡಲು ಒತ್ತಿ', listeningStatus: 'ಕೇಳುತ್ತಿದ್ದೇವೆ… ನಿಲ್ಲಿಸಲು ಒತ್ತಿ',
       placeholder: 'ಅಥವಾ ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಬರೆಯಿರಿ…',
       disclaimer: 'ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನ ಮಾತ್ರ — ಕೀಟನಾಶಕ ಪ್ರಮಾಣ ಸೂಚನೆ ಇಲ್ಲ. ಸಹಾಯವಾಣಿ: ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್ 1800-180-1551.',
-      weatherCard: 'ಹವಾಮಾನ', demoBadge: 'ಡೆಮೊ', partlyCloudy: 'ಸ್ವಲ್ಪ ಮೇಘಾವೃತ', feelsLike: 'ಅನುಭವ 31°',
-      sprayingAdvice: 'ಸಿಂಪಡಣೆ ಮುಂದೂಡಿ. ಗುರು–ಶುಕ್ರ ಮಳೆ ಸಾಧ್ಯತೆ — ಶನಿವಾರ ಬೆಳಿಗ್ಗೆ ಉತ್ತಮ.',
-      askAbout: 'ಇದರ ಬಗ್ಗೆ ಕೇಳಿ', mandiCard: 'ಮಂಡಿ ಬೆಲೆ', sample: 'ಮಾದರಿ',
-      commodityTomato: 'ಟೊಮೆಟೊ', commodityRagi: 'ರಾಗಿ', commodityOnion: 'ಈರುಳ್ಳಿ',
-      perQuintal: 'ಪ್ರತಿ ಕ್ವಿಂಟಲ್', today: 'ಇಂದು', schemeCard: 'ಯೋಜನೆ ಪರಿಚಯ', centralScheme: 'ಕೇಂದ್ರ ಯೋಜನೆ',
-      perYear: ' / ವರ್ಷ', schemeDesc: '₹2,000ರ ಮೂರು ಕಂತುಗಳು ನೇರವಾಗಿ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ.',
-      eligible: 'ಸಣ್ಣ ಮತ್ತು ಅಲ್ಪ ರೈತರು', aadhaar: 'ಆಧಾರ್ ಜೋಡಿತ ಬ್ಯಾಂಕ್ ಖಾತೆ', officialPortal: 'ಅಧಿಕೃತ ಪೋರ್ಟಲ್',
-      helpCard: 'ಮನುಷ್ಯರೊಂದಿಗೆ ಮಾತನಾಡಬೇಕೇ?', helpTitle: 'ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್', helpNote: 'ಉಚಿತ ಕರೆ · ಬೆಳಿಗ್ಗೆ 6 – ರಾತ್ರಿ 10 · 22 ಭಾಷೆಗಳು',
+      demoBadge: 'ಡೆಮೊ',
       sourceLabel: 'ಮೂಲಗಳು', grounded: 'ಮೂಲಾಧಾರಿತ ಉತ್ತರ', safeFallback: 'ಸುರಕ್ಷಿತ ಉತ್ತರ', details: 'ತಾಂತ್ರಿಕ ವಿವರ',
       noSources: 'ಮೂಲ ಬಳಸಿಲ್ಲ — ಈ ಪ್ರಶ್ನೆ ಬೆಂಬಲಿತ ವಿಷಯಗಳ ಹೊರಗಿದೆ.',
       statusStt: 'ನಿಮ್ಮ ಧ್ವನಿ ಲಿಪ್ಯಂತರ ಮಾಡುತ್ತಿದ್ದೇವೆ…', statusSearch: 'ಅಧಿಕೃತ ಮೂಲಗಳನ್ನು ಹುಡುಕುತ್ತಿದ್ದೇವೆ…',
@@ -109,23 +85,15 @@
       toastVoiceUnavailable: 'ಇಲ್ಲಿ ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಲಭ್ಯವಿಲ್ಲ — ಡೆಮೊ ಪ್ರಶ್ನೆ ಬಳಸಲಾಗುತ್ತಿದೆ.', toastNoVoice: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಪ್ಲೇಬ್ಯಾಕ್ ಲಭ್ಯವಿಲ್ಲ.'
     },
     ta: {
-      brandTag: 'விவசாயிகளின் குரல் நண்பன்', newChat: 'புதிய உரையாடல்', demoQuestions: 'டெமோ கேள்விகள்',
+      brandTag: 'விவசாயிகளின் குரல் நண்பன்', newChat: 'புதிய உரையாடல்',
       helplineShort: 'கிசான் அழைப்பு மையம்', prototypeNote: 'UI மாதிரி · பதில்கள் டெமோ தரவு',
       online: 'ஆன்லைன்', demoMode: 'டெமோ பயன்முறை', greeting: 'வணக்கம், விவசாயி நண்பரே',
       heroEyebrow: 'குரல் அடிப்படையிலான விவசாய உதவியாளர்', heroTitle: 'உங்கள் விவசாயக் கேள்விகளைக் குரலில் கேளுங்கள்.',
       heroSub: 'வானிலை, அரசு திட்டங்கள், மண்டி விலைகள் — உங்கள் மொழியில் சுருக்கமான, ஆதாரத்துடன் கூடிய பதில்கள்.',
-      tapSpeak: 'பேசத் தட்டுங்கள்', listeningStatus: 'கேட்கிறோம்… நிறுத்தத் தட்டுங்கள்', micHint: 'கன்னடம் · இந்தி · தமிழ் · ஆங்கிலம்',
-      chipWeather: 'வானிலை & தெளிப்பு', chipScheme: 'திட்ட தொகை', chipPrice: 'மண்டி விலை',
+      tapSpeak: 'பேசத் தட்டுங்கள்', listeningStatus: 'கேட்கிறோம்… நிறுத்தத் தட்டுங்கள்',
       placeholder: 'அல்லது கேள்வியை எழுதுங்கள்…',
       disclaimer: 'பொதுவான வழிகாட்டல் மட்டும் — பூச்சிக்கொல்லி அளவு பரிந்துரை இல்லை. உதவி: கிசான் அழைப்பு மையம் 1800-180-1551.',
-      weatherCard: 'வானிலை', demoBadge: 'டெமோ', partlyCloudy: 'பகுதி மேகமூட்டம்', feelsLike: 'உணர்வு 31°',
-      sprayingAdvice: 'தெளிப்பைத் தள்ளிப் போடுங்கள். வியா–வெள்ளி மழை வாய்ப்பு — சிறந்த நேரம் சனிக்கிழமை காலை.',
-      askAbout: 'இதைப் பற்றிக் கேளுங்கள்', mandiCard: 'மண்டி விலை', sample: 'மாதிரி',
-      commodityTomato: 'தக்காளி', commodityRagi: 'கேழ்வரகு', commodityOnion: 'வெங்காயம்',
-      perQuintal: 'ஒரு குவிண்டாலுக்கு', today: 'இன்று', schemeCard: 'திட்ட சிறப்பு', centralScheme: 'மத்திய திட்டம்',
-      perYear: ' / ஆண்டு', schemeDesc: '₹2,000 வீதம் மூன்று தவணைகள் நேரடியாக உங்கள் வங்கிக் கணக்கில்.',
-      eligible: 'சிறு மற்றும் குறு விவசாயிகள்', aadhaar: 'ஆதார் இணைந்த வங்கிக் கணக்கு', officialPortal: 'அதிகாரப்பூர்வ இணையதளம்',
-      helpCard: 'மனித உதவி வேண்டுமா?', helpTitle: 'கிசான் அழைப்பு மையம்', helpNote: 'இலவச அழைப்பு · காலை 6 – இரவு 10 · 22 மொழிகள்',
+      demoBadge: 'டெமோ',
       sourceLabel: 'ஆதாரங்கள்', grounded: 'ஆதாரப்பூர்வ பதில்', safeFallback: 'பாதுகாப்பான பதில்', details: 'தொழில்நுட்ப விவரங்கள்',
       noSources: 'ஆதாரம் பயன்படுத்தப்படவில்லை — இந்தக் கேள்வி ஆதரிக்கப்படும் தலைப்புகளுக்கு வெளியே உள்ளது.',
       statusStt: 'உங்கள் குரலை எழுத்தாக்குகிறோம்…', statusSearch: 'அதிகாரப்பூர்வ ஆதாரங்களைத் தேடுகிறோம்…',
@@ -272,11 +240,11 @@
 
   var els = {
     stage: $('#stage'), hero: $('#hero'), thread: $('#thread'), input: $('#composer-input'),
-    composer: $('#composer'), demoList: $('#demoList'), langSelect: $('#langSelect'),
+    composer: $('#composer'), langSelect: $('#langSelect'),
     heroLang: $('#heroLang'), micStatus: $('#micStatus'), micTimer: $('#micTimer'),
-    bigMic: $('#bigMic'), composerMic: $('#composerMic'), soundBtn: $('#soundBtn'),
+    composerMic: $('#composerMic'), soundBtn: $('#soundBtn'),
     themeBtn: $('#themeBtn'), newChatMobile: $('#newChatMobile'), toast: $('#toast'),
-    stopBtn: $('#stopBtn'), sendBtn: $('.send-btn')
+    sendBtn: $('.send-btn')
   };
 
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -345,34 +313,11 @@
     els.langSelect.setAttribute('aria-label', t('langLabel'));
     els.input.setAttribute('aria-label', t('inputAria'));
     $('.send-btn').setAttribute('aria-label', t('sendAria'));
-    if (!listening) els.micStatus.textContent = t('tapSpeak');
-    els.bigMic.setAttribute('aria-label', listening ? t('stopAria') : t('micAria'));
+    if (!listening) els.micStatus.textContent = '';
     els.composerMic.setAttribute('aria-label', listening ? t('stopAria') : t('micAria'));
     els.soundBtn.setAttribute('aria-label', state.sound ? t('soundOff') : t('soundOn'));
     els.themeBtn.setAttribute('aria-label', t(state.theme === 'dark' ? 'themeLight' : 'themeDark'));
     if (els.newChatMobile) els.newChatMobile.setAttribute('aria-label', t('newChat'));
-
-    renderDemoList();
-    renderForecastDays();
-  }
-
-  function renderDemoList() {
-    els.demoList.innerHTML = ['weather', 'scheme', 'price', 'fallback'].map(function (intent) {
-      return '<button class="demo-item" type="button" data-ask="' + intent + '">' +
-        icon(ICONS[intent]) +
-        '<span>' + esc(DEMOS[intent][state.lang].question) + '</span>' +
-        '</button>';
-    }).join('');
-  }
-
-  function renderForecastDays() {
-    var locale = LOCALES[state.lang];
-    var fmt = new Intl.DateTimeFormat(locale, { weekday: 'short' });
-    $$('.fc-day').forEach(function (el) {
-      var d = new Date();
-      d.setDate(d.getDate() + Number(el.getAttribute('data-day-offset') || 0));
-      el.textContent = fmt.format(d);
-    });
   }
 
   function setLanguage(lang) {
@@ -401,6 +346,8 @@
     }
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     setSpeakingUI(null);
+    var pauseBtn = document.querySelector('.msg-bot [data-pause]');
+    if (pauseBtn) pauseBtn.hidden = true;
   }
 
   function stopProcessing() {
@@ -408,8 +355,6 @@
     stopSpeaking();
     clearPending();
     state.isProcessing = false;
-    if (els.stopBtn) els.stopBtn.hidden = true;
-    if (els.bigMic) els.bigMic.disabled = false;
     if (els.composerMic) els.composerMic.disabled = false;
     if (els.input) els.input.disabled = false;
     if (els.sendBtn) els.sendBtn.disabled = false;
@@ -421,6 +366,10 @@
       toast(t('toastNoVoice'));
       return;
     }
+    var article = btn ? btn.closest('.msg-bot') : null;
+    var pauseBtn = article ? article.querySelector('[data-pause]') : null;
+    if (pauseBtn) pauseBtn.hidden = false;
+
     var utter = new SpeechSynthesisUtterance(text);
     utter.lang = LOCALES[lang] || 'en-IN';
     utter.rate = 0.9;
@@ -430,8 +379,8 @@
     var voice = voices.find(function (v) { return v.lang === LOCALES[lang]; }) ||
       voices.find(function (v) { return v.lang && v.lang.indexOf(code) === 0; });
     if (voice) utter.voice = voice;
-    utter.onend = function () { if (token === speakSeq) setSpeakingUI(null); };
-    utter.onerror = function () { if (token === speakSeq) setSpeakingUI(null); };
+    utter.onend = function () { if (token === speakSeq) { setSpeakingUI(null); var pb = document.querySelector('.msg-bot [data-pause]'); if (pb) pb.hidden = true; } };
+    utter.onerror = function () { if (token === speakSeq) { setSpeakingUI(null); var pb = document.querySelector('.msg-bot [data-pause]'); if (pb) pb.hidden = true; } };
     window.speechSynthesis.speak(utter);
     setSpeakingUI(btn || null);
   }
@@ -443,6 +392,10 @@
       speakBrowserFallback(text, lang, btn, token);
       return;
     }
+
+    var article = btn ? btn.closest('.msg-bot') : null;
+    var pauseBtn = article ? article.querySelector('[data-pause]') : null;
+    if (pauseBtn) pauseBtn.hidden = false;
 
     setSpeakingUI(btn || null);
     fetch('/api/tts', {
@@ -548,6 +501,7 @@
         '<span class="avatar">' + icon('i-sprout') + '</span>' +
         '<div class="msg-who"><b>RaithaMithra</b><span>' + esc(timeLabel()) + '</span></div>' +
         '<div class="msg-actions">' + badge +
+          '<button class="ghost-icon pause-btn" type="button" data-pause aria-label="Pause response" hidden>' + icon('i-stop') + '</button>' +
           '<button class="ghost-icon" type="button" data-speak aria-label="' + esc(t('playAria')) + '">' + icon('i-speaker') + '</button>' +
           '<button class="ghost-icon" type="button" data-copy aria-label="' + esc(t('copyAria')) + '">' + icon('i-copy') + '</button>' +
         '</div>' +
@@ -574,8 +528,6 @@
       speak(payload.text != null ? payload.text : payload.answer, lang, last);
     }
     state.isProcessing = false;
-    if (els.stopBtn) els.stopBtn.hidden = true;
-    if (els.bigMic) els.bigMic.disabled = false;
     if (els.composerMic) els.composerMic.disabled = false;
     if (els.input) els.input.disabled = false;
     if (els.sendBtn) els.sendBtn.disabled = false;
@@ -589,8 +541,6 @@
     clearPending();
 
     state.isProcessing = true;
-    if (els.stopBtn) els.stopBtn.hidden = false;
-    if (els.bigMic) els.bigMic.disabled = true;
     if (els.composerMic) els.composerMic.disabled = true;
     if (els.input) els.input.disabled = true;
     if (els.sendBtn) els.sendBtn.disabled = true;
@@ -679,10 +629,12 @@
   function setListening(on) {
     listening = on;
     els.stage.classList.toggle('is-listening', on);
-    els.bigMic.setAttribute('aria-pressed', String(on));
     els.composerMic.setAttribute('aria-pressed', String(on));
-    els.micStatus.textContent = on ? t('listeningStatus') : t('tapSpeak');
-    els.bigMic.setAttribute('aria-label', on ? t('stopAria') : t('micAria'));
+    if (on) {
+      els.micStatus.textContent = t('listeningStatus');
+    } else {
+      els.micStatus.textContent = '';
+    }
     els.composerMic.setAttribute('aria-label', on ? t('stopAria') : t('micAria'));
     els.micTimer.hidden = !on;
 
@@ -767,15 +719,35 @@
               return res.json();
             })
             .then(function (data) {
-              els.micStatus.textContent = t('tapSpeak');
+              els.micStatus.textContent = '';
               if (data && data.text) ask(data.text, null, 'voice');
               else toast(t('toastNoSpeech'));
             })
             .catch(function () {
-              els.micStatus.textContent = t('tapSpeak');
+              els.micStatus.textContent = '';
               toast(t('toastNoSpeech'));
             });
         };
+
+        // Live transcription during recording using SpeechRecognition
+        if (SR) {
+          try {
+            recognition = new SR();
+            recognition.lang = LOCALES[state.lang];
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+            recognition.onresult = function (event) {
+              var interim = event.results && event.results[0] && event.results[0][0] && event.results[0][0].transcript ? event.results[0][0].transcript.trim() : '';
+              if (interim) {
+                els.micStatus.textContent = interim + '...';
+              }
+            };
+            recognition.onerror = function () {};
+            recognition.onend = function () {};
+            recognition.start();
+          } catch (err) {}
+        }
+
         mediaRecorder.start();
         setListening(true);
       })
@@ -803,14 +775,19 @@
     } catch (err) { simulateVoice(); return; }
 
     recognition.lang = LOCALES[state.lang];
-    recognition.interimResults = false;
+    recognition.interimResults = true;
     recognition.maxAlternatives = 1;
 
     recognition.onstart = function () { setListening(true); };
     recognition.onresult = function (event) {
-      var text = event.results && event.results[0] && event.results[0][0] ? event.results[0][0].transcript.trim() : '';
-      setListening(false);
-      if (text) ask(text, null, 'voice');
+      var interim = event.results && event.results[0] && event.results[0][0] && event.results[0][0].transcript ? event.results[0][0].transcript.trim() : '';
+      if (interim) {
+        els.micStatus.textContent = interim + '...';
+      }
+      if (event.results[0].isFinal && interim) {
+        setListening(false);
+        ask(interim, null, 'voice');
+      }
     };
     recognition.onerror = function (event) {
       if (micAbort) return;
@@ -933,9 +910,7 @@
       if (!state.sound) stopSpeaking();
     });
 
-    els.bigMic.addEventListener('click', startListening);
     els.composerMic.addEventListener('click', startListening);
-    if (els.stopBtn) els.stopBtn.addEventListener('click', stopProcessing);
     $('#newChat').addEventListener('click', resetConversation);
     if (els.newChatMobile) els.newChatMobile.addEventListener('click', resetConversation);
 
@@ -971,6 +946,11 @@
         var card = copyBtn.closest('.msg-bot');
         var answer = card ? card.querySelector('.answer') : null;
         if (answer) copyText(answer.textContent, copyBtn);
+      }
+
+      var pauseBtn = e.target.closest('[data-pause]');
+      if (pauseBtn) {
+        stopProcessing();
       }
     });
 
