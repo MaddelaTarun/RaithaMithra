@@ -343,16 +343,17 @@
   }
 
   function openObsModal(ctx, cycle) {
+    var kindKeys = {
+      yellow_leaves: 'obsKindYellowLeaves', pest: 'obsKindPest', disease: 'obsKindDisease',
+      soil_moisture: 'obsKindSoilMoisture', damage: 'obsKindDamage'
+    };
+    var kindOptions = Object.keys(kindKeys).map(function (k) {
+      return '<option value="' + k + '">' + esc(t(ctx.lang, kindKeys[k])) + '</option>';
+    }).join('');
     var html = '<form class="farm-form" id="obsForm">' +
-      '<label class="farm-field">What did you notice?<select name="kind">' +
-        '<option value="yellow_leaves">Yellow leaves</option>' +
-        '<option value="pest">Pest / insects</option>' +
-        '<option value="disease">Disease / spots</option>' +
-        '<option value="soil_moisture">Soil dry / wet</option>' +
-        '<option value="damage">Crop damage</option>' +
-      '</select></label>' +
-      '<label class="farm-field">Details (optional)<textarea name="note" rows="3" placeholder="Describe what you see..."></textarea></label>' +
-      '<button type="submit" class="btn-primary">Save &amp; Update Advice</button></form>';
+      '<label class="farm-field">' + esc(t(ctx.lang, 'obsAsk')) + '<select name="kind">' + kindOptions + '</select></label>' +
+      '<label class="farm-field">' + esc(t(ctx.lang, 'obsDetails')) + '<textarea name="note" rows="3" placeholder="' + esc(t(ctx.lang, 'obsPlaceholder')) + '"></textarea></label>' +
+      '<button type="submit" class="btn-primary">' + esc(t(ctx.lang, 'obsSaveAdvice')) + '</button></form>';
     openModal(t(ctx.lang, 'reportIssue'), html);
     document.getElementById('obsForm').addEventListener('submit', function (e) {
       e.preventDefault();

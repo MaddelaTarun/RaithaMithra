@@ -30,7 +30,16 @@
       q4Location: 'Question 4 of 4: Where is your farm located?',
       confirmSummary: 'Please confirm your crop details before saving:',
       whatDo: 'What to do', whyNow: 'Why now', howDo: 'How', whenDo: 'When', avoidDo: 'Avoid',
-      voiceFailed: 'Voice recognition failed. Please type your answer below.'
+      voiceFailed: 'Voice recognition failed. Please type your answer below.',
+      obsAsk: "What did you notice?",
+      obsKindYellowLeaves: "Yellow leaves",
+      obsKindPest: "Pest / insects",
+      obsKindDisease: "Disease / spots",
+      obsKindSoilMoisture: "Soil dry / wet",
+      obsKindDamage: "Crop damage",
+      obsDetails: "Details (optional)",
+      obsSaveAdvice: "Save & Update Advice",
+      obsPlaceholder: "Describe what you see..."
     },
     hi: {
       kicker: 'मेरा खेत', title: 'मेरा खेत',
@@ -59,7 +68,16 @@
       q4Location: 'प्रश्न 4 / 4: आपका खेत कहाँ स्थित है?',
       confirmSummary: 'सहेजने से पहले अपनी फसल का विवरण पुष्टि करें:',
       whatDo: 'क्या करें', whyNow: 'अभी क्यों', howDo: 'कैसे करें', whenDo: 'कब करें', avoidDo: 'क्या न करें',
-      voiceFailed: 'आवाज़ पहचान विफल रही। कृपया नीचे लिखें।'
+      voiceFailed: 'आवाज़ पहचान विफल रही। कृपया नीचे लिखें।',
+      obsAsk: "आपने क्या देखा?",
+      obsKindYellowLeaves: "पत्तियों के पीले पड़ गए",
+      obsKindPest: "कीट / कीटाणु",
+      obsKindDisease: "रोग / धब्बा",
+      obsKindSoilMoisture: "मिट्टी सूखी / नमी ज्यादा",
+      obsKindDamage: "फसल को नुकसान",
+      obsDetails: "विवरण (वैकल्पिक)",
+      obsSaveAdvice: "जानकारी अपडेट करें",
+      obsPlaceholder: "आप क्या देखते हैं?"
     },
     kn: {
       kicker: 'ನನ್ನ ಹೊಲ', title: 'ನನ್ನ ಹೊಲ',
@@ -88,7 +106,16 @@
       q4Location: 'ಪ್ರಶ್ನೆ 4 / 4: ನಿಮ್ಮ ಹೊಲ ಎಲ್ಲಿದೆ?',
       confirmSummary: 'ಉಳಿಸುವ ಮೊದಲು ನಿಮ್ಮ ಬೆಳೆ ವಿವರಗಳನ್ನು ದೃಢೀಕರಿಸಿ:',
       whatDo: 'ಏನು ಮಾಡಬೇಕು', whyNow: 'ಈಗ ಏಕೆ', howDo: 'ಹೇಗೆ', whenDo: 'ಯಾವಾಗ', avoidDo: 'ಏನನ್ನು ತಪ್ಪಿಸಬೇಕು',
-      voiceFailed: 'ಧ್ವನಿ ಗುರುತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ.'
+      voiceFailed: 'ಧ್ವನಿ ಗುರುತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ.',
+      obsAsk: "ನೀವು ಏನನ್ನು ನೋಡುತ್ತಿದ್ದೀರಿ?",
+      obsKindYellowLeaves: "ಹಣ್ಣುಗಳ ಹಳುಪಾಗುವುದು",
+      obsKindPest: "ಕೀಟ / ಸೀಳು",
+      obsKindDisease: "ರೋಗ / ಬೀಜ",
+      obsKindSoilMoisture: "ಮಣ್ಣು ಒಣಗುವುದು / ತೇವಾಂಶ",
+      obsKindDamage: "ಬೆಳೆ ಹಾನಿ",
+      obsDetails: "ವಿವರಗಳು (ಐಚ್ಛಿಕ)",
+      obsSaveAdvice: "ಸುಧಾರಣೆಯನ್ನು ಮಾಡಿ",
+      obsPlaceholder: "ನೀವು ಏನನ್ನು ನೋಡುತ್ತಿದ್ದೀರಿ?"
     },
     ta: {
       kicker: 'என் பண்ணை', title: 'என் பண்ணை',
@@ -117,7 +144,16 @@
       q4Location: 'கேள்வி 4 / 4: உங்கள் பண்ணை எங்கே உள்ளது?',
       confirmSummary: 'சேமிக்கும் முன் உங்கள் பயிர் விவரங்களை உறுதிப்படுத்தவும்:',
       whatDo: 'என்ன செய்ய வேண்டும்', whyNow: 'இப்போது ஏன்', howDo: 'எப்படி', whenDo: 'எப்போது', avoidDo: 'தவிர்க்கவும்',
-      voiceFailed: 'குரல் அடையாளம் தோல்வியடைந்தது. கீழே தட்டச்சு செய்யவும்.'
+      voiceFailed: 'குரல் அடையாளம் தோல்வியடைந்தது. கீழே தட்டச்சு செய்யவும்.',
+      obsAsk: "நீங்கள் என்னவை காண்கிறீர்கள்?",
+      obsKindYellowLeaves: "இலைகள் மஞ்சளாகும்",
+      obsKindPest: "பூச்சி / பூச்சித்",
+      obsKindDisease: "நோய் / புள்ளி",
+      obsKindSoilMoisture: "மண் வறண்டுள்ளது / ஈரமாகும்",
+      obsKindDamage: "பயிர் சேதம்",
+      obsDetails: "விவரம் (விருப்பம்)",
+      obsSaveAdvice: "சரிசெய் புதுப்பி",
+      obsPlaceholder: "நீங்கள் என்னவை காண்கிறீர்கள்?"
     }
   };
 
