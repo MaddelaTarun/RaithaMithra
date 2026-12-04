@@ -17,6 +17,7 @@ Use `localhost` or HTTPS for browser microphone access. If the mic is unavailabl
 ## What is included
 
 - **Voice console** — large mic, listening state with timer and waveform, live transcript via Web Speech API, text fallback in the composer.
+- **My Farm reminders** — say “I want to grow potato on 2 acres in Kolar” and get a small step-by-step plan. Watering and spraying tasks move automatically when rain or strong wind is forecast. One large task card at a time, with Done and Hear buttons.
 - **Grounded answer cards** — confidence badge, source cards with official links, tool chips, and a per-stage latency panel.
 - **Three core flows + safe fallback** — weather and spraying advice, PM-KISAN scheme amount, Kolar tomato mandi price, and an out-of-scope response.
 - **Four languages** — English, Kannada, Hindi and Tamil, including UI copy, demo questions, answers and speech locale.
@@ -38,9 +39,11 @@ PRD.md                product requirements
 
 1. Tap the mic and allow the browser microphone, or pick a demo question from the sidebar.
 2. Try the weather, scheme and price questions.
-3. Try the cricket fallback to see the safe response and amber warning state.
-4. Switch the language to Kannada/Hindi/Tamil and repeat.
-5. Toggle light/dark mode, sound, and start a new conversation.
+3. Open **My Farm**, tap the big mic and describe your crop. Finish the first task with **Done**.
+4. Ask “Should I water my potato plant?” to hear the weather-aware answer for your saved plot.
+5. Try the cricket fallback to see the safe response and amber warning state.
+6. Switch the language to Kannada/Hindi/Tamil and repeat.
+7. Toggle light/dark mode, sound, and start a new conversation.
 
 ## Connecting the real backend
 
@@ -52,7 +55,7 @@ answer(question, lang) -> { text, sources, tools, timings_ms }
 
 The answer card, source cards and technical-details panel already accept that shape. Weather and mandi data shown in the rail are demo values; the mandi card is explicitly labelled **Sample**. No pesticide dosage advice is given; the Kisan Call Centre number is present in the sidebar, the rail and the composer disclaimer.
 
-Only theme, language and sound preferences are stored locally. No personal data is collected.
+Only theme, language and sound preferences are stored locally. My Farm also stores a random device id so the server can find your plot; no name, phone number or other personal data is collected.
 
 
 ## Running the Backend

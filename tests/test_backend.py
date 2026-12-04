@@ -3,8 +3,15 @@
 from __future__ import annotations
 
 import asyncio
+from datetime import date, timedelta
+
 from fastapi.testclient import TestClient
 
+from backend.farm import advisor as farm_advisor
+from backend.farm import service as farm_service
+from backend.farm import storage as farm_storage
+from backend.farm.parser import parse_heuristic
+from backend.farm.planner import build_tasks
 from backend.main import app
 from backend.rag.store import RagStore
 from backend.services.tts import synthesize_speech
@@ -92,3 +99,187 @@ def test_fastapi_routes():
         assert ask_resp.status_code == 200
         body = ask_resp.json()
         assert "text" in body and "sources" in body and "tools" in body and "timings_ms" in body
+
+
+def test_farm_parser_and_planner():
+    parsed = parse_heuristic("I want to grow potato on 2 acres in Kolar", date(2026, 12, 4))
+    assert parsed["crop_key"] == "potato"
+    assert parsed["area_acres"] == 2.0
+    assert parsed["location"] == "Kolar"
+
+    tasks = build_tasks(
+        {
+            "crop": "Potato",
+            "crop_key": "potato",
+            "area_acres": 2,
+            "location": "Kolar",
+            "stage": "planning",
+            "sowing_date": parsed["sowing_date"],
+        },
+        date(2026, 12, 4),
+    )
+    kinds = {task["kind"] for task in tasks}
+    assert {"prepare", "sowing", "watering", "spraying", "weeding"} <= kinds
+    assert tasks == sorted(tasks, key=lambda task: task["due_date"])
+
+
+def test_farm_parser_multilingual():
+    cases = [
+        ("मैं कोलार में 2 एकड़ में आलू उगाना चाहता हूं", "hi"),
+        ("ನಾನು ಕೋಲಾರದಲ್ಲಿ 2 ಎಕರೆಯಲ್ಲಿ ಆಲೂಗಡ್ಡೆ ಬೆಳೆಯಲು ಬಯಸುತ್ತೇನೆ", "kn"),
+        ("நான் கோலாரில் 2 ஏக்கரில் உருளைக்கிழங்கு பயிரிட விரும்புகிறேன்", "ta"),
+    ]
+    for text, lang in cases:
+        parsed = parse_heuristic(text, date(2026, 12, 4))
+        assert parsed["crop_key"] == "potato", lang
+        assert parsed["area_acres"] == 2.0, lang
+        assert parsed["location"] == "Kolar", lang
+
+
+def test_farm_api_lifecycle():
+    farmer_id = "pytest-farm-lifecycle"
+    farm_storage.clear_farm(farmer_id)
+    try:
+        with TestClient(app) as client:
+            created = client.post(
+                "/api/farm/plan",
+                json={
+                    "text": "I want to grow potato on 2 acres in Kolar",
+                    "lang": "en",
+                    "farmer_id": farmer_id,
+                },
+            )
+            assert created.status_code == 200
+            body = created.json()
+            assert body["ok"] is True
+            assert body["plot"]["crop_key"] == "potato"
+            assert body["tasks"]
+            assert body["next_task"]["kind"] in {"prepare", "sowing", "watering", "spraying", "weeding"}
+
+            fetched = client.get("/api/farm", params={"farmer_id": farmer_id, "lang": "en"})
+            assert fetched.status_code == 200
+            assert fetched.json()["plot"]["crop_key"] == "potato"
+
+            task_id = body["next_task"]["id"]
+            done = client.post(
+                f"/api/farm/tasks/{task_id}/complete",
+                json={"farmer_id": farmer_id, "lang": "en"},
+            )
+            assert done.status_code == 200
+            assert done.json()["progress"]["done"] == 1
+    finally:
+        farm_storage.clear_farm(farmer_id)
+
+
+def test_farm_advisor_uses_registered_plot(monkeypatch):
+    farmer_id = "pytest-farm-advisor"
+    farm_storage.clear_farm(farmer_id)
+
+    async def fake_weather(location: str):
+        return {
+            "current": {"temperature_c": 24.0, "condition": "Cloudy"},
+            "daily": [
+                {
+                    "date": date.today().isoformat(),
+                    "precipitation_mm": 7.0,
+                    "precip_prob_pct": 80,
+                    "wind_max_kmh": 8,
+                }
+            ],
+            "source": {
+                "initial": "O",
+                "title": f"Open-Meteo — {location} forecast",
+                "domain": "open-meteo.com",
+                "url": "https://open-meteo.com/",
+                "tagKey": "sourceWeather",
+            },
+        }
+
+    monkeypatch.setattr(farm_advisor, "get_weather_forecast", fake_weather)
+    try:
+        asyncio.run(
+            farm_service.create_plan(
+                "I want to grow potato on 2 acres in Kolar", "en", farmer_id
+            )
+        )
+        answer = asyncio.run(
+            farm_advisor.answer_farm_question(
+                "Should I water my potato plant?", "en", farmer_id
+            )
+        )
+        assert answer is not None
+        assert answer["farm"]["topic"] == "water"
+        assert "Kolar" in answer["text"]
+        assert "farm_reminders" in answer["tools"]
+    finally:
+        farm_storage.clear_farm(farmer_id)
+
+
+def test_ask_uses_registered_farm_plot(monkeypatch):
+    farmer_id = "pytest-farm-ask"
+    farm_storage.clear_farm(farmer_id)
+    tomorrow = (date.today() + timedelta(days=1)).isoformat()
+
+    async def fake_weather(location: str):
+        return {
+            "current": {"temperature_c": 24.0, "condition": "Cloudy"},
+            "daily": [
+                {
+                    "date": date.today().isoformat(),
+                    "precipitation_mm": 0.0,
+                    "precip_prob_pct": 10,
+                    "wind_max_kmh": 8,
+                },
+                {
+                    "date": tomorrow,
+                    "precipitation_mm": 9.0,
+                    "precip_prob_pct": 85,
+                    "wind_max_kmh": 10,
+                },
+            ],
+            "source": {
+                "initial": "O",
+                "title": f"Open-Meteo — {location} forecast",
+                "domain": "open-meteo.com",
+                "url": "https://open-meteo.com/",
+                "tagKey": "sourceWeather",
+            },
+        }
+
+    monkeypatch.setattr(farm_advisor, "get_weather_forecast", fake_weather)
+    try:
+        with TestClient(app) as client:
+            created = client.post(
+                "/api/farm/plan",
+                json={
+                    "text": "I want to grow potato on 2 acres in Kolar",
+                    "lang": "en",
+                    "farmer_id": farmer_id,
+                },
+            )
+            assert created.status_code == 200
+
+            answer = client.post(
+                "/api/ask",
+                json={
+                    "question": "Should I water my potato plant?",
+                    "lang": "en",
+                    "farmer_id": farmer_id,
+                },
+            )
+            assert answer.status_code == 200
+            body = answer.json()
+            assert body["farm"]["topic"] == "water"
+            assert "Kolar" in body["text"]
+            assert "rain" in body["text"].lower()
+    finally:
+        farm_storage.clear_farm(farmer_id)
+
+
+def test_farm_advisor_does_not_hijack_without_plot():
+    answer = asyncio.run(
+        farm_advisor.answer_farm_question(
+            "What fertilizer should I use for tomato plants?", "en", "no-such-farmer"
+        )
+    )
+    assert answer is None

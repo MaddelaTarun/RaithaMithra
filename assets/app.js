@@ -32,7 +32,31 @@
       tSpeech: 'Speech', tCheck: 'Intent check', tTotal: 'Total',
       toastCopied: 'Answer copied', toastCopyFail: "Couldn't copy — please select the text.",
       toastNoSpeech: 'No speech heard. Try again or type below.', toastMicBlocked: 'Microphone blocked — using a demo question.',
-      toastVoiceUnavailable: 'Voice input unavailable here — using a demo question.', toastNoVoice: 'Speech playback is not available in this browser.'
+      toastVoiceUnavailable: 'Voice input unavailable here — using a demo question.', toastNoVoice: 'Speech playback is not available in this browser.',
+      myFarm: 'My Farm', farmKicker: 'My Farm', farmTitle: 'Your crop plan',
+      farmSpeakPrompt: 'Tap and tell me what you are growing',
+      farmSpeakSub: 'Say the crop, land size and village. I will make the plan.',
+      farmTypePlaceholder: 'Or type here…', farmSave: 'Save plan',
+      farmExample: 'Example: “I want to grow potato on 2 acres in Kolar.”',
+      farmSaving: 'Making your plan…', farmListening: 'Listening… tap to stop',
+      farmTranscribing: 'Writing down your words…', farmError: 'Could not save. Please try again.',
+      farmChange: 'Change crop', farmUpcoming: 'Next small tasks',
+      farmDone: 'Done', farmHear: 'Hear task', farmAllDone: 'All tasks done!',
+      farmAllDoneSub: 'Great work. I will remind you when the next window comes.',
+      farmProgress: '{done} of {total} tasks done', farmToday: 'Today', farmTomorrow: 'Tomorrow',
+      farmAcres: '{n} acres', farmGrowing: 'Growing', farmPlanning: 'Planning', farmSownOn: 'Sown {date}',
+      farmInDays: 'In {n} days', farmOverdue: '{n} days late', farmStep: 'Task {n} of {total}', farmDueNow: 'Do this now',
+      farmPrepare: 'Prepare the field', farmSowing: 'Sow {crop}', farmWatering: 'Water {crop}',
+      farmSpraying: 'Spray {crop}', farmWeeding: 'Remove weeds', farmFertilizer: 'Add fertilizer',
+      farmNotePrepare: 'Clear the field and mix compost.', farmNoteSowing: 'Sow in the morning with 30 cm between rows.',
+      farmNoteWatering: 'Water early morning or evening. Do not flood the roots.',
+      farmNoteSpraying: 'Spray only early morning (6-9 AM) when dry and calm.',
+      farmNoteWeeding: 'Remove weeds by hand around the plants.',
+      farmTaskSpeech: '{when}: {task}. {note}',
+      farmBadgeToast: '{n} farm task(s) need attention today.',
+      farmSaveCrop: 'Crop plan saved', farmNoCrop: 'I did not catch the crop. Please say it again.',
+      farmChangeConfirm: 'Start a new crop plan? The old plan will be replaced.',
+      farmClose: 'Close', farmNeedVoice: 'Voice needs the backend. Type instead.', farmTaskDone: 'Good job!'
     },
     hi: {
       brandTag: 'किसानों का आवाज़ साथी', newChat: 'नई बातचीत',
@@ -57,7 +81,31 @@
       tSpeech: 'आवाज़', tCheck: 'इरादा जाँच', tTotal: 'कुल',
       toastCopied: 'जवाब कॉपी हो गया', toastCopyFail: 'कॉपी नहीं हुआ — टेक्स्ट चुनें।',
       toastNoSpeech: 'आवाज़ नहीं सुनाई दी। फिर कोशिश करें या नीचे लिखें।', toastMicBlocked: 'माइक्रोफ़ोन बंद है — डेमो सवाल लिया जा रहा है।',
-      toastVoiceUnavailable: 'यहाँ आवाज़ इनपुट उपलब्ध नहीं — डेमो सवाल लिया जा रहा है।', toastNoVoice: 'इस ब्राउज़र में आवाज़ सुनाना उपलब्ध नहीं है।'
+      toastVoiceUnavailable: 'यहाँ आवाज़ इनपुट उपलब्ध नहीं — डेमो सवाल लिया जा रहा है।', toastNoVoice: 'इस ब्राउज़र में आवाज़ सुनाना उपलब्ध नहीं है।',
+      myFarm: 'मेरा खेत', farmKicker: 'मेरा खेत', farmTitle: 'आपकी फसल योजना',
+      farmSpeakPrompt: 'दबाएँ और बताएं कि आप क्या उगा रहे हैं',
+      farmSpeakSub: 'फसल, जमीन का आकार और गाँव बोलें। मैं योजना बना दूंगा।',
+      farmTypePlaceholder: 'या यहाँ लिखें…', farmSave: 'योजना सेव करें',
+      farmExample: 'उदाहरण: “मैं कोलार में 2 एकड़ में आलू उगाना चाहता हूं।”',
+      farmSaving: 'आपकी योजना बना रहे हैं…', farmListening: 'सुन रहे हैं… रोकने के लिए दबाएँ',
+      farmTranscribing: 'आपकी बात लिख रहे हैं…', farmError: 'सेव नहीं हो पाया। फिर कोशिश करें।',
+      farmChange: 'फसल बदलें', farmUpcoming: 'अगले छोटे काम',
+      farmDone: 'पूरा हुआ', farmHear: 'काम सुनें', farmAllDone: 'सारे काम पूरे!',
+      farmAllDoneSub: 'बहुत बढ़िया। अगला समय आने पर मैं याद दिलाऊंगा।',
+      farmProgress: '{total} में से {done} काम पूरे', farmToday: 'आज', farmTomorrow: 'कल',
+      farmAcres: '{n} एकड़', farmGrowing: 'बढ़ रहा है', farmPlanning: 'योजना', farmSownOn: 'बोया {date}',
+      farmInDays: '{n} दिन में', farmOverdue: '{n} दिन देर', farmStep: 'काम {n} / {total}', farmDueNow: 'अब करें',
+      farmPrepare: 'खेत तैयार करें', farmSowing: '{crop} बोएं', farmWatering: '{crop} को पानी दें',
+      farmSpraying: '{crop} पर छिड़काव करें', farmWeeding: 'खरपतवार निकालें', farmFertilizer: 'खाद डालें',
+      farmNotePrepare: 'खेत साफ करें और कंपोस्ट मिलाएं।', farmNoteSowing: 'सुबह बोएं, पंक्तियों में 30 सेमी दूरी रखें।',
+      farmNoteWatering: 'सुबह या शाम पानी दें। जड़ों में पानी न भरें।',
+      farmNoteSpraying: 'सिर्फ सुबह 6-9 बजे, सूखे और शांत मौसम में छिड़काव करें।',
+      farmNoteWeeding: 'पौधों के आसपास हाथ से खरपतवार निकालें।',
+      farmTaskSpeech: '{when}: {task}। {note}',
+      farmBadgeToast: 'आज {n} काम ध्यान देने योग्य हैं।',
+      farmSaveCrop: 'फसल योजना सेव हो गई', farmNoCrop: 'फसल समझ नहीं आई। फिर बोलें।',
+      farmChangeConfirm: 'नई फसल योजना शुरू करें? पुरानी योजना बदल जाएगी।',
+      farmClose: 'बंद करें', farmNeedVoice: 'आवाज़ के लिए बैकएंड चाहिए। लिखकर बताएं।', farmTaskDone: 'बहुत बढ़िया!'
     },
     kn: {
       brandTag: 'ರೈತರ ಧ್ವನಿ ಮಿತ್ರ', newChat: 'ಹೊಸ ಸಂಭಾಷಣೆ',
@@ -82,7 +130,31 @@
       tSpeech: 'ಧ್ವನಿ', tCheck: 'ಉದ್ದೇಶ ಪರಿಶೀಲನೆ', tTotal: 'ಒಟ್ಟು',
       toastCopied: 'ಉತ್ತರ ನಕಲಾಗಿದೆ', toastCopyFail: 'ನಕಲಿಸಲಾಗಲಿಲ್ಲ — ಪಠ್ಯ ಆಯ್ಕೆಮಾಡಿ.',
       toastNoSpeech: 'ಧ್ವನಿ ಕೇಳಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಬರೆಯಿರಿ.', toastMicBlocked: 'ಮೈಕ್ರೊಫೋನ್ ನಿರ್ಬಂಧಿತ — ಡೆಮೊ ಪ್ರಶ್ನೆ ಬಳಸಲಾಗುತ್ತಿದೆ.',
-      toastVoiceUnavailable: 'ಇಲ್ಲಿ ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಲಭ್ಯವಿಲ್ಲ — ಡೆಮೊ ಪ್ರಶ್ನೆ ಬಳಸಲಾಗುತ್ತಿದೆ.', toastNoVoice: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಪ್ಲೇಬ್ಯಾಕ್ ಲಭ್ಯವಿಲ್ಲ.'
+      toastVoiceUnavailable: 'ಇಲ್ಲಿ ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಲಭ್ಯವಿಲ್ಲ — ಡೆಮೊ ಪ್ರಶ್ನೆ ಬಳಸಲಾಗುತ್ತಿದೆ.', toastNoVoice: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಪ್ಲೇಬ್ಯಾಕ್ ಲಭ್ಯವಿಲ್ಲ.',
+      myFarm: 'ನನ್ನ ಹೊಲ', farmKicker: 'ನನ್ನ ಹೊಲ', farmTitle: 'ನಿಮ್ಮ ಬೆಳೆ ಯೋಜನೆ',
+      farmSpeakPrompt: 'ಒತ್ತಿ, ಏನು ಬೆಳೆಯುತ್ತೀರಿ ಎಂದು ಹೇಳಿ',
+      farmSpeakSub: 'ಬೆಳೆ, ಜಮೀನಿನ ಗಾತ್ರ ಮತ್ತು ಊರು ಹೇಳಿ. ನಾನು ಯೋಜನೆ ಮಾಡುತ್ತೇನೆ.',
+      farmTypePlaceholder: 'ಅಥವಾ ಇಲ್ಲಿ ಬರೆಯಿರಿ…', farmSave: 'ಯೋಜನೆ ಉಳಿಸಿ',
+      farmExample: 'ಉದಾಹರಣೆ: “ನಾನು ಕೋಲಾರದಲ್ಲಿ 2 ಎಕರೆಯಲ್ಲಿ ಆಲೂಗಡ್ಡೆ ಬೆಳೆಯಲು ಬಯಸುತ್ತೇನೆ.”',
+      farmSaving: 'ನಿಮ್ಮ ಯೋಜನೆ ಮಾಡುತ್ತಿದ್ದೇವೆ…', farmListening: 'ಕೇಳುತ್ತಿದ್ದೇವೆ… ನಿಲ್ಲಿಸಲು ಒತ್ತಿ',
+      farmTranscribing: 'ನಿಮ್ಮ ಮಾತು ಬರೆಯುತ್ತಿದ್ದೇವೆ…', farmError: 'ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      farmChange: 'ಬೆಳೆ ಬದಲಿಸಿ', farmUpcoming: 'ಮುಂದಿನ ಸಣ್ಣ ಕೆಲಸಗಳು',
+      farmDone: 'ಮುಗಿಯಿತು', farmHear: 'ಕೆಲಸ ಕೇಳಿ', farmAllDone: 'ಎಲ್ಲಾ ಕೆಲಸ ಮುಗಿದಿದೆ!',
+      farmAllDoneSub: 'ಚೆನ್ನಾಗಿದೆ. ಮುಂದಿನ ಸಮಯ ಬಂದಾಗ ನೆನಪಿಸುತ್ತೇನೆ.',
+      farmProgress: '{total} ರಲ್ಲಿ {done} ಕೆಲಸ ಮುಗಿದಿದೆ', farmToday: 'ಇಂದು', farmTomorrow: 'ನಾಳೆ',
+      farmAcres: '{n} ಎಕರೆ', farmGrowing: 'ಬೆಳೆಯುತ್ತಿದೆ', farmPlanning: 'ಯೋಜನೆ', farmSownOn: 'ಬಿತ್ತನೆ {date}',
+      farmInDays: '{n} ದಿನದಲ್ಲಿ', farmOverdue: '{n} ದಿನ ತಡ', farmStep: 'ಕೆಲಸ {n} / {total}', farmDueNow: 'ಈಗ ಮಾಡಿ',
+      farmPrepare: 'ಹೊಲ ಸಿದ್ಧಪಡಿಸಿ', farmSowing: '{crop} ಬಿತ್ತಿ', farmWatering: '{crop} ಗೆ ನೀರು ಹಾಕಿ',
+      farmSpraying: '{crop} ಗೆ ಸಿಂಪಡಿಸಿ', farmWeeding: 'ಕಳೆ ತೆಗೆಯಿರಿ', farmFertilizer: 'ಗೊಬ್ಬರ ಹಾಕಿ',
+      farmNotePrepare: 'ಹೊಲ ಸ್ವಚ್ಛಗೊಳಿಸಿ ಕಾಂಪೋಸ್ಟ್ ಸೇರಿಸಿ.', farmNoteSowing: 'ಬೆಳಿಗ್ಗೆ ಬಿತ್ತಿ, ಸಾಲುಗಳ ನಡುವೆ 30 ಸೆಂ.ಮೀ ಇರಿಸಿ.',
+      farmNoteWatering: 'ಬೆಳಿಗ್ಗೆ ಅಥವಾ ಸಂಜೆ ನೀರು ಹಾಕಿ. ಬೇರುಗಳಲ್ಲಿ ನೀರು ನಿಲ್ಲಿಸಬೇಡಿ.',
+      farmNoteSpraying: 'ಒಣ ಮತ್ತು ಶಾಂತ ಹವೆಯಲ್ಲಿ ಬೆಳಿಗ್ಗೆ 6-9 ಗಂಟೆ ಸಿಂಪಡಿಸಿ.',
+      farmNoteWeeding: 'ಗಿಡಗಳ ಸುತ್ತ ಕೈಯಿಂದ ಕಳೆ ತೆಗೆಯಿರಿ.',
+      farmTaskSpeech: '{when}: {task}. {note}',
+      farmBadgeToast: 'ಇಂದು {n} ಕೆಲಸಗಳಿಗೆ ಗಮನ ಬೇಕು.',
+      farmSaveCrop: 'ಬೆಳೆ ಯೋಜನೆ ಉಳಿಸಲಾಗಿದೆ', farmNoCrop: 'ಬೆಳೆ ಅರ್ಥವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಹೇಳಿ.',
+      farmChangeConfirm: 'ಹೊಸ ಬೆಳೆ ಯೋಜನೆ ಪ್ರಾರಂಭಿಸಬೇಕೇ? ಹಳೆಯ ಯೋಜನೆ ಬದಲಾಗುತ್ತದೆ.',
+      farmClose: 'ಮುಚ್ಚಿ', farmNeedVoice: 'ಧ್ವನಿಗೆ ಬ್ಯಾಕೆಂಡ್ ಬೇಕು. ಬರೆದು ಹೇಳಿ.', farmTaskDone: 'ಚೆನ್ನಾಗಿದೆ!'
     },
     ta: {
       brandTag: 'விவசாயிகளின் குரல் நண்பன்', newChat: 'புதிய உரையாடல்',
@@ -107,7 +179,31 @@
       tSpeech: 'குரல்', tCheck: 'நோக்கு சரிபார்ப்பு', tTotal: 'மொத்தம்',
       toastCopied: 'பதில் நகலெடுக்கப்பட்டது', toastCopyFail: 'நகலெடுக்க முடியவில்லை — உரையைத் தேர்ந்தெடுங்கள்.',
       toastNoSpeech: 'குரல் கேட்கவில்லை. மீண்டும் முயற்சிக்கவும் அல்லது எழுதுங்கள்.', toastMicBlocked: 'மைக்ரோஃபோன் தடுக்கப்பட்டது — டெமோ கேள்வி பயன்படுத்தப்படுகிறது.',
-      toastVoiceUnavailable: 'இங்கே குரல் உள்ளீடு இல்லை — டெமோ கேள்வி பயன்படுத்தப்படுகிறது.', toastNoVoice: 'இந்த உலாவியில் குரல் இயக்கம் இல்லை.'
+      toastVoiceUnavailable: 'இங்கே குரல் உள்ளீடு இல்லை — டெமோ கேள்வி பயன்படுத்தப்படுகிறது.', toastNoVoice: 'இந்த உலாவியில் குரல் இயக்கம் இல்லை.',
+      myFarm: 'என் நிலம்', farmKicker: 'என் நிலம்', farmTitle: 'உங்கள் பயிர் திட்டம்',
+      farmSpeakPrompt: 'தட்டி, நீங்கள் என்ன பயிரிடுகிறீர்கள் என்று சொல்லுங்கள்',
+      farmSpeakSub: 'பயிர், நில அளவு, ஊர் சொல்லுங்கள். நான் திட்டம் தயார் செய்கிறேன்.',
+      farmTypePlaceholder: 'அல்லது இங்கே எழுதுங்கள்…', farmSave: 'திட்டத்தை சேமி',
+      farmExample: 'உதாரணம்: “நான் கோலாரில் 2 ஏக்கரில் உருளைக்கிழங்கு பயிரிட விரும்புகிறேன்.”',
+      farmSaving: 'உங்கள் திட்டத்தை தயார் செய்கிறோம்…', farmListening: 'கேட்கிறோம்… நிறுத்தத் தட்டுங்கள்',
+      farmTranscribing: 'உங்கள் பேச்சை எழுத்தாக்குகிறோம்…', farmError: 'சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.',
+      farmChange: 'பயிரை மாற்று', farmUpcoming: 'அடுத்த சிறிய வேலைகள்',
+      farmDone: 'முடிந்தது', farmHear: 'வேலையைக் கேள்', farmAllDone: 'எல்லா வேலைகளும் முடிந்தன!',
+      farmAllDoneSub: 'நல்ல வேலை. அடுத்த நேரம் வரும்போது நினைவூட்டுகிறேன்.',
+      farmProgress: '{total} இல் {done} வேலை முடிந்தது', farmToday: 'இன்று', farmTomorrow: 'நாளை',
+      farmAcres: '{n} ஏக்கர்', farmGrowing: 'வளர்கிறது', farmPlanning: 'திட்டம்', farmSownOn: 'விதைத்தது {date}',
+      farmInDays: '{n} நாட்களில்', farmOverdue: '{n} நாள் தாமதம்', farmStep: 'வேலை {n} / {total}', farmDueNow: 'இப்போது செய்யுங்கள்',
+      farmPrepare: 'நிலத்தை தயார் செய்', farmSowing: '{crop} விதை', farmWatering: '{crop} க்கு தண்ணீர்',
+      farmSpraying: '{crop} தெளி', farmWeeding: 'களை எடு', farmFertilizer: 'உரம் இடு',
+      farmNotePrepare: 'நிலத்தை சுத்தம் செய்து உரம் கலக்கவும்.', farmNoteSowing: 'காலையில் விதைக்கவும், வரிசைகளுக்கு இடையே 30 செ.மீ இடைவெளி விடவும்.',
+      farmNoteWatering: 'காலை அல்லது மாலை தண்ணீர் ஊற்றுங்கள். வேர்களில் தண்ணீர் தேங்காமல் பாருங்கள்.',
+      farmNoteSpraying: 'வறண்ட அமைதியான நேரத்தில் காலை 6-9 மணிக்கு மட்டும் தெளிக்கவும்.',
+      farmNoteWeeding: 'செடிகளைச் சுற்றி கைகளால் களை எடுங்கள்.',
+      farmTaskSpeech: '{when}: {task}. {note}',
+      farmBadgeToast: 'இன்று {n} வேலைகளுக்கு கவனம் தேவை.',
+      farmSaveCrop: 'பயிர் திட்டம் சேமிக்கப்பட்டது', farmNoCrop: 'பயிர் புரியவில்லை. மீண்டும் சொல்லுங்கள்.',
+      farmChangeConfirm: 'புதிய பயிர் திட்டம் தொடங்கவா? பழைய திட்டம் மாற்றப்படும்.',
+      farmClose: 'மூடு', farmNeedVoice: 'குரலுக்கு பின்தளம் தேவை. எழுதுங்கள்.', farmTaskDone: 'நல்ல வேலை!'
     }
   };
 
@@ -235,7 +331,8 @@
     geminiReady: false,
     activeAudio: null,
     activeAudioUrl: null,
-    isProcessing: false
+    isProcessing: false,
+    farmerId: ''
   };
 
   var els = {
@@ -244,7 +341,15 @@
     heroLang: $('#heroLang'), micStatus: $('#micStatus'), micTimer: $('#micTimer'),
     composerMic: $('#composerMic'), soundBtn: $('#soundBtn'),
     themeBtn: $('#themeBtn'), newChatMobile: $('#newChatMobile'), toast: $('#toast'),
-    sendBtn: $('.send-btn')
+    sendBtn: $('.send-btn'),
+    farmBtn: $('#farmBtn'), farmBtnMobile: $('#farmBtnMobile'),
+    farmBadge: $('#farmBadge'), farmBadgeMobile: $('#farmBadgeMobile'),
+    farmOverlay: $('#farmOverlay'), farmSheet: $('#farmSheet'),
+    farmClose: $('#farmClose'), farmMic: $('#farmMic'), farmForm: $('#farmForm'),
+    farmInput: $('#farmInput'), farmStatus: $('#farmStatus'), farmSetup: $('#farmSetup'),
+    farmPlan: $('#farmPlan'), farmPlot: $('#farmPlot'), farmProgressBar: $('#farmProgressBar'),
+    farmProgressText: $('#farmProgressText'), farmTask: $('#farmTask'),
+    farmUpcomingList: $('#farmUpcomingList'), farmChange: $('#farmChange')
   };
 
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -260,6 +365,10 @@
   var mediaRecorder = null;
   var mediaStream = null;
   var recordedChunks = [];
+  var farmData = null;
+  var farmListening = false;
+  var farmBusy = false;
+  var farmNoteTimer = null;
 
   function t(key) { return I18N[state.lang][key] || I18N.en[key] || key; }
 
@@ -318,6 +427,10 @@
     els.soundBtn.setAttribute('aria-label', state.sound ? t('soundOff') : t('soundOn'));
     els.themeBtn.setAttribute('aria-label', t(state.theme === 'dark' ? 'themeLight' : 'themeDark'));
     if (els.newChatMobile) els.newChatMobile.setAttribute('aria-label', t('newChat'));
+    if (els.farmBtnMobile) els.farmBtnMobile.setAttribute('aria-label', t('myFarm'));
+    if (els.farmClose) els.farmClose.setAttribute('aria-label', t('farmClose'));
+    if (els.farmMic) els.farmMic.setAttribute('aria-label', t('farmSpeakPrompt'));
+    if (els.farmInput) els.farmInput.setAttribute('aria-label', t('farmTypePlaceholder'));
   }
 
   function setLanguage(lang) {
@@ -325,6 +438,10 @@
     state.lang = lang;
     safeSet('rm-lang', lang);
     applyI18n();
+    if (farmData) {
+      renderFarm(farmData);
+      if (state.backendOnline) loadFarm(false);
+    }
   }
 
   /* ---------- Voice output ---------- */
@@ -580,7 +697,7 @@
       fetch('/api/ask', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: text, lang: lang })
+        body: JSON.stringify({ question: text, lang: lang, farmer_id: state.farmerId })
       })
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -689,6 +806,27 @@
     }, 1800);
   }
 
+  function transcribeBlob(blob, statusEl, onText) {
+    var form = new FormData();
+    form.append('audio', blob, 'recording.webm');
+    form.append('lang', state.lang);
+    if (statusEl) statusEl.textContent = t('statusStt');
+    fetch('/api/stt', { method: 'POST', body: form })
+      .then(function (res) {
+        if (!res.ok) throw new Error('STT ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (statusEl) statusEl.textContent = '';
+        if (data && data.text) onText(data.text);
+        else toast(t('toastNoSpeech'));
+      })
+      .catch(function () {
+        if (statusEl) statusEl.textContent = '';
+        toast(t('toastNoSpeech'));
+      });
+  }
+
   function startBackendRecording() {
     micAbort = false;
     recordedChunks = [];
@@ -708,25 +846,9 @@
             toast(t('toastNoSpeech'));
             return;
           }
-          var blob = new Blob(chunks, { type: recMime });
-          var form = new FormData();
-          form.append('audio', blob, 'recording.webm');
-          form.append('lang', state.lang);
-          els.micStatus.textContent = t('statusStt');
-          fetch('/api/stt', { method: 'POST', body: form })
-            .then(function (res) {
-              if (!res.ok) throw new Error('STT ' + res.status);
-              return res.json();
-            })
-            .then(function (data) {
-              els.micStatus.textContent = '';
-              if (data && data.text) ask(data.text, null, 'voice');
-              else toast(t('toastNoSpeech'));
-            })
-            .catch(function () {
-              els.micStatus.textContent = '';
-              toast(t('toastNoSpeech'));
-            });
+          transcribeBlob(new Blob(chunks, { type: recMime }), els.micStatus, function (text) {
+            ask(text, null, 'voice');
+          });
         };
 
         // Live transcription during recording using SpeechRecognition
@@ -834,8 +956,386 @@
     } catch (e) { fail(); }
   }
 
+  /* ---------- My Farm ---------- */
+  var TASK_ICONS = {
+    prepare: 'i-seed', sowing: 'i-seed', watering: 'i-drop',
+    spraying: 'i-spray', weeding: 'i-leaf', fertilizer: 'i-leaf'
+  };
+  var TASK_TITLE = {
+    prepare: 'farmPrepare', sowing: 'farmSowing', watering: 'farmWatering',
+    spraying: 'farmSpraying', weeding: 'farmWeeding', fertilizer: 'farmFertilizer'
+  };
+  var TASK_NOTE = {
+    prepare: 'farmNotePrepare', sowing: 'farmNoteSowing', watering: 'farmNoteWatering',
+    spraying: 'farmNoteSpraying', weeding: 'farmNoteWeeding'
+  };
+  var FARM_MOVED = {
+    en: { rain: 'Moved because rain is expected.', wind: 'Moved because strong wind is expected.' },
+    hi: { rain: 'बारिश की संभावना के कारण आगे बढ़ाया।', wind: 'तेज हवा के कारण आगे बढ़ाया।' },
+    kn: { rain: 'ಮಳೆ ಸಾಧ್ಯತೆಯಿಂದ ಮುಂದೂಡಲಾಗಿದೆ.', wind: 'ಗಾಳಿ ಜೋರಾಗಿರುವುದರಿಂದ ಮುಂದೂಡಲಾಗಿದೆ.' },
+    ta: { rain: 'மழை வாய்ப்பால் ஒத்திவைக்கப்பட்டது.', wind: 'காற்று அதிகமாக இருப்பதால் ஒத்திவைக்கப்பட்டது.' }
+  };
+  var FARM_NO_MORE = {
+    en: 'No more tasks right now.',
+    hi: 'अभी और कोई काम नहीं है।',
+    kn: 'ಸದ್ಯಕ್ಕೆ ಇನ್ನಷ್ಟು ಕೆಲಸಗಳಿಲ್ಲ.',
+    ta: 'இப்போது வேறு வேலைகள் இல்லை.'
+  };
+
+  function isoToday() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function parseDay(iso) {
+    var parts = String(iso || '').split('-');
+    if (parts.length !== 3) return null;
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function dayDiff(iso) {
+    var d = parseDay(iso);
+    if (!d) return 0;
+    var now = new Date();
+    now.setHours(0, 0, 0, 0);
+    d.setHours(0, 0, 0, 0);
+    return Math.round((d.getTime() - now.getTime()) / 86400000);
+  }
+
+  function shortDate(iso) {
+    var d = parseDay(iso);
+    if (!d) return iso || '';
+    try {
+      return d.toLocaleDateString(LOCALES[state.lang] || 'en-IN', { day: 'numeric', month: 'short' });
+    } catch (e) { return iso; }
+  }
+
+  function whenLabel(iso) {
+    var diff = dayDiff(iso);
+    if (diff === 0) return t('farmToday');
+    if (diff === 1) return t('farmTomorrow');
+    if (diff > 1) return t('farmInDays').replace('{n}', diff) + ' · ' + shortDate(iso);
+    return t('farmOverdue').replace('{n}', Math.abs(diff));
+  }
+
+  function farmCropName() {
+    var plot = farmData && farmData.plot;
+    return (plot && (plot.crop_name || plot.crop)) || '';
+  }
+
+  function farmArea(plot) {
+    var value = plot && plot.area_acres;
+    if (value == null || value === '') return '';
+    var n = Number(value);
+    if (!isFinite(n)) return '';
+    return t('farmAcres').replace('{n}', String(Math.round(n * 100) / 100));
+  }
+
+  function taskTitle(task) {
+    var key = TASK_TITLE[task && task.kind] || 'farmPrepare';
+    return t(key).replace('{crop}', farmCropName());
+  }
+
+  function taskNote(task) {
+    var detail = String((task && task.detail) || '');
+    var moved = FARM_MOVED[state.lang] || FARM_MOVED.en;
+    if (/rain/i.test(detail) && !/no rain/i.test(detail)) return moved.rain;
+    if (/wind/i.test(detail)) return moved.wind;
+    var key = TASK_NOTE[task && task.kind];
+    return key ? t(key) : detail;
+  }
+
+  function showFarmSetup(show) {
+    if (els.farmSetup) els.farmSetup.hidden = !show;
+    if (els.farmPlan) els.farmPlan.hidden = show;
+  }
+
+  function updateFarmBadges(data) {
+    var n = (data && data.due_count) || 0;
+    [els.farmBadge, els.farmBadgeMobile].forEach(function (badge) {
+      if (!badge) return;
+      if (n > 0) {
+        badge.hidden = false;
+        badge.textContent = n > 9 ? '9+' : String(n);
+      } else {
+        badge.hidden = true;
+      }
+    });
+    if (n > 0) {
+      var today = isoToday();
+      if (safeGet('rm-farm-toast', '') !== today) {
+        safeSet('rm-farm-toast', today);
+        toast(t('farmBadgeToast').replace('{n}', n));
+      }
+    }
+  }
+
+  function renderFarmTask(task, step, total) {
+    var stepText = total ? ' · ' + t('farmStep').replace('{n}', step).replace('{total}', total) : '';
+    var note = taskNote(task);
+    els.farmTask.innerHTML =
+      '<div class="farm-task">' +
+        '<div class="farm-task-top">' +
+          '<div class="farm-task-icon">' + icon(TASK_ICONS[task.kind] || 'i-leaf') + '</div>' +
+          '<div>' +
+            '<div class="farm-task-when">' + esc(whenLabel(task.due_date)) + stepText + '</div>' +
+            '<div class="farm-task-title">' + esc(taskTitle(task)) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<p class="farm-task-note">' + esc(note) + '</p>' +
+        '<div class="farm-task-actions">' +
+          '<button class="farm-done-btn" type="button" data-farm-done="' + esc(task.id) + '">' +
+            icon('i-check-circle') + '<span>' + esc(t('farmDone')) + '</span>' +
+          '</button>' +
+          '<button class="farm-speak-btn" type="button" data-farm-speak="' + esc(task.id) + '" aria-label="' + esc(t('farmHear')) + '">' +
+            icon('i-speaker') +
+          '</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderFarmUpcoming(tasks) {
+    if (!els.farmUpcomingList) return;
+    var items = tasks.slice(0, 3);
+    els.farmUpcomingList.innerHTML = items.map(function (task) {
+      return '<div class="farm-upcoming-item">' +
+        icon(TASK_ICONS[task.kind] || 'i-leaf') +
+        '<b>' + esc(taskTitle(task)) + '</b>' +
+        '<span>' + esc(shortDate(task.due_date)) + '</span>' +
+      '</div>';
+    }).join('') || '<p class="farm-example">' + esc(FARM_NO_MORE[state.lang] || FARM_NO_MORE.en) + '</p>';
+  }
+
+  function renderFarm(data) {
+    if (data) farmData = data;
+    var plot = farmData && farmData.plot;
+    updateFarmBadges(farmData);
+    if (!plot) {
+      showFarmSetup(true);
+      return;
+    }
+    showFarmSetup(false);
+
+    var meta = [];
+    var area = farmArea(plot);
+    if (area) meta.push(esc(area));
+    if (plot.location) meta.push(esc(plot.location));
+    var stage = plot.stage === 'growing' ? t('farmGrowing') : t('farmPlanning');
+    els.farmPlot.innerHTML =
+      '<div class="farm-plot-icon">' + icon('i-sprout') + '</div>' +
+      '<div><h3>' + esc(plot.crop_name || plot.crop || '') + '</h3><p>' + meta.join(' · ') + '</p></div>' +
+      '<div class="farm-plot-when">' + esc(stage) + '<br>' +
+        esc(t('farmSownOn').replace('{date}', shortDate(plot.sowing_date))) + '</div>';
+
+    var tasks = farmData.tasks || [];
+    var pending = tasks.filter(function (task) { return task.status === 'pending'; });
+    var done = tasks.length - pending.length;
+    var pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+    els.farmProgressBar.style.width = pct + '%';
+    els.farmProgressText.textContent = t('farmProgress').replace('{done}', done).replace('{total}', tasks.length);
+
+    var next = farmData.next_task || pending[0] || null;
+    if (next) {
+      var index = 0;
+      for (var i = 0; i < tasks.length; i++) {
+        if (tasks[i].id === next.id) { index = i; break; }
+      }
+      renderFarmTask(next, index + 1, tasks.length);
+    } else {
+      els.farmTask.innerHTML =
+        '<div class="farm-all-done">' +
+          '<div class="farm-task-icon">' + icon('i-check-circle') + '</div>' +
+          '<h3>' + esc(t('farmAllDone')) + '</h3>' +
+          '<p>' + esc(t('farmAllDoneSub')) + '</p>' +
+        '</div>';
+    }
+
+    renderFarmUpcoming(pending.filter(function (task) { return !next || task.id !== next.id; }));
+  }
+
+  function loadFarm(silent) {
+    if (!state.backendOnline || !state.farmerId) return Promise.resolve(null);
+    var url = '/api/farm?farmer_id=' + encodeURIComponent(state.farmerId) + '&lang=' + encodeURIComponent(state.lang);
+    return fetch(url)
+      .then(function (res) {
+        if (!res.ok) throw new Error('farm ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (data && data.ok !== false) {
+          farmData = data;
+          updateFarmBadges(data);
+          if (els.farmSheet && !els.farmSheet.hidden) renderFarm(data);
+        }
+        return data;
+      })
+      .catch(function () { return null; });
+  }
+
+  function setFarmSaving(on) {
+    var btn = els.farmForm ? els.farmForm.querySelector('.farm-save') : null;
+    if (btn) btn.disabled = on;
+    if (els.farmInput) els.farmInput.disabled = on;
+    if (els.farmMic) els.farmMic.disabled = on;
+  }
+
+  function submitFarmPlan(text) {
+    var value = (text || '').trim();
+    if (!value) { if (els.farmInput) els.farmInput.focus(); return; }
+    if (farmBusy) return;
+    farmBusy = true;
+    setFarmSaving(true);
+    if (els.farmStatus) els.farmStatus.textContent = t('farmSaving');
+
+    fetch('/api/farm/plan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: value, lang: state.lang, farmer_id: state.farmerId })
+    })
+      .then(function (res) {
+        return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+      })
+      .then(function (result) {
+        var data = result.data || {};
+        if (!result.ok) throw new Error('farm plan failed');
+        if (data.ok === false) {
+          if (els.farmStatus) els.farmStatus.textContent = data.message || t('farmNoCrop');
+          return;
+        }
+        if (els.farmInput) els.farmInput.value = '';
+        if (els.farmStatus) els.farmStatus.textContent = '';
+        renderFarm(data);
+        toast(t('farmSaveCrop'));
+        if (state.sound && data.summary) speak(data.summary, state.lang, null);
+      })
+      .catch(function () {
+        if (els.farmStatus) els.farmStatus.textContent = t('farmError');
+      })
+      .then(function () {
+        farmBusy = false;
+        setFarmSaving(false);
+      });
+  }
+
+  function completeFarmTask(id) {
+    if (farmBusy) return;
+    farmBusy = true;
+    fetch('/api/farm/tasks/' + encodeURIComponent(id) + '/complete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ farmer_id: state.farmerId, lang: state.lang })
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('farm complete ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        renderFarm(data);
+        toast(data.summary || t('farmTaskDone'));
+        if (state.sound && data.summary) speak(data.summary, state.lang, null);
+      })
+      .catch(function () { toast(t('farmError')); })
+      .then(function () { farmBusy = false; });
+  }
+
+  function speakFarmTask(id, btn) {
+    var task = null;
+    var tasks = (farmData && farmData.tasks) || [];
+    for (var i = 0; i < tasks.length; i++) {
+      if (String(tasks[i].id) === String(id)) { task = tasks[i]; break; }
+    }
+    if (!task) return;
+    var text = t('farmTaskSpeech')
+      .replace('{when}', whenLabel(task.due_date))
+      .replace('{task}', taskTitle(task))
+      .replace('{note}', taskNote(task));
+    speak(text, state.lang, btn || null);
+  }
+
+  function setFarmListening(on) {
+    farmListening = on;
+    if (!els.farmMic) return;
+    els.farmMic.classList.toggle('is-listening', on);
+    var wrap = els.farmMic.parentElement;
+    var label = wrap ? wrap.querySelector('.farm-mic-label') : null;
+    var sub = wrap ? wrap.querySelector('.farm-mic-sub') : null;
+    if (label) label.textContent = on ? t('farmListening') : t('farmSpeakPrompt');
+    if (sub) sub.textContent = on ? '' : t('farmSpeakSub');
+  }
+
+  function stopFarmRecording() {
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      micAbort = true;
+      try { mediaRecorder.stop(); } catch (e) { cleanupRecorder(); }
+    }
+    setFarmListening(false);
+  }
+
+  function startFarmRecording() {
+    if (farmListening) { stopFarmRecording(); return; }
+    if (!(state.backendOnline && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder)) {
+      toast(t('farmNeedVoice'));
+      if (els.farmInput) els.farmInput.focus();
+      return;
+    }
+    stopSpeaking();
+    stopListening();
+    micAbort = false;
+    recordedChunks = [];
+    navigator.mediaDevices.getUserMedia({ audio: true })
+      .then(function (stream) {
+        mediaStream = stream;
+        var mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
+        mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = function (e) {
+          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        };
+        mediaRecorder.onstop = function () {
+          var chunks = recordedChunks.slice();
+          var recMime = (mediaRecorder && mediaRecorder.mimeType) || 'audio/webm';
+          var aborted = micAbort;
+          cleanupRecorder();
+          setFarmListening(false);
+          if (aborted) return;
+          if (!chunks.length) { toast(t('toastNoSpeech')); return; }
+          transcribeBlob(new Blob(chunks, { type: recMime }), els.farmStatus, submitFarmPlan);
+        };
+        mediaRecorder.start();
+        setFarmListening(true);
+      })
+      .catch(function () {
+        cleanupRecorder();
+        setFarmListening(false);
+        toast(t('toastMicBlocked'));
+      });
+  }
+
+  function openFarm() {
+    stopListening();
+    stopSpeaking();
+    if (els.farmOverlay) els.farmOverlay.hidden = false;
+    if (els.farmSheet) els.farmSheet.hidden = false;
+    document.body.classList.add('farm-open');
+    if (els.farmStatus) els.farmStatus.textContent = '';
+    if (farmData) renderFarm(farmData);
+    if (state.backendOnline) loadFarm(false);
+    else if (!farmData) showFarmSetup(true);
+    setTimeout(function () {
+      if (farmData && farmData.plot) { if (els.farmClose) els.farmClose.focus(); }
+      else if (els.farmMic) els.farmMic.focus();
+    }, 60);
+  }
+
+  function closeFarm() {
+    stopFarmRecording();
+    if (els.farmOverlay) els.farmOverlay.hidden = true;
+    if (els.farmSheet) els.farmSheet.hidden = true;
+    document.body.classList.remove('farm-open');
+  }
+
   function hydrateBackend() {
-    fetch('/api/health')
+    return fetch('/api/health')
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (h) {
         if (!h || !h.ok) return;
@@ -889,11 +1389,18 @@
     var browserLang = (navigator.language || 'en').slice(0, 2);
     state.lang = I18N[savedLang] ? savedLang : (I18N[browserLang] ? browserLang : 'en');
     state.sound = safeGet('rm-sound', 'on') !== 'off';
+    state.farmerId = safeGet('rm-farmer-id', '');
+    if (!state.farmerId) {
+      state.farmerId = 'f_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
+      safeSet('rm-farmer-id', state.farmerId);
+    }
     els.soundBtn.setAttribute('aria-pressed', String(state.sound));
     els.langSelect.value = state.lang;
     applyTheme(state.theme);
     applyI18n();
-    hydrateBackend();
+    hydrateBackend().then(function () {
+      if (state.backendOnline) loadFarm(true);
+    });
 
     els.langSelect.addEventListener('change', function (e) { setLanguage(e.target.value); });
 
@@ -913,6 +1420,25 @@
     els.composerMic.addEventListener('click', startListening);
     $('#newChat').addEventListener('click', resetConversation);
     if (els.newChatMobile) els.newChatMobile.addEventListener('click', resetConversation);
+
+    if (els.farmBtn) els.farmBtn.addEventListener('click', openFarm);
+    if (els.farmBtnMobile) els.farmBtnMobile.addEventListener('click', openFarm);
+    if (els.farmClose) els.farmClose.addEventListener('click', closeFarm);
+    if (els.farmOverlay) els.farmOverlay.addEventListener('click', closeFarm);
+    if (els.farmMic) els.farmMic.addEventListener('click', startFarmRecording);
+    if (els.farmChange) {
+      els.farmChange.addEventListener('click', function () {
+        showFarmSetup(true);
+        if (els.farmStatus) els.farmStatus.textContent = '';
+        if (els.farmInput) els.farmInput.focus();
+      });
+    }
+    if (els.farmForm) {
+      els.farmForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitFarmPlan(els.farmInput ? els.farmInput.value : '');
+      });
+    }
 
     els.composer.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -941,6 +1467,21 @@
         return;
       }
 
+      var farmDone = e.target.closest('[data-farm-done]');
+      if (farmDone) {
+        e.preventDefault();
+        completeFarmTask(farmDone.getAttribute('data-farm-done'));
+        return;
+      }
+
+      var farmSpeak = e.target.closest('[data-farm-speak]');
+      if (farmSpeak) {
+        e.preventDefault();
+        if (state.speakingBtn === farmSpeak) { stopSpeaking(); return; }
+        speakFarmTask(farmSpeak.getAttribute('data-farm-speak'), farmSpeak);
+        return;
+      }
+
       var copyBtn = e.target.closest('[data-copy]');
       if (copyBtn) {
         var card = copyBtn.closest('.msg-bot');
@@ -956,7 +1497,9 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        if (state.isProcessing) {
+        if (els.farmSheet && !els.farmSheet.hidden) {
+          closeFarm();
+        } else if (state.isProcessing) {
           stopProcessing();
         } else {
           stopListening();
@@ -967,6 +1510,7 @@
 
     window.addEventListener('pagehide', function () {
       stopListening();
+      stopFarmRecording();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     });
 

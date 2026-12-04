@@ -79,6 +79,13 @@
       <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/></symbol>
       <symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
       <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s-6 6.4-6 11a6 6 0 0 0 12 0c0-4.6-6-11-6-11Z"/></symbol>
+      <symbol id="i-spray" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/><path d="M10 8V5h4v3M16 5h2M18 3h1M19 6h2M8 12h7"/></symbol>
+      <symbol id="i-seed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-6"/><path d="M12 15c-4 0-6-2.2-6-6 3.8 0 6 2.2 6 6ZM12 15c4 0 6-2.2 6-6-3.8 0-6 2.2-6 6Z"/><path d="M7 21h10"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C10 4 5 8 5 14a6 6 0 0 0 6 6c6 0 9-6 9-16Z"/><path d="M5 20c2-6 6-9 11-11"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
     </defs>
   </svg>
 
@@ -92,10 +99,17 @@
         </span>
       </div>
 
-      <button class="new-chat" id="newChat" type="button">
-        <svg class="icon"><use href="#i-plus"/></svg>
-        <span data-i18n="newChat">New conversation</span>
-      </button>
+      <div class="side-nav">
+        <button class="new-chat" id="newChat" type="button">
+          <svg class="icon"><use href="#i-plus"/></svg>
+          <span data-i18n="newChat">New conversation</span>
+        </button>
+        <button class="new-chat farm-btn" id="farmBtn" type="button">
+          <svg class="icon"><use href="#i-sprout"/></svg>
+          <span data-i18n="myFarm">My Farm</span>
+          <span class="farm-badge" id="farmBadge" hidden>0</span>
+        </button>
+      </div>
 
       <div class="side-foot">
         <a class="side-help" href="tel:18001801551">
@@ -123,6 +137,10 @@
         </div>
 
         <div class="top-actions">
+          <button class="icon-btn mobile-farm" id="farmBtnMobile" type="button" aria-label="My Farm">
+            <svg class="icon"><use href="#i-sprout"/></svg>
+            <span class="farm-badge farm-badge-mobile" id="farmBadgeMobile" hidden>0</span>
+          </button>
           <button class="icon-btn mobile-new" id="newChatMobile" type="button" aria-label="New conversation">
             <svg class="icon"><use href="#i-plus"/></svg>
           </button>
@@ -189,6 +207,58 @@
               </main>
     </div>
   </div>
+
+  <div class="farm-overlay" id="farmOverlay" hidden></div>
+  <section class="farm-sheet" id="farmSheet" role="dialog" aria-modal="true" aria-labelledby="farmTitle" hidden>
+    <header class="farm-head">
+      <div>
+        <p class="farm-kicker"><svg class="icon"><use href="#i-sprout"/></svg><span data-i18n="farmKicker">My Farm</span></p>
+        <h2 id="farmTitle" data-i18n="farmTitle">Your crop plan</h2>
+      </div>
+      <button class="icon-btn" id="farmClose" type="button" aria-label="Close">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </header>
+
+    <div class="farm-body">
+      <div class="farm-setup" id="farmSetup">
+        <div class="farm-mic-wrap">
+          <button class="farm-mic" id="farmMic" type="button" aria-label="Speak your crop plan">
+            <svg class="icon mic-icon"><use href="#i-mic"/></svg>
+            <svg class="icon stop-icon" hidden><use href="#i-stop"/></svg>
+          </button>
+          <p class="farm-mic-label" data-i18n="farmSpeakPrompt">Tap and tell me what you are growing</p>
+          <p class="farm-mic-sub" data-i18n="farmSpeakSub">Say the crop, land size and village. I will make the plan.</p>
+        </div>
+        <form class="farm-form" id="farmForm">
+          <input id="farmInput" type="text" autocomplete="off" placeholder="Or type here…" data-i18n-placeholder="farmTypePlaceholder" aria-label="Your crop plan">
+          <button class="farm-save" type="submit">
+            <svg class="icon"><use href="#i-check"/></svg>
+            <span data-i18n="farmSave">Save plan</span>
+          </button>
+        </form>
+        <p class="farm-example" data-i18n="farmExample">Example: “I want to grow potato on 2 acres in Kolar.”</p>
+        <p class="farm-status" id="farmStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="farm-plan" id="farmPlan" hidden>
+        <div class="farm-plot" id="farmPlot"></div>
+        <div class="farm-progress">
+          <div class="farm-progress-bar"><i id="farmProgressBar"></i></div>
+          <span id="farmProgressText"></span>
+        </div>
+        <div id="farmTask" aria-live="polite"></div>
+        <div class="farm-upcoming">
+          <h3 data-i18n="farmUpcoming">Next small tasks</h3>
+          <div id="farmUpcomingList"></div>
+        </div>
+        <button class="farm-change" id="farmChange" type="button">
+          <svg class="icon"><use href="#i-plus"/></svg>
+          <span data-i18n="farmChange">Change crop</span>
+        </button>
+      </div>
+    </div>
+  </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="assets/app.js"></script>

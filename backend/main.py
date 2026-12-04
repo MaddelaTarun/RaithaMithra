@@ -6,13 +6,16 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from backend.config import ROOT_DIR, get_settings
+from backend.farm import advisor as farm_advisor
+from backend.farm import service as farm_service
+from backend.farm import storage as farm_storage
 from backend.rag.store import RagStore
 from backend.services.agent import FarmingAgent
 from backend.services.stt import transcribe_audio
@@ -27,6 +30,7 @@ agent: FarmingAgent | None = None
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     global rag_store, agent
+    farm_storage.init_db()
     rag_store = RagStore()
     agent = FarmingAgent(rag_store=rag_store)
     yield
@@ -45,6 +49,18 @@ app.add_middleware(
 class AskRequest(BaseModel):
     question: str
     lang: str = "en"
+    farmer_id: str = ""
+
+
+class FarmPlanRequest(BaseModel):
+    text: str
+    lang: str = "en"
+    farmer_id: str
+
+
+class FarmCompleteRequest(BaseModel):
+    farmer_id: str
+    lang: str = "en"
 
 
 class TtsRequest(BaseModel):
@@ -62,14 +78,52 @@ async def health() -> dict[str, Any]:
         "data_gov_configured": bool(settings.data_gov_api_key),
         "rag_docs": len(rag_store.docs) if rag_store else 0,
         "rag_embeddings_ready": bool(rag_store and rag_store.embeddings is not None),
+        "farm_reminders": True,
     }
 
 
 @app.post("/api/ask")
 async def api_ask(payload: AskRequest) -> dict[str, Any]:
+    farm_answer = await farm_advisor.answer_farm_question(
+        question=payload.question,
+        lang=payload.lang,
+        farmer_id=payload.farmer_id,
+    )
+    if farm_answer is not None:
+        return farm_answer
     if agent is None:
         raise HTTPException(status_code=503, detail="Agent not initialized")
     return await agent.answer(question=payload.question, lang=payload.lang)
+
+
+@app.post("/api/farm/plan")
+async def api_farm_plan(payload: FarmPlanRequest) -> dict[str, Any]:
+    if not payload.farmer_id.strip():
+        raise HTTPException(status_code=400, detail="farmer_id is required")
+    return await farm_service.create_plan(
+        text=payload.text,
+        lang=payload.lang,
+        farmer_id=payload.farmer_id.strip(),
+    )
+
+
+@app.get("/api/farm")
+async def api_farm(
+    farmer_id: str = Query(..., min_length=1),
+    lang: str = "en",
+) -> dict[str, Any]:
+    return await farm_service.get_plan(farmer_id=farmer_id.strip(), lang=lang)
+
+
+@app.post("/api/farm/tasks/{task_id}/complete")
+async def api_farm_complete(task_id: int, payload: FarmCompleteRequest) -> dict[str, Any]:
+    if not payload.farmer_id.strip():
+        raise HTTPException(status_code=400, detail="farmer_id is required")
+    return await farm_service.complete_task(
+        task_id=task_id,
+        farmer_id=payload.farmer_id.strip(),
+        lang=payload.lang,
+    )
 
 
 @app.post("/api/stt")
