@@ -65,7 +65,7 @@ async def get_weather_forecast(location: str = "Kolar") -> dict[str, Any]:
     """
     loc_query = (location or "Kolar").strip()
     try:
-        async with httpx.AsyncClient(timeout=8.0) as client:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(6.0, connect=2.5)) as client:
             geo_resp = await client.get(
                 GEOCODE_URL,
                 params={"name": loc_query, "count": 5, "language": "en", "format": "json"},

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import html
 import json
 import re
@@ -36,22 +37,28 @@ COMMODITY_ALIASES = {
     "கேழ்வரகு": "Ragi",
     "onion": "Onion",
     "pyaj": "Onion",
+    "pyaaz": "Onion",
     "प्याज": "Onion",
     "ಈರುಳ್ಳಿ": "Onion",
     "வெங்காயம்": "Onion",
     "potato": "Potato",
     "aloo": "Potato",
+    "batata": "Potato",
     "आलू": "Potato",
     "ಆಲೂಗಡ್ಡೆ": "Potato",
     "உருளைக்கிழங்கு": "Potato",
     "maize": "Maize",
     "corn": "Maize",
+    "makka": "Maize",
     "ಮಕ್ಕೆಜೋಳ": "Maize",
+    "ಮೆಕ್ಕೆಜೋಳ": "Maize",
     "मक्का": "Maize",
     "groundnut": "Groundnut",
     "peanut": "Groundnut",
     "ಶೇಂಗಾ": "Groundnut",
+    "ಕಡಲೆಕಾಯಿ": "Groundnut",
     "मूंगफली": "Groundnut",
+    "நிலக்கடலை": "Groundnut",
     "carrot": "Carrot",
     "gajar": "Carrot",
     "गाजर": "Carrot",
@@ -63,10 +70,12 @@ COMMODITY_ALIASES = {
     "முட்டைக்கோஸ்": "Cabbage",
     "beans": "Beans",
     "ಬೀನ್ಸ್": "Beans",
+    "பீன்ஸ்": "Beans",
     "chilli": "Green Chilli",
     "green chilli": "Green Chilli",
     "mirchi": "Green Chilli",
     "मिर्च": "Green Chilli",
+    "ಹಸಿರು ಮೆಣಸಿನಕಾಯಿ": "Green Chilli",
     "ಮೆಣಸಿನಕಾಯಿ": "Green Chilli",
     "மிளகாய்": "Green Chilli",
     "paddy": "Paddy",
@@ -74,6 +83,41 @@ COMMODITY_ALIASES = {
     "धान": "Paddy",
     "ಭತ್ತ": "Paddy",
     "நெல்": "Paddy",
+    "sugarcane": "Sugarcane",
+    "sugar cane": "Sugarcane",
+    "ganna": "Sugarcane",
+    "गन्ना": "Sugarcane",
+    "ಕಬ್ಬು": "Sugarcane",
+    "கரும்பு": "Sugarcane",
+}
+
+MARKET_ALIASES = {
+    "ಕೋಲಾರ": "Kolar",
+    "कोलार": "Kolar",
+    "கோலார்": "Kolar",
+    "ಬೆಂಗಳೂರು": "Bengaluru",
+    "बेंगलुरु": "Bengaluru",
+    "பெங்களூரு": "Bengaluru",
+    "bangalore": "Bengaluru",
+    "ಮೈಸೂರು": "Mysuru",
+    "मैसूर": "Mysuru",
+    "mysore": "Mysuru",
+    "ಮಂಡ್ಯ": "Mandya",
+    "ಹುಬ್ಬಳ್ಳಿ": "Hubballi",
+    "hubli": "Hubballi",
+    "ಚಿತ್ರದುರ್ಗ": "Chitradurga",
+    "नासिक": "Nashik",
+    "ನಾಸಿಕ್": "Nashik",
+}
+
+MARKET_STATES = {
+    "kolar": "karnataka",
+    "bengaluru": "karnataka",
+    "mysuru": "karnataka",
+    "mandya": "karnataka",
+    "hubballi": "karnataka",
+    "chitradurga": "karnataka",
+    "nashik": "maharashtra",
 }
 
 PRICE_ROW_RE = re.compile(
@@ -92,6 +136,13 @@ def _normalize_commodity(name: str) -> str:
     cleaned = (name or "").strip().lower()
     if cleaned in COMMODITY_ALIASES:
         return COMMODITY_ALIASES[cleaned]
+    return (name or "").strip()
+
+
+def _normalize_market(name: str) -> str:
+    cleaned = (name or "").strip().lower()
+    if cleaned in MARKET_ALIASES:
+        return MARKET_ALIASES[cleaned]
     return (name or "").strip()
 
 
@@ -116,20 +167,29 @@ async def _fetch_live_agmarknet(commodity: str, market: str, api_key: str) -> di
         records = resp.json().get("records") or []
         if not records:
             return None
-        r = records[0]
+
+        def _row_from_record(rec: dict[str, Any]) -> dict[str, Any]:
+            return {
+                "commodity": rec.get("commodity", commodity),
+                "market": rec.get("market", market),
+                "state": rec.get("state", ""),
+                "min_price": int(float(rec.get("min_price", 0))),
+                "modal_price": int(float(rec.get("modal_price", 0))),
+                "max_price": int(float(rec.get("max_price", 0))),
+                "unit": "INR/quintal",
+                "date": rec.get("arrival_date", ""),
+            }
+
+        formatted = [_row_from_record(rec) for rec in records]
+        primary = formatted[0]
+        label = primary["market"] if market else "India mandis"
         return {
-            "commodity": r.get("commodity", commodity),
-            "market": r.get("market", market),
-            "state": r.get("state", ""),
-            "min_price": int(float(r.get("min_price", 0))),
-            "modal_price": int(float(r.get("modal_price", 0))),
-            "max_price": int(float(r.get("max_price", 0))),
-            "unit": "INR/quintal",
-            "date": r.get("arrival_date", ""),
+            **primary,
+            "markets": formatted,
             "is_sample": False,
             "source": {
                 "initial": "A",
-                "title": f"Agmarknet — {r.get('market', market)} live prices",
+                "title": f"Agmarknet — {label} live prices",
                 "domain": "agmarknet.gov.in",
                 "url": "https://agmarknet.gov.in/",
                 "tagKey": "sourceOfficial",
@@ -146,10 +206,13 @@ async def _fetch_web_mandi(commodity: str, market: str) -> dict[str, Any] | None
 
     candidate_urls: list[str] = []
     if mkt_slug:
-        candidate_urls.append(f"{COMMODITY_ONLINE_BASE}/{comm_slug}/karnataka/{mkt_slug}")
+        state_slug = MARKET_STATES.get(mkt_slug)
+        if state_slug:
+            candidate_urls.append(f"{COMMODITY_ONLINE_BASE}/{comm_slug}/{state_slug}/{mkt_slug}")
     candidate_urls.append(f"{COMMODITY_ONLINE_BASE}/{comm_slug}")
 
-    async with httpx.AsyncClient(headers=BROWSER_HEADERS, follow_redirects=True, timeout=6.0) as client:
+    timeout = httpx.Timeout(3.5, connect=1.5)
+    async with httpx.AsyncClient(headers=BROWSER_HEADERS, follow_redirects=True, timeout=timeout) as client:
         for url in candidate_urls:
             try:
                 resp = await client.get(url)
@@ -166,6 +229,8 @@ async def _fetch_web_mandi(commodity: str, market: str) -> dict[str, Any] | None
                     if not m:
                         continue
                     row_market = m.group("market").strip()
+                    if "(" in row_market and ")" not in row_market:
+                        row_market = row_market.split("(", 1)[0].strip()
                     parsed_rows.append(
                         {
                             "commodity": commodity.title(),
@@ -194,8 +259,35 @@ async def _fetch_web_mandi(commodity: str, market: str) -> dict[str, Any] | None
                     mkt_lower = market.lower()
                     matched = [r for r in parsed_rows if mkt_lower in r["market"].lower()]
                     if matched:
-                        return matched[0]
-                return parsed_rows[0]
+                        return {**matched[0], "markets": matched[:3]}
+                    # Specific market was requested; never return a different market row as a substitute.
+                    continue
+
+                # No market specified: return up to 5 distinct available markets.
+                seen_markets: set[str] = set()
+                distinct: list[dict[str, Any]] = []
+                for row in parsed_rows:
+                    mk = row["market"].lower()
+                    if mk not in seen_markets:
+                        seen_markets.add(mk)
+                        distinct.append(row)
+                    if len(distinct) >= 5:
+                        break
+                first = distinct[0]
+                return {
+                    **first,
+                    "markets": [
+                        {k: r[k] for k in ("commodity", "market", "variety", "min_price", "modal_price", "max_price", "unit", "date")}
+                        for r in distinct
+                    ],
+                    "source": {
+                        "initial": "C",
+                        "title": f"CommodityOnline — {commodity.title()} prices",
+                        "domain": "commodityonline.com",
+                        "url": str(resp.url),
+                        "tagKey": "sourceOfficial",
+                    },
+                }
             except Exception:
                 continue
     return None
@@ -251,25 +343,72 @@ async def _fetch_gemini_web_search(commodity: str, market: str, api_key: str, mo
         return None
 
 
-def list_sample_mandi(market: str = "Kolar", limit: int = 3) -> list[dict[str, Any]]:
+def list_sample_mandi(market: str = "", limit: int = 3) -> list[dict[str, Any]]:
     """Return sample mandi rows for UI context rail."""
     settings = get_settings()
     rows = _load_sample_data(settings.data_dir)
     if market:
         matched = [r for r in rows if market.lower() in r["market"].lower()]
-        if matched:
-            return matched[:limit]
+        return matched[:limit]
     return rows[:limit]
 
 
-async def get_mandi_price(commodity: str = "Tomato", market: str = "Kolar") -> dict[str, Any]:
-    """Fetch live mandi prices strictly from the internet (Agmarknet API -> live web fetch -> Gemini web search).
+def _lookup_sample_mandi(norm_commodity: str, clean_market: str, data_dir: Path) -> dict[str, Any] | None:
+    """Lookup commodity/market in curated sample mandi JSON as offline/rate-limit fallback.
 
-    Never uses hardcoded price data and never raises; returns {"error": ...} if unavailable.
+    When clean_market is specified, strictly respects that market (never substitutes a different market).
+    When clean_market is empty, returns prices across all available markets for that commodity.
+    """
+    rows = _load_sample_data(data_dir)
+    comm_lower = norm_commodity.lower()
+    mkt_lower = clean_market.lower()
+
+    matches = [
+        r
+        for r in rows
+        if comm_lower == r["commodity"].lower()
+        and (not mkt_lower or mkt_lower in r["market"].lower())
+    ]
+    if not matches:
+        matches = [
+            r
+            for r in rows
+            if comm_lower in r["commodity"].lower()
+            and (not mkt_lower or mkt_lower in r["market"].lower())
+        ]
+    if not matches:
+        return None
+
+    row = matches[0]
+    title_market = row["market"] if clean_market else f"{norm_commodity} across markets"
+    return {
+        **row,
+        "markets": matches,
+        "is_sample": True,
+        "note": "Sample reference data (live mandi feed unavailable).",
+        "source": {
+            "initial": "A",
+            "title": f"Agmarknet — {title_market} APMC prices (sample)",
+            "domain": "agmarknet.gov.in",
+            "url": "https://agmarknet.gov.in/",
+            "tagKey": "sourceSample",
+        },
+    }
+
+
+async def get_mandi_price(
+    commodity: str = "Tomato",
+    market: str = "",
+    allow_sample_fallback: bool = True,
+) -> dict[str, Any]:
+    """Fetch live mandi prices first (Agmarknet API -> live web fetch -> Gemini web search),
+    falling back to curated sample JSON when live feeds are unavailable.
+
+    Never raises; returns {"error": ...} if the commodity is unknown or unavailable.
     """
     settings = get_settings()
     norm_commodity = _normalize_commodity(commodity)
-    clean_market = (market or "").strip()
+    clean_market = _normalize_market(market)
 
     if not norm_commodity:
         return {"error": "Please specify a crop or commodity name."}
@@ -283,7 +422,13 @@ async def get_mandi_price(commodity: str = "Tomato", market: str = "Kolar") -> d
             except Exception:
                 pass
 
-        web_live = await _fetch_web_mandi(norm_commodity, clean_market)
+        web_live = None
+        try:
+            web_live = await asyncio.wait_for(
+                _fetch_web_mandi(norm_commodity, clean_market), timeout=3.0
+            )
+        except Exception:
+            web_live = None
         if web_live:
             return web_live
 
@@ -293,8 +438,13 @@ async def get_mandi_price(commodity: str = "Tomato", market: str = "Kolar") -> d
         if search_live:
             return search_live
 
+        if allow_sample_fallback:
+            sample = _lookup_sample_mandi(norm_commodity, clean_market, settings.data_dir)
+            if sample:
+                return sample
+
         return {
-            "error": f"Could not fetch live online mandi price for '{commodity}' in '{market or 'India'}'."
+            "error": f"Could not fetch mandi price for '{commodity}' in '{market or 'India'}'."
         }
     except Exception as exc:
         return {"error": f"Live mandi lookup failed: {exc}"}

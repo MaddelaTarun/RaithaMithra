@@ -10,7 +10,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -22,6 +22,7 @@ from backend.farm import service as farm_service
 from backend.farm import storage as farm_storage
 from backend.rag.store import RagStore
 from backend.services.agent import FarmingAgent
+from backend.services.exotel_voicebot import handle_exotel_voicebot
 from backend.services.stt import transcribe_audio
 from backend.services.tts import synthesize_speech
 from backend.tools.mandi import list_sample_mandi
@@ -263,8 +264,18 @@ async def api_weather(location: str = "Kolar") -> dict[str, Any]:
 
 
 @app.get("/api/mandi")
-async def api_mandi(market: str = "Kolar") -> dict[str, Any]:
-    return {"market": market, "items": list_sample_mandi(market=market)}
+async def api_mandi(market: str = "") -> dict[str, Any]:
+    return {"market": market or "all", "items": list_sample_mandi(market=market)}
+
+
+@app.websocket("/api/exotel/voicebot")
+async def api_exotel_voicebot(websocket: WebSocket) -> None:
+    await handle_exotel_voicebot(
+        websocket=websocket,
+        agent=agent,
+        transcribe_fn=transcribe_audio,
+        synthesize_fn=synthesize_speech,
+    )
 
 
 assets_dir = Path(ROOT_DIR) / "assets"
