@@ -247,10 +247,33 @@
           <div class="farm-progress-bar"><i id="farmProgressBar"></i></div>
           <span id="farmProgressText"></span>
         </div>
+        <div class="farm-due" id="farmDue" hidden>
+          <span class="farm-due-icon"><svg class="icon"><use href="#i-bell"/></svg></span>
+          <p id="farmDueText"></p>
+          <button class="farm-remind" id="farmRemind" type="button" data-i18n="farmRemind">Remind me</button>
+        </div>
         <div id="farmTask" aria-live="polite"></div>
         <div class="farm-upcoming">
           <h3 data-i18n="farmUpcoming">Next small tasks</h3>
           <div id="farmUpcomingList"></div>
+        </div>
+        <div class="farm-chat" id="farmChat">
+          <h3 data-i18n="farmChatTitle">Ask about your crop</h3>
+          <p class="farm-chat-hint" data-i18n="farmChatHint">Answers use your plot and today weather.</p>
+          <div class="farm-chat-log" id="farmChatLog" aria-live="polite"></div>
+          <div class="farm-chat-chips" id="farmChatChips">
+            <button type="button" data-farm-q="water" data-i18n="farmChipWater">Water?</button>
+            <button type="button" data-farm-q="spray" data-i18n="farmChipSpray">Spray?</button>
+            <button type="button" data-farm-q="sow" data-i18n="farmChipSow">Sowing?</button>
+            <button type="button" data-farm-q="farm" data-i18n="farmChipFarm">My farm?</button>
+          </div>
+          <form class="farm-chat-form" id="farmChatForm">
+            <input id="farmChatInput" type="text" autocomplete="off" placeholder="Ask about watering, spraying, pests…" data-i18n-placeholder="farmChatPlaceholder" aria-label="Ask about your crop"/>
+            <button type="submit" class="farm-chat-send">
+              <svg class="icon"><use href="#i-send"/></svg>
+              <span data-i18n="farmChatSend">Ask</span>
+            </button>
+          </form>
         </div>
         <button class="farm-change" id="farmChange" type="button">
           <svg class="icon"><use href="#i-plus"/></svg>

@@ -211,6 +211,42 @@ def _response(
     }
 
 
+def plot_context(farmer_id: str, lang: str = "en") -> str:
+    """Small factual summary of the saved plot, for general crop questions."""
+    if not farmer_id:
+        return ""
+    plot = storage.get_farm(farmer_id)
+    if not plot:
+        return ""
+    crop_key = plot.get("crop_key") or plot.get("crop") or ""
+    crop_name = _crop_name(crop_key, lang) if crop_key else ""
+    bits: list[str] = []
+    if crop_name:
+        bits.append(f"crop: {crop_name}")
+    area = plot.get("area_acres")
+    if area:
+        try:
+            bits.append(f"area: {float(area):g} acres")
+        except (TypeError, ValueError):
+            pass
+    if plot.get("location"):
+        bits.append(f"village/town: {plot['location']}")
+    if plot.get("stage"):
+        bits.append(f"stage: {plot['stage']}")
+    if plot.get("sowing_date"):
+        bits.append(f"sowing date: {plot['sowing_date']}")
+    if not bits:
+        return ""
+    return "The farmer's registered plot — " + "; ".join(bits) + "."
+
+
+def enrich_with_plot(question: str, farmer_id: str, lang: str = "en") -> str:
+    context = plot_context(farmer_id, lang)
+    if not context:
+        return question
+    return context + "\n\nFarmer's question: " + question
+
+
 async def answer_farm_question(
     question: str,
     lang: str = "en",

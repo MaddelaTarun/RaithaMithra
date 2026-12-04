@@ -14,7 +14,7 @@ from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFi
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, field_validator
 
 from backend.config import ROOT_DIR, get_settings
 from backend.farm import advisor as farm_advisor
@@ -103,8 +103,9 @@ class AskRequest(BaseModel):
     farmer_id: str = Field(default="", max_length=100)
     farm_context: bool = Field(default=False)
     
-    @validator('question')
-    def sanitize_question(cls, v):
+    @field_validator('question')
+    @classmethod
+    def sanitize_question(cls, v: str) -> str:
         clean = v.strip()
         if not clean:
             raise ValueError('Question cannot be empty')

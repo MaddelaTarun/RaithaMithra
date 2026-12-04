@@ -139,6 +139,42 @@ def complete_task(task_id: int, farmer_id: str) -> bool:
     return cursor.rowcount > 0
 
 
+def set_plot_stage(farmer_id: str, stage: str, sowing_date: str) -> None:
+    """Update the growing stage and the real sowing date after sowing is done."""
+    init_db()
+    with _connect() as conn:
+        conn.execute(
+            "UPDATE farm_plots SET stage = ?, sowing_date = ? WHERE farmer_id = ?",
+            (stage, sowing_date, farmer_id),
+        )
+
+
+def replace_pending_tasks(farmer_id: str, plot_id: int, tasks: list[dict[str, Any]]) -> None:
+    """Drop only pending tasks and insert a fresh set, keeping done history."""
+    init_db()
+    with _connect() as conn:
+        conn.execute(
+            "DELETE FROM farm_tasks WHERE farmer_id = ? AND status = 'pending'",
+            (farmer_id,),
+        )
+        for task in tasks:
+            conn.execute(
+                """
+                INSERT INTO farm_tasks
+                    (plot_id, farmer_id, kind, due_date, status, detail, created_at)
+                VALUES (?, ?, ?, ?, 'pending', ?, ?)
+                """,
+                (
+                    plot_id,
+                    farmer_id,
+                    task["kind"],
+                    task["due_date"],
+                    task.get("detail", ""),
+                    _now(),
+                ),
+            )
+
+
 def move_task(task_id: int, due_date: str, detail: str | None = None) -> None:
     init_db()
     with _connect() as conn:

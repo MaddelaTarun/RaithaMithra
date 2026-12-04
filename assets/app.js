@@ -44,8 +44,10 @@
       farmDone: 'Done', farmHear: 'Hear task', farmAllDone: 'All tasks done!',
       farmAllDoneSub: 'Great work. I will remind you when the next window comes.',
       farmProgress: '{done} of {total} tasks done', farmToday: 'Today', farmTomorrow: 'Tomorrow',
-      farmAcres: '{n} acres', farmGrowing: 'Growing', farmPlanning: 'Planning', farmSownOn: 'Sown {date}',
-      farmInDays: 'In {n} days', farmOverdue: '{n} days late', farmStep: 'Task {n} of {total}', farmDueNow: 'Do this now',
+      farmAcres: '{n} acres', farmGrowing: 'Growing', farmPlanning: 'Planning', farmSownOn: 'Sown on {date}',
+      farmPlannedSowing: 'Sowing on {date}',
+      farmInDays: 'In {n} days', farmOverdue: 'Was due {n} day(s) ago', farmStep: 'Task {n} of {total}', farmDueNow: 'Do this now',
+      farmLater: 'Later',
       farmPrepare: 'Prepare the field', farmSowing: 'Sow {crop}', farmWatering: 'Water {crop}',
       farmSpraying: 'Spray {crop}', farmWeeding: 'Remove weeds', farmFertilizer: 'Add fertilizer',
       farmNotePrepare: 'Clear the field and mix compost.', farmNoteSowing: 'Sow in the morning with 30 cm between rows.',
@@ -94,7 +96,9 @@
       farmAllDoneSub: 'बहुत बढ़िया। अगला समय आने पर मैं याद दिलाऊंगा।',
       farmProgress: '{total} में से {done} काम पूरे', farmToday: 'आज', farmTomorrow: 'कल',
       farmAcres: '{n} एकड़', farmGrowing: 'बढ़ रहा है', farmPlanning: 'योजना', farmSownOn: 'बोया {date}',
-      farmInDays: '{n} दिन में', farmOverdue: '{n} दिन देर', farmStep: 'काम {n} / {total}', farmDueNow: 'अब करें',
+      farmPlannedSowing: 'बोना {date}',
+      farmInDays: '{n} दिन में', farmOverdue: '{n} दिन पहले करना था', farmStep: 'काम {n} / {total}', farmDueNow: 'अब करें',
+      farmLater: 'बाद में',
       farmPrepare: 'खेत तैयार करें', farmSowing: '{crop} बोएं', farmWatering: '{crop} को पानी दें',
       farmSpraying: '{crop} पर छिड़काव करें', farmWeeding: 'खरपतवार निकालें', farmFertilizer: 'खाद डालें',
       farmNotePrepare: 'खेत साफ करें और कंपोस्ट मिलाएं।', farmNoteSowing: 'सुबह बोएं, पंक्तियों में 30 सेमी दूरी रखें।',
@@ -143,7 +147,9 @@
       farmAllDoneSub: 'ಚೆನ್ನಾಗಿದೆ. ಮುಂದಿನ ಸಮಯ ಬಂದಾಗ ನೆನಪಿಸುತ್ತೇನೆ.',
       farmProgress: '{total} ರಲ್ಲಿ {done} ಕೆಲಸ ಮುಗಿದಿದೆ', farmToday: 'ಇಂದು', farmTomorrow: 'ನಾಳೆ',
       farmAcres: '{n} ಎಕರೆ', farmGrowing: 'ಬೆಳೆಯುತ್ತಿದೆ', farmPlanning: 'ಯೋಜನೆ', farmSownOn: 'ಬಿತ್ತನೆ {date}',
-      farmInDays: '{n} ದಿನದಲ್ಲಿ', farmOverdue: '{n} ದಿನ ತಡ', farmStep: 'ಕೆಲಸ {n} / {total}', farmDueNow: 'ಈಗ ಮಾಡಿ',
+      farmPlannedSowing: 'ಬಿತ್ತನೆ {date}',
+      farmInDays: '{n} ದಿನದಲ್ಲಿ', farmOverdue: '{n} ದಿನಗಳ ಹಿಂದೆ ಮಾಡಬೇಕಿತ್ತು', farmStep: 'ಕೆಲಸ {n} / {total}', farmDueNow: 'ಈಗ ಮಾಡಿ',
+      farmLater: 'ನಂತರ',
       farmPrepare: 'ಹೊಲ ಸಿದ್ಧಪಡಿಸಿ', farmSowing: '{crop} ಬಿತ್ತಿ', farmWatering: '{crop} ಗೆ ನೀರು ಹಾಕಿ',
       farmSpraying: '{crop} ಗೆ ಸಿಂಪಡಿಸಿ', farmWeeding: 'ಕಳೆ ತೆಗೆಯಿರಿ', farmFertilizer: 'ಗೊಬ್ಬರ ಹಾಕಿ',
       farmNotePrepare: 'ಹೊಲ ಸ್ವಚ್ಛಗೊಳಿಸಿ ಕಾಂಪೋಸ್ಟ್ ಸೇರಿಸಿ.', farmNoteSowing: 'ಬೆಳಿಗ್ಗೆ ಬಿತ್ತಿ, ಸಾಲುಗಳ ನಡುವೆ 30 ಸೆಂ.ಮೀ ಇರಿಸಿ.',
@@ -192,7 +198,9 @@
       farmAllDoneSub: 'நல்ல வேலை. அடுத்த நேரம் வரும்போது நினைவூட்டுகிறேன்.',
       farmProgress: '{total} இல் {done} வேலை முடிந்தது', farmToday: 'இன்று', farmTomorrow: 'நாளை',
       farmAcres: '{n} ஏக்கர்', farmGrowing: 'வளர்கிறது', farmPlanning: 'திட்டம்', farmSownOn: 'விதைத்தது {date}',
-      farmInDays: '{n} நாட்களில்', farmOverdue: '{n} நாள் தாமதம்', farmStep: 'வேலை {n} / {total}', farmDueNow: 'இப்போது செய்யுங்கள்',
+      farmPlannedSowing: 'விதைப்பு {date}',
+      farmInDays: '{n} நாட்களில்', farmOverdue: '{n} நாட்களுக்கு முன்பே செய்ய வேண்டும்', farmStep: 'வேலை {n} / {total}', farmDueNow: 'இப்போது செய்யுங்கள்',
+      farmLater: 'பிறகு',
       farmPrepare: 'நிலத்தை தயார் செய்', farmSowing: '{crop} விதை', farmWatering: '{crop} க்கு தண்ணீர்',
       farmSpraying: '{crop} தெளி', farmWeeding: 'களை எடு', farmFertilizer: 'உரம் இடு',
       farmNotePrepare: 'நிலத்தை சுத்தம் செய்து உரம் கலக்கவும்.', farmNoteSowing: 'காலையில் விதைக்கவும், வரிசைகளுக்கு இடையே 30 செ.மீ இடைவெளி விடவும்.',
@@ -206,6 +214,93 @@
       farmClose: 'மூடு', farmNeedVoice: 'குரலுக்கு பின்தளம் தேவை. எழுதுங்கள்.', farmTaskDone: 'நல்ல வேலை!'
     }
   };
+
+  var FARM_EXTRA = {
+    en: {
+      farmDueText: '{n} task(s) need attention today.',
+      farmRemind: 'Remind me',
+      farmNotifyTitle: 'RaithaMithra farm reminder',
+      farmNotifyBody: '{n} task(s) need attention today. Next: {task}.',
+      farmNotifyOn: 'Reminders are on.',
+      farmNotifyBlocked: 'Notifications are blocked. Allow them in browser settings.',
+      farmNotifyUnsupported: 'This browser cannot show reminders.',
+      farmChatTitle: 'Ask about your crop',
+      farmChatHint: 'Answers use your plot and today weather.',
+      farmChatPlaceholder: 'Ask about watering, spraying, pests…',
+      farmChatSend: 'Ask',
+      farmChatThinking: 'Thinking…',
+      farmChatError: 'Could not get an answer. Please try again.',
+      farmChipWater: 'Water?', farmChipSpray: 'Spray?', farmChipSow: 'Sowing?', farmChipFarm: 'My farm?',
+      farmAskWater: 'Should I water my crop today?',
+      farmAskSpray: 'Should I spray today?',
+      farmAskSow: 'When should I sow?',
+      farmAskFarm: 'Show my farm'
+    },
+    hi: {
+      farmDueText: 'आज {n} काम ध्यान देने योग्य हैं।',
+      farmRemind: 'याद दिलाएं',
+      farmNotifyTitle: 'RaithaMithra खेत याददाश्त',
+      farmNotifyBody: 'आज {n} काम ध्यान देने योग्य हैं। अगला: {task}।',
+      farmNotifyOn: 'याददाश्त चालू है।',
+      farmNotifyBlocked: 'सूचनाएं बंद हैं। ब्राउज़र सेटिंग में अनुमति दें।',
+      farmNotifyUnsupported: 'यह ब्राउज़र याददाश्त नहीं दिखा सकता।',
+      farmChatTitle: 'अपनी फसल के बारे में पूछें',
+      farmChatHint: 'जवाब आपके खेत और आज के मौसम से बनते हैं।',
+      farmChatPlaceholder: 'पानी, छिड़काव, कीट के बारे में पूछें…',
+      farmChatSend: 'पूछें',
+      farmChatThinking: 'सोच रहे हैं…',
+      farmChatError: 'जवाब नहीं मिला। फिर कोशिश करें।',
+      farmChipWater: 'पानी?', farmChipSpray: 'छिड़काव?', farmChipSow: 'बुवाई?', farmChipFarm: 'मेरा खेत?',
+      farmAskWater: 'क्या आज मेरी फसल को पानी दें?',
+      farmAskSpray: 'क्या आज छिड़काव करें?',
+      farmAskSow: 'बुवाई कब करें?',
+      farmAskFarm: 'मेरा खेत दिखाएं'
+    },
+    kn: {
+      farmDueText: 'ಇಂದು {n} ಕೆಲಸಗಳಿಗೆ ಗಮನ ಬೇಕು.',
+      farmRemind: 'ನೆನಪಿಸಿ',
+      farmNotifyTitle: 'RaithaMithra ಹೊಲ ನೆನಪು',
+      farmNotifyBody: 'ಇಂದು {n} ಕೆಲಸಗಳಿಗೆ ಗಮನ ಬೇಕು. ಮುಂದಿನದು: {task}.',
+      farmNotifyOn: 'ನೆನಪುಗಳು ಆನ್ ಆಗಿವೆ.',
+      farmNotifyBlocked: 'ಅಧಿಸೂಚನೆಗಳು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಅನುಮತಿ ಕೊಡಿ.',
+      farmNotifyUnsupported: 'ಈ ಬ್ರೌಸರ್ ನೆನಪು ತೋರಿಸಲಾರದು.',
+      farmChatTitle: 'ನಿಮ್ಮ ಬೆಳೆ ಬಗ್ಗೆ ಕೇಳಿ',
+      farmChatHint: 'ಉತ್ತರಗಳು ನಿಮ್ಮ ಹೊಲ ಮತ್ತು ಇಂದಿನ ಹವಾಮಾನದ ಮೇಲೆ ಆಧಾರಿತ.',
+      farmChatPlaceholder: 'ನೀರು, ಸಿಂಪಡಣೆ, ಕೀಟಗಳ ಬಗ್ಗೆ ಕೇಳಿ…',
+      farmChatSend: 'ಕೇಳಿ',
+      farmChatThinking: 'ಯೋಚಿಸುತ್ತಿದ್ದೇವೆ…',
+      farmChatError: 'ಉತ್ತರ ಸಿಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      farmChipWater: 'ನೀರು?', farmChipSpray: 'ಸಿಂಪಡಣೆ?', farmChipSow: 'ಬಿತ್ತನೆ?', farmChipFarm: 'ನನ್ನ ಹೊಲ?',
+      farmAskWater: 'ಇಂದು ನನ್ನ ಬೆಳೆಗೆ ನೀರು ಹಾಕಬೇಕೇ?',
+      farmAskSpray: 'ಇಂದು ಸಿಂಪಡಿಸಬೇಕೇ?',
+      farmAskSow: 'ಬಿತ್ತನೆ ಯಾವಾಗ?',
+      farmAskFarm: 'ನನ್ನ ಹೊಲ ತೋರಿಸಿ'
+    },
+    ta: {
+      farmDueText: 'இன்று {n} வேலைகளுக்கு கவனம் தேவை.',
+      farmRemind: 'நினைவூட்டு',
+      farmNotifyTitle: 'RaithaMithra நில நினைவூட்டல்',
+      farmNotifyBody: 'இன்று {n} வேலைகளுக்கு கவனம் தேவை. அடுத்தது: {task}.',
+      farmNotifyOn: 'நினைவூட்டல்கள் இயக்கப்பட்டுள்ளன.',
+      farmNotifyBlocked: 'அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. உலாவி அமைப்புகளில் அனுமதிக்கவும்.',
+      farmNotifyUnsupported: 'இந்த உலாவியால் நினைவூட்டல் காட்ட முடியாது.',
+      farmChatTitle: 'உங்கள் பயிர் பற்றி கேளுங்கள்',
+      farmChatHint: 'பதில்கள் உங்கள் நிலம் மற்றும் இன்றைய வானிலையை அடிப்படையாகக் கொண்டவை.',
+      farmChatPlaceholder: 'நீர், தெளிப்பு, பூச்சிகள் பற்றி கேளுங்கள்…',
+      farmChatSend: 'கேள்',
+      farmChatThinking: 'யோசிக்கிறோம்…',
+      farmChatError: 'பதில் கிடைக்கவில்லை. மீண்டும் முயற்சிக்கவும்.',
+      farmChipWater: 'நீர்?', farmChipSpray: 'தெளிப்பு?', farmChipSow: 'விதைப்பு?', farmChipFarm: 'என் நிலம்?',
+      farmAskWater: 'இன்று என் பயிருக்கு தண்ணீர் ஊற்றலாமா?',
+      farmAskSpray: 'இன்று தெளிக்கலாமா?',
+      farmAskSow: 'எப்போது விதைக்க வேண்டும்?',
+      farmAskFarm: 'என் நிலத்தை காட்டு'
+    }
+  };
+  Object.keys(FARM_EXTRA).forEach(function (lang) {
+    if (!I18N[lang]) return;
+    Object.keys(FARM_EXTRA[lang]).forEach(function (key) { I18N[lang][key] = FARM_EXTRA[lang][key]; });
+  });
 
   var QA = {
     weather: {
@@ -349,7 +444,10 @@
     farmInput: $('#farmInput'), farmStatus: $('#farmStatus'), farmSetup: $('#farmSetup'),
     farmPlan: $('#farmPlan'), farmPlot: $('#farmPlot'), farmProgressBar: $('#farmProgressBar'),
     farmProgressText: $('#farmProgressText'), farmTask: $('#farmTask'),
-    farmUpcomingList: $('#farmUpcomingList'), farmChange: $('#farmChange')
+    farmUpcomingList: $('#farmUpcomingList'), farmChange: $('#farmChange'),
+    farmDue: $('#farmDue'), farmDueText: $('#farmDueText'), farmRemind: $('#farmRemind'),
+    farmChatLog: $('#farmChatLog'), farmChatForm: $('#farmChatForm'),
+    farmChatInput: $('#farmChatInput'), farmChatChips: $('#farmChatChips')
   };
 
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -359,6 +457,8 @@
   var micTicker = null;
   var micStarted = 0;
   var sampleIdx = 0;
+  var swRegistration = null;
+  var farmChatBusy = false;
   var toastTimer = null;
   var micAbort = false;
   var speakSeq = 0;
@@ -1015,6 +1115,7 @@
     var diff = dayDiff(iso);
     if (diff === 0) return t('farmToday');
     if (diff === 1) return t('farmTomorrow');
+    if (diff > 14) return shortDate(iso);
     if (diff > 1) return t('farmInDays').replace('{n}', diff) + ' · ' + shortDate(iso);
     return t('farmOverdue').replace('{n}', Math.abs(diff));
   }
@@ -1088,6 +1189,9 @@
           '<button class="farm-done-btn" type="button" data-farm-done="' + esc(task.id) + '">' +
             icon('i-check-circle') + '<span>' + esc(t('farmDone')) + '</span>' +
           '</button>' +
+          '<button class="farm-later-btn" type="button" data-farm-later="' + esc(task.id) + '">' +
+            icon('i-clock') + '<span>' + esc(t('farmLater')) + '</span>' +
+          '</button>' +
           '<button class="farm-speak-btn" type="button" data-farm-speak="' + esc(task.id) + '" aria-label="' + esc(t('farmHear')) + '">' +
             icon('i-speaker') +
           '</button>' +
@@ -1126,7 +1230,7 @@
       '<div class="farm-plot-icon">' + icon('i-sprout') + '</div>' +
       '<div><h3>' + esc(plot.crop_name || plot.crop || '') + '</h3><p>' + meta.join(' · ') + '</p></div>' +
       '<div class="farm-plot-when">' + esc(stage) + '<br>' +
-        esc(t('farmSownOn').replace('{date}', shortDate(plot.sowing_date))) + '</div>';
+        esc((plot.stage === 'growing' ? t('farmSownOn') : t('farmPlannedSowing')).replace('{date}', shortDate(plot.sowing_date))) + '</div>';
 
     var tasks = farmData.tasks || [];
     var pending = tasks.filter(function (task) { return task.status === 'pending'; });
@@ -1134,6 +1238,12 @@
     var pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
     els.farmProgressBar.style.width = pct + '%';
     els.farmProgressText.textContent = t('farmProgress').replace('{done}', done).replace('{total}', tasks.length);
+
+    var due = farmData.due_count || 0;
+    if (els.farmDue) els.farmDue.hidden = due === 0;
+    if (els.farmDueText && due) {
+      els.farmDueText.textContent = t('farmDueText').replace('{n}', due);
+    }
 
     var next = farmData.next_task || pending[0] || null;
     if (next) {
@@ -1154,6 +1264,127 @@
     renderFarmUpcoming(pending.filter(function (task) { return !next || task.id !== next.id; }));
   }
 
+  /* ---------- Farm reminders ---------- */
+  function notificationsSupported() {
+    return typeof Notification !== 'undefined';
+  }
+
+  function ensureServiceWorker() {
+    if (!('serviceWorker' in navigator)) return Promise.resolve(null);
+    if (swRegistration) return Promise.resolve(swRegistration);
+    return navigator.serviceWorker.register('/assets/sw.js')
+      .then(function (reg) { swRegistration = reg; return reg; })
+      .catch(function () { return null; });
+  }
+
+  function showFarmNotification(count, task) {
+    var title = t('farmNotifyTitle');
+    var body = t('farmNotifyBody').replace('{n}', count).replace('{task}', task || '');
+    return ensureServiceWorker().then(function (reg) {
+      if (reg && reg.showNotification) {
+        return reg.showNotification(title, {
+          body: body,
+          tag: 'rm-farm',
+          renotify: true,
+          data: { url: '/' }
+        });
+      }
+      if (notificationsSupported() && Notification.permission === 'granted') {
+        try { new Notification(title, { body: body, tag: 'rm-farm' }); } catch (e) {}
+      }
+    });
+  }
+
+  function maybeNotifyFarm(data) {
+    if (!data || !data.due_count) return;
+    if (!notificationsSupported() || Notification.permission !== 'granted') return;
+    var plotId = data.plot && data.plot.id ? data.plot.id : '';
+    var stamp = isoToday() + ':' + plotId + ':' + data.due_count;
+    if (safeGet('rm-farm-notified', '') === stamp) return;
+    safeSet('rm-farm-notified', stamp);
+    showFarmNotification(data.due_count, data.next_task ? taskTitle(data.next_task) : '');
+  }
+
+  function requestFarmReminders() {
+    if (!notificationsSupported()) {
+      toast(t('farmNotifyUnsupported'));
+      return;
+    }
+    if (Notification.permission === 'denied') {
+      toast(t('farmNotifyBlocked'));
+      return;
+    }
+    var fire = function () {
+      var data = farmData || {};
+      showFarmNotification(data.due_count || 1, data.next_task ? taskTitle(data.next_task) : '');
+      toast(t('farmNotifyOn'));
+    };
+    if (Notification.permission === 'granted') {
+      fire();
+      return;
+    }
+    Notification.requestPermission().then(function (permission) {
+      if (permission === 'granted') fire();
+      else toast(t('farmNotifyBlocked'));
+    }).catch(function () { toast(t('farmNotifyBlocked')); });
+  }
+
+  /* ---------- Farm crop chat ---------- */
+  var FARM_ASK = {
+    water: 'farmAskWater', spray: 'farmAskSpray', sow: 'farmAskSow', farm: 'farmAskFarm'
+  };
+
+  function appendFarmChat(role, text) {
+    if (!els.farmChatLog) return null;
+    var bubble = document.createElement('div');
+    bubble.className = 'farm-chat-msg farm-chat-' + role;
+    bubble.textContent = text;
+    els.farmChatLog.appendChild(bubble);
+    while (els.farmChatLog.children.length > 8) {
+      els.farmChatLog.removeChild(els.farmChatLog.firstChild);
+    }
+    els.farmChatLog.scrollTop = els.farmChatLog.scrollHeight;
+    return bubble;
+  }
+
+  function askFarmCrop(question) {
+    var text = (question || '').trim();
+    if (!text || farmChatBusy) return;
+    if (!state.backendOnline) {
+      appendFarmChat('bot', t('farmChatError'));
+      return;
+    }
+    farmChatBusy = true;
+    appendFarmChat('user', text);
+    var pending = appendFarmChat('bot', t('farmChatThinking'));
+    if (pending) pending.classList.add('is-thinking');
+
+    fetch('/api/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: text, lang: state.lang, farmer_id: state.farmerId, farm_context: true })
+    })
+      .then(function (res) {
+        return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+      })
+      .then(function (result) {
+        var answer = result.data && result.data.text;
+        if (!result.ok || !answer) throw new Error('farm chat failed');
+        if (pending) {
+          pending.classList.remove('is-thinking');
+          pending.textContent = answer;
+        }
+        if (state.sound) speak(answer, state.lang, null);
+      })
+      .catch(function () {
+        if (pending) {
+          pending.classList.remove('is-thinking');
+          pending.textContent = t('farmChatError');
+        }
+      })
+      .then(function () { farmChatBusy = false; });
+  }
+
   function loadFarm(silent) {
     if (!state.backendOnline || !state.farmerId) return Promise.resolve(null);
     var url = '/api/farm?farmer_id=' + encodeURIComponent(state.farmerId) + '&lang=' + encodeURIComponent(state.lang);
@@ -1166,6 +1397,7 @@
         if (data && data.ok !== false) {
           farmData = data;
           updateFarmBadges(data);
+          maybeNotifyFarm(data);
           if (els.farmSheet && !els.farmSheet.hidden) renderFarm(data);
         }
         return data;
@@ -1205,6 +1437,7 @@
         }
         if (els.farmInput) els.farmInput.value = '';
         if (els.farmStatus) els.farmStatus.textContent = '';
+        if (els.farmChatLog) els.farmChatLog.innerHTML = '';
         renderFarm(data);
         toast(t('farmSaveCrop'));
         if (state.sound && data.summary) speak(data.summary, state.lang, null);
@@ -1232,7 +1465,28 @@
       })
       .then(function (data) {
         renderFarm(data);
-        toast(data.summary || t('farmTaskDone'));
+        toast(data.notice || data.summary || t('farmTaskDone'));
+        if (state.sound && data.summary) speak(data.summary, state.lang, null);
+      })
+      .catch(function () { toast(t('farmError')); })
+      .then(function () { farmBusy = false; });
+  }
+
+  function postponeFarmTask(id) {
+    if (farmBusy) return;
+    farmBusy = true;
+    fetch('/api/farm/tasks/' + encodeURIComponent(id) + '/postpone', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ farmer_id: state.farmerId, lang: state.lang })
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('farm postpone ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        renderFarm(data);
+        toast(data.summary || t('farmLater'));
         if (state.sound && data.summary) speak(data.summary, state.lang, null);
       })
       .catch(function () { toast(t('farmError')); })
@@ -1264,10 +1518,15 @@
     if (sub) sub.textContent = on ? '' : t('farmSpeakSub');
   }
 
-  function stopFarmRecording() {
+  function stopFarmRecording(abort) {
+    if (recognition) {
+      try { recognition.abort(); } catch (e) {}
+      recognition = null;
+    }
     if (mediaRecorder && mediaRecorder.state === 'recording') {
-      micAbort = true;
-      try { mediaRecorder.stop(); } catch (e) { cleanupRecorder(); }
+      micAbort = !!abort;
+      try { mediaRecorder.stop(); } catch (e) { cleanupRecorder(); setFarmListening(false); }
+      return;
     }
     setFarmListening(false);
   }
@@ -1303,6 +1562,21 @@
         };
         mediaRecorder.start();
         setFarmListening(true);
+        if (SR) {
+          try {
+            recognition = new SR();
+            recognition.lang = LOCALES[state.lang];
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+            recognition.onresult = function (event) {
+              var interim = event.results && event.results[0] && event.results[0][0] && event.results[0][0].transcript ? event.results[0][0].transcript.trim() : '';
+              if (interim && els.farmStatus) els.farmStatus.textContent = interim + '...';
+            };
+            recognition.onerror = function () {};
+            recognition.onend = function () { recognition = null; };
+            recognition.start();
+          } catch (err) {}
+        }
       })
       .catch(function () {
         cleanupRecorder();
@@ -1328,7 +1602,7 @@
   }
 
   function closeFarm() {
-    stopFarmRecording();
+    stopFarmRecording(true);
     if (els.farmOverlay) els.farmOverlay.hidden = true;
     if (els.farmSheet) els.farmSheet.hidden = true;
     document.body.classList.remove('farm-open');
@@ -1401,6 +1675,7 @@
     hydrateBackend().then(function () {
       if (state.backendOnline) loadFarm(true);
     });
+    ensureServiceWorker();
 
     els.langSelect.addEventListener('change', function (e) { setLanguage(e.target.value); });
 
@@ -1426,6 +1701,15 @@
     if (els.farmClose) els.farmClose.addEventListener('click', closeFarm);
     if (els.farmOverlay) els.farmOverlay.addEventListener('click', closeFarm);
     if (els.farmMic) els.farmMic.addEventListener('click', startFarmRecording);
+    if (els.farmRemind) els.farmRemind.addEventListener('click', requestFarmReminders);
+    if (els.farmChatForm) {
+      els.farmChatForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var question = els.farmChatInput ? els.farmChatInput.value : '';
+        if (els.farmChatInput) els.farmChatInput.value = '';
+        askFarmCrop(question);
+      });
+    }
     if (els.farmChange) {
       els.farmChange.addEventListener('click', function () {
         showFarmSetup(true);
@@ -1449,6 +1733,14 @@
     });
 
     document.addEventListener('click', function (e) {
+      var farmChip = e.target.closest('[data-farm-q]');
+      if (farmChip) {
+        e.preventDefault();
+        var chipKey = farmChip.getAttribute('data-farm-q');
+        askFarmCrop(t(FARM_ASK[chipKey] || 'farmAskFarm'));
+        return;
+      }
+
       var askBtn = e.target.closest('[data-ask]');
       if (askBtn) {
         e.preventDefault();
@@ -1471,6 +1763,13 @@
       if (farmDone) {
         e.preventDefault();
         completeFarmTask(farmDone.getAttribute('data-farm-done'));
+        return;
+      }
+
+      var farmLater = e.target.closest('[data-farm-later]');
+      if (farmLater) {
+        e.preventDefault();
+        postponeFarmTask(farmLater.getAttribute('data-farm-later'));
         return;
       }
 
@@ -1510,8 +1809,12 @@
 
     window.addEventListener('pagehide', function () {
       stopListening();
-      stopFarmRecording();
+      stopFarmRecording(true);
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && state.backendOnline) loadFarm(true);
     });
 
     if ('speechSynthesis' in window) {

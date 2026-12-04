@@ -58,6 +58,20 @@ ALL_DONE = {
     "ta": "எல்லா வேலைகளும் முடிந்துவிட்டன. நல்ல வேலை!",
 }
 
+POSTPONE_TEXT = {
+    "en": "Okay. Do this on {date}: {task}.",
+    "hi": "ठीक है। {date} को यह करें: {task}।",
+    "kn": "ಸರಿ. {date} ರಂದು ಇದನ್ನು ಮಾಡಿ: {task}.",
+    "ta": "சரி. {date} அன்று இதைச் செய்யுங்கள்: {task}.",
+}
+
+SOWN_TEXT = {
+    "en": "Sowing saved for today. Watering and spraying tasks are now set from this date.",
+    "hi": "बुवाई आज के लिए दर्ज हो गई। पानी और छिड़काव के काम अब इसी तारीख से तय हुए हैं।",
+    "kn": "ಬಿತ್ತನೆ ಇಂದಿಗೆ ದಾಖಲಾಗಿದೆ. ನೀರು ಮತ್ತು ಸಿಂಪಡಣೆ ಕೆಲಸಗಳು ಈಗ ಈ ದಿನಾಂಕದಿಂದ ನಿಗದಿಯಾಗಿವೆ.",
+    "ta": "விதைப்பு இன்றைக்கு பதிவானது. நீர் மற்றும் தெளிப்பு வேலைகள் இப்போது இந்த தேதியிலிருந்து திட்டமிடப்பட்டுள்ளன.",
+}
+
 
 def _task_label(task: dict[str, Any], crop: str, lang: str) -> str:
     labels = TASK_LABELS.get(lang, TASK_LABELS["en"])
@@ -202,13 +216,43 @@ async def get_plan(farmer_id: str, lang: str) -> dict[str, Any]:
     return _payload(plot, lang)
 
 
+def _reanchor_after_sowing(farmer_id: str, plot: dict[str, Any]) -> dict[str, Any] | None:
+    """Sowing happened today: start growing and rebuild pending tasks from today."""
+    today = date.today()
+    storage.set_plot_stage(farmer_id, "growing", today.isoformat())
+    plot = dict(plot)
+    plot["stage"] = "growing"
+    plot["sowing_date"] = today.isoformat()
+    plot["tasks"] = []
+    storage.replace_pending_tasks(farmer_id, int(plot["id"]), build_tasks(plot, today))
+    return storage.get_farm(farmer_id)
+
+
 async def complete_task(task_id: int, farmer_id: str, lang: str) -> dict[str, Any]:
     lang = lang if lang in NEEDS_CROP else "en"
     storage.complete_task(task_id, farmer_id)
     plot = storage.get_farm(farmer_id)
-    payload = _payload(plot, lang)
     if plot is None:
-        return payload
+        return _payload(None, lang)
+
+    done_task = next(
+        (task for task in plot.get("tasks", []) if str(task.get("id")) == str(task_id)),
+        None,
+    )
+    just_sown = bool(
+        done_task
+        and done_task.get("kind") == "sowing"
+        and plot.get("stage") != "growing"
+    )
+    if just_sown:
+        refreshed = _reanchor_after_sowing(farmer_id, plot)
+        if refreshed is not None:
+            plot = refreshed
+
+    payload = _payload(plot, lang)
+    if just_sown:
+        payload["just_sown"] = True
+        payload["notice"] = SOWN_TEXT[lang]
     next_task = payload.get("next_task")
     crop_name = payload.get("plot", {}).get("crop_name", "") if payload.get("plot") else ""
 
@@ -221,4 +265,31 @@ async def complete_task(task_id: int, farmer_id: str, lang: str) -> dict[str, An
         )
     else:
         payload["summary"] = ALL_DONE[lang]
+    return payload
+
+
+async def postpone_task(task_id: int, farmer_id: str, lang: str) -> dict[str, Any]:
+    lang = lang if lang in NEEDS_CROP else "en"
+    plot = storage.get_farm(farmer_id)
+    if plot is None:
+        return _payload(None, lang)
+
+    task = next(
+        (item for item in plot.get("tasks", []) if str(item.get("id")) == str(task_id)),
+        None,
+    )
+    if not task or task.get("status") != "pending":
+        return _payload(plot, lang)
+
+    due = parse_date(task.get("due_date", "")) or date.today()
+    target = max(date.today() + timedelta(days=1), due + timedelta(days=1))
+    storage.move_task(int(task_id), target.isoformat())
+    plot = storage.get_farm(farmer_id)
+    payload = _payload(plot, lang)
+
+    crop_name = payload.get("plot", {}).get("crop_name", "") if payload.get("plot") else ""
+    payload["summary"] = POSTPONE_TEXT[lang].format(
+        task=_task_label(task, crop_name, lang),
+        date=_fmt_date(target.isoformat(), lang),
+    )
     return payload

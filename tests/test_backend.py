@@ -320,6 +320,98 @@ def test_farm_api_lifecycle():
         farm_storage.clear_farm(farmer_id)
 
 
+def test_farm_sowing_today_is_tracked_and_reanchors_plan():
+    farmer_id = "pytest-farm-sowing"
+    farm_storage.clear_farm(farmer_id)
+    try:
+        with TestClient(app) as client:
+            created = client.post(
+                "/api/farm/plan",
+                json={
+                    "text": "I want to grow potato on 2 acres in Kolar today",
+                    "lang": "en",
+                    "farmer_id": farmer_id,
+                },
+            ).json()
+            sowing = next(task for task in created["tasks"] if task["kind"] == "sowing")
+            assert sowing["due_date"] == date.today().isoformat()
+
+            done = client.post(
+                f"/api/farm/tasks/{sowing['id']}/complete",
+                json={"farmer_id": farmer_id, "lang": "en"},
+            ).json()
+            assert done["plot"]["stage"] == "growing"
+            assert done["plot"]["sowing_date"] == date.today().isoformat()
+            assert done.get("just_sown") is True
+            assert done["notice"]
+
+            pending = [task for task in done["tasks"] if task["status"] == "pending"]
+            assert not any(task["kind"] == "sowing" for task in pending)
+            watering = [task for task in pending if task["kind"] == "watering"]
+            assert watering
+            assert watering[0]["due_date"] > date.today().isoformat()
+    finally:
+        farm_storage.clear_farm(farmer_id)
+
+
+def test_farm_task_postpone_moves_due_date():
+    farmer_id = "pytest-farm-postpone"
+    farm_storage.clear_farm(farmer_id)
+    try:
+        with TestClient(app) as client:
+            created = client.post(
+                "/api/farm/plan",
+                json={
+                    "text": "I want to grow potato on 2 acres in Kolar",
+                    "lang": "en",
+                    "farmer_id": farmer_id,
+                },
+            ).json()
+            task = created["next_task"]
+            before = task["due_date"]
+
+            moved = client.post(
+                f"/api/farm/tasks/{task['id']}/postpone",
+                json={"farmer_id": farmer_id, "lang": "en"},
+            )
+            assert moved.status_code == 200
+            body = moved.json()
+            after = next(item for item in body["tasks"] if item["id"] == task["id"])["due_date"]
+            assert after > before
+            assert body["summary"]
+            assert body["progress"]["done"] == 0
+    finally:
+        farm_storage.clear_farm(farmer_id)
+
+
+def test_farm_general_crop_questions_get_plot_context():
+    farmer_id = "pytest-farm-chat"
+    farm_storage.clear_farm(farmer_id)
+    try:
+        with TestClient(app) as client:
+            client.post(
+                "/api/farm/plan",
+                json={
+                    "text": "I want to grow potato on 2 acres in Kolar",
+                    "lang": "en",
+                    "farmer_id": farmer_id,
+                },
+            )
+        question = "How do I control pests in my potato?"
+        assert farm_advisor.detect_topic(question) is None
+        assert asyncio.run(
+            farm_advisor.answer_farm_question(question=question, farmer_id=farmer_id)
+        ) is None
+
+        enriched = farm_advisor.enrich_with_plot(question, farmer_id, "en")
+        assert "Potato" in enriched
+        assert "Kolar" in enriched
+        assert "2 acres" in enriched
+        assert enriched.endswith(question)
+    finally:
+        farm_storage.clear_farm(farmer_id)
+
+
 def test_farm_advisor_uses_registered_plot(monkeypatch):
     farmer_id = "pytest-farm-advisor"
     farm_storage.clear_farm(farmer_id)

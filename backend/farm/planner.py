@@ -36,11 +36,12 @@ def build_tasks(plot: dict[str, Any], today: date | None = None) -> list[dict[st
     def add(kind: str, due: date, detail: str = "") -> None:
         tasks.append({"kind": kind, "due_date": due.isoformat(), "detail": detail})
 
-    if stage == "planning" and sowing > today:
-        prep = sowing - timedelta(days=3)
+    if stage == "planning":
+        sow_day = max(sowing, today)
+        prep = sow_day - timedelta(days=3)
         if prep >= today:
             add("prepare", prep, "Clear the field and mix compost before sowing.")
-        add("sowing", max(sowing, today), "Sow in the morning. Keep 30 cm between rows.")
+        add("sowing", sow_day, "Sow in the morning. Keep 30 cm between rows.")
 
     water_interval = crop.water_interval_days if crop else 7
     water_start = max(sowing, today)
