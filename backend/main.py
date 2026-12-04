@@ -98,7 +98,7 @@ def validate_farmer_id(farmer_id: str | None) -> str:
 
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=1000)
-    lang: str = Field(default="en", regex="^(en|hi|kn|ta)$")
+    lang: str = Field(default="en", pattern="^(en|hi|kn|ta)$")
     farmer_id: str = Field(default="", max_length=100)
     farm_context: bool = Field(default=False)
     
@@ -112,18 +112,18 @@ class AskRequest(BaseModel):
 
 class FarmPlanRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=500)
-    lang: str = Field(default="en", regex="^(en|hi|kn|ta)$")
+    lang: str = Field(default="en", pattern="^(en|hi|kn|ta)$")
     farmer_id: str = Field(..., min_length=1, max_length=100)
 
 
 class FarmCompleteRequest(BaseModel):
     farmer_id: str = Field(..., min_length=1, max_length=100)
-    lang: str = Field(default="en", regex="^(en|hi|kn|ta)$")
+    lang: str = Field(default="en", pattern="^(en|hi|kn|ta)$")
 
 
 class TtsRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=5000)
-    lang: str = Field(default="en", regex="^(en|hi|kn|ta)$")
+    lang: str = Field(default="en", pattern="^(en|hi|kn|ta)$")
 
 
 @app.get("/api/health")
