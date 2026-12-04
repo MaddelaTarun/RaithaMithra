@@ -1,5 +1,16 @@
 .env
 __pycache__/
 *.py[cod]
+*.pyc
+*.pyo
+*.pyd
 .pytest_cache/
-backend/data/raitha.db
+.mypy_cache/
+.coverage
+htmlcov/
+backend/data/*.db*
+backend/data/raitha.db*
+backend/data/tts_cache/
+*.log
+.DS_Store
+.vscode/

@@ -1,6 +1,10 @@
-# RaithaMithra — UI/UX prototype
+# RaithaMithra — Voice-First Farming Assistant
 
-A voice-first farming assistant interface built from `PRD.md` (FR7 and the demo flow). It is a static web app — no build step, no dependencies, no backend.
+**Latest Update**: Code review and security improvements implemented
+
+A comprehensive, multilingual AI-powered farming assistant that provides weather forecasts, government scheme information, mandi prices, and personalized crop management through voice and text interfaces.
+
+> ⚠️ **Recent Changes**: Security hardening, input validation, logging, and CORS restrictions added. See [CODE_REVIEW.md](CODE_REVIEW.md) for details.
 
 ## Run it
 
@@ -17,7 +21,7 @@ Use `localhost` or HTTPS for browser microphone access. If the mic is unavailabl
 ## What is included
 
 - **Voice console** — large mic, listening state with timer and waveform, live transcript via Web Speech API, text fallback in the composer.
-- **My Farm reminders** — say “I want to grow potato on 2 acres in Kolar” and get a small step-by-step plan. Watering and spraying tasks move automatically when rain or strong wind is forecast. One large task card at a time, with Done and Hear buttons.
+- **My Farm reminders** — say “I want to grow potato on 2 acres in Kolar” and get a small step-by-step plan. One large task card at a time, with Done, Later and Hear buttons. When you mark sowing done, the plan switches to growing and rebuilds watering and spraying from that real date. Watering and spraying tasks move automatically when rain or strong wind is forecast.
 - **Grounded answer cards** — confidence badge, source cards with official links, tool chips, and a per-stage latency panel.
 - **Three core flows + safe fallback** — weather and spraying advice, PM-KISAN scheme amount, Kolar tomato mandi price, and an out-of-scope response.
 - **Four languages** — English, Kannada, Hindi and Tamil, including UI copy, demo questions, answers and speech locale.
@@ -39,7 +43,7 @@ PRD.md                product requirements
 
 1. Tap the mic and allow the browser microphone, or pick a demo question from the sidebar.
 2. Try the weather, scheme and price questions.
-3. Open **My Farm**, tap the big mic and describe your crop. Finish the first task with **Done**.
+3. Open **My Farm**, tap the big mic and describe your crop. Finish the first task with **Done**, or use **Later** to hear about it tomorrow.
 4. Ask “Should I water my potato plant?” to hear the weather-aware answer for your saved plot.
 5. Try the cricket fallback to see the safe response and amber warning state.
 6. Switch the language to Kannada/Hindi/Tamil and repeat.
@@ -78,3 +82,52 @@ python -m uvicorn backend.main:app --reload
 ```bash
 python -m pytest -v
 ```
+
+## 🛡️ Security Configuration
+
+### Required for Production
+
+1. **Configure CORS origins** in `.env`:
+   ```env
+   ALLOWED_ORIGINS=http://localhost:8000,https://yourdomain.com
+   ```
+
+2. **Never commit** `.env` file or any files containing API keys
+
+3. **Use environment-specific configs**:
+   ```env
+   # Production
+   ALLOWED_ORIGINS=https://yourdomain.com
+   GEMINI_FALLBACK_MODELS=gemini-1.5-flash,gemini-1.5-pro
+   ```
+
+4. **Enable HTTPS** in production (required for browser microphone)
+
+### Input Validation
+
+All API endpoints now validate:
+- ✅ Question length (1-1000 chars)
+- ✅ Language codes (en, hi, kn, ta only)
+- ✅ farmer_id format (alphanumeric, dash, underscore)
+- ✅ Request sanitization
+
+### Request Logging
+
+All requests are logged with timing information:
+```
+2024-12-04 05:30:15 - INFO - POST /api/ask status=200 duration=2341.52ms
+```
+
+Check logs for debugging and monitoring.
+
+## 📋 Code Quality
+
+### Recent Improvements (v1.0)
+
+✅ **Security**: CORS whitelist, input validation, SQL injection prevention  
+✅ **Logging**: Structured request/response logging with timings  
+✅ **Configuration**: Added `GEMINI_FALLBACK_MODELS` and `ALLOWED_ORIGINS`  
+✅ **Dependencies**: Added slowapi for rate limiting  
+✅ **.gitignore**: Enhanced to prevent database file leaks  
+
+See [CODE_REVIEW.md](CODE_REVIEW.md) for full details of 32 issues reviewed and top 10 fixes implemented.

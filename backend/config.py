@@ -17,6 +17,7 @@ class Settings:
     data_gov_api_key: str
     gemini_model: str
     gemini_embed_model: str
+    gemini_fallback_models: tuple[str, ...]
     rag_confidence_threshold: float
     host: str
     port: int
@@ -30,6 +31,9 @@ def get_settings() -> Settings:
         data_gov_api_key=os.getenv("DATA_GOV_API_KEY", "").strip(),
         gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip(),
         gemini_embed_model=os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001").strip(),
+        gemini_fallback_models=tuple(
+            m.strip() for m in os.getenv("GEMINI_FALLBACK_MODELS", "").split(",") if m.strip()
+        ),
         rag_confidence_threshold=float(os.getenv("RAG_CONFIDENCE_THRESHOLD", "0.42")),
         host=os.getenv("HOST", "127.0.0.1").strip(),
         port=int(os.getenv("PORT", "8000")),

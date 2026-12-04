@@ -2,15 +2,19 @@
 
 from __future__ import annotations
 
+import logging
+import os
+import re
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, validator
 
 from backend.config import ROOT_DIR, get_settings
 from backend.farm import advisor as farm_advisor
@@ -22,6 +26,13 @@ from backend.services.stt import transcribe_audio
 from backend.services.tts import synthesize_speech
 from backend.tools.mandi import list_sample_mandi
 from backend.tools.weather import get_weather_forecast
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
 
 rag_store: RagStore | None = None
 agent: FarmingAgent | None = None
@@ -38,34 +49,81 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="RaithaMithra API", version="1.0.0", lifespan=lifespan)
 
+# Configure CORS with security restrictions
+settings = get_settings()
+origins = os.getenv(
+    "ALLOWED_ORIGINS",
+    f"http://{settings.host}:{settings.port},http://localhost:8000,http://127.0.0.1:8000"
+).split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Accept", "Authorization"],
 )
+
+# Request logging middleware
+@app.middleware("http")
+async def log_requests(request: Request, call_next):
+    start_time = time.perf_counter()
+    response = await call_next(request)
+    duration = (time.perf_counter() - start_time) * 1000
+    logger.info(
+        f"{request.method} {request.url.path} "
+        f"status={response.status_code} duration={duration:.2f}ms"
+    )
+    return response
+
+
+# Input validation helpers
+def validate_farmer_id(farmer_id: str | None) -> str:
+    """Validate and sanitize farmer_id."""
+    if not farmer_id:
+        raise HTTPException(status_code=400, detail="farmer_id is required")
+    
+    clean = farmer_id.strip()
+    if not clean:
+        raise HTTPException(status_code=400, detail="farmer_id cannot be empty")
+    
+    if len(clean) > 100:
+        raise HTTPException(status_code=400, detail="farmer_id too long (max 100 chars)")
+    
+    if not re.match(r'^[a-zA-Z0-9_-]+$', clean):
+        raise HTTPException(status_code=400, detail="farmer_id contains invalid characters")
+    
+    return clean
 
 
 class AskRequest(BaseModel):
-    question: str
-    lang: str = "en"
-    farmer_id: str = ""
+    question: str = Field(..., min_length=1, max_length=1000)
+    lang: str = Field(default="en", regex="^(en|hi|kn|ta)$")
+    farmer_id: str = Field(default="", max_length=100)
+    farm_context: bool = Field(default=False)
+    
+    @validator('question')
+    def sanitize_question(cls, v):
+        clean = v.strip()
+        if not clean:
+            raise ValueError('Question cannot be empty')
+        return clean
 
 
 class FarmPlanRequest(BaseModel):
-    text: str
-    lang: str = "en"
-    farmer_id: str
+    text: str = Field(..., min_length=1, max_length=500)
+    lang: str = Field(default="en", regex="^(en|hi|kn|ta)$")
+    farmer_id: str = Field(..., min_length=1, max_length=100)
 
 
 class FarmCompleteRequest(BaseModel):
-    farmer_id: str
-    lang: str = "en"
+    farmer_id: str = Field(..., min_length=1, max_length=100)
+    lang: str = Field(default="en", regex="^(en|hi|kn|ta)$")
 
 
 class TtsRequest(BaseModel):
-    text: str
-    lang: str = "en"
+    text: str = Field(..., min_length=1, max_length=5000)
+    lang: str = Field(default="en", regex="^(en|hi|kn|ta)$")
 
 
 @app.get("/api/health")
@@ -93,17 +151,19 @@ async def api_ask(payload: AskRequest) -> dict[str, Any]:
         return farm_answer
     if agent is None:
         raise HTTPException(status_code=503, detail="Agent not initialized")
-    return await agent.answer(question=payload.question, lang=payload.lang)
+    question = payload.question
+    if payload.farm_context:
+        question = farm_advisor.enrich_with_plot(question, payload.farmer_id, payload.lang)
+    return await agent.answer(question=question, lang=payload.lang)
 
 
 @app.post("/api/farm/plan")
 async def api_farm_plan(payload: FarmPlanRequest) -> dict[str, Any]:
-    if not payload.farmer_id.strip():
-        raise HTTPException(status_code=400, detail="farmer_id is required")
+    farmer_id = validate_farmer_id(payload.farmer_id)
     return await farm_service.create_plan(
         text=payload.text,
         lang=payload.lang,
-        farmer_id=payload.farmer_id.strip(),
+        farmer_id=farmer_id,
     )
 
 
@@ -112,16 +172,26 @@ async def api_farm(
     farmer_id: str = Query(..., min_length=1),
     lang: str = "en",
 ) -> dict[str, Any]:
-    return await farm_service.get_plan(farmer_id=farmer_id.strip(), lang=lang)
+    validated_id = validate_farmer_id(farmer_id)
+    return await farm_service.get_plan(farmer_id=validated_id, lang=lang)
 
 
 @app.post("/api/farm/tasks/{task_id}/complete")
 async def api_farm_complete(task_id: int, payload: FarmCompleteRequest) -> dict[str, Any]:
-    if not payload.farmer_id.strip():
-        raise HTTPException(status_code=400, detail="farmer_id is required")
+    farmer_id = validate_farmer_id(payload.farmer_id)
     return await farm_service.complete_task(
         task_id=task_id,
-        farmer_id=payload.farmer_id.strip(),
+        farmer_id=farmer_id,
+        lang=payload.lang,
+    )
+
+
+@app.post("/api/farm/tasks/{task_id}/postpone")
+async def api_farm_postpone(task_id: int, payload: FarmCompleteRequest) -> dict[str, Any]:
+    farmer_id = validate_farmer_id(payload.farmer_id)
+    return await farm_service.postpone_task(
+        task_id=task_id,
+        farmer_id=farmer_id,
         lang=payload.lang,
     )
 
